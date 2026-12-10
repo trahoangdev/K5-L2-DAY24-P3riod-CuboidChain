@@ -38,3 +38,5 @@
 - Đã cập nhật `frame_manifest.csv`: 24 BIN của bộ hiện tại khớp tên, dung lượng và CRC32 với ZIP BTC. Chưa kiểm chất lượng nhãn.
 - `schedule_r2.csv` chỉ là lịch chuẩn bị sinh từ cùng bộ frame và bí danh, đảo K1/K2; chưa ghi nhận thực hiện vòng 2.
 - Task ID, snapshot r0, thử guideline trên hai frame và audit: chưa thực hiện/xác nhận. Frame khó/bẫy QC5 cần xác nhận riêng; không tự coi frame ngẫu nhiên là frame bẫy.
+- Tiến độ L1 của Trà: đã tạo `frames_L1.txt` trong repo Day14, kiểm PointPillars báo TẤT CẢ OK, lấy đúng cấu hình Quốc Anh (Git blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`) và sinh 89 hộp trên sáu frame. JSON/CSV tạm giữ trong `local/`, chưa nạp CVAT và chưa coi là r0. Chi tiết: `L1_prelabel_report.md`.
+- CVAT local API hiện báo 2.74.1, dưới mức từ 2.83 của lab Day24; SDK chưa cài. Cần xử lý tương thích trước khi tạo/nạp task chính thức, bảo toàn task cũ khi nâng cấp.
