@@ -1,5 +1,7 @@
 # Bàn giao lượt kiểm Vòng 1 của Long · 10/12/2026
 
+> **Cập nhật sau K2 L2:** Chung đã đẩy `r1_L2_K2.csv` (67 ID giữ nguyên) và `audit_log_r1_L2_K2_Chung.csv` (11 dòng). Audit gộp hiện 82 dòng từ 7 lượt; checkpoint vòng 1 chỉ còn thiếu `r1_L3_K2.csv` của Trà. Các mục dưới ghi lại trạng thái tại thời điểm Long bàn giao K1 L2.
+
 ## K2 L1 → Trà
 
 Nguồn `snapshots/r1_L1_K1.csv` (75 hộp, sáu frame). Đã xem montage 7 camera + BEV cho sáu frame và sheet camera/LiDAR của **75/75 ID**, đối chiếu 10 cờ từ bảy luật. Kiểm lại bốn ca Anh sửa ở K1: `7573` Bus, `7585` Car, `7634` Car và `7648` Truck; cả bốn đều giữ được vật và ID, không thấy sửa K1 gây lỗi mới đủ cơ sở xác nhận. `7616` là Cyclist có người/xe thật ở phía sau người áo vàng trên cam06 và cụm LiDAR tại đáy đường, không xóa nhầm hộp này.

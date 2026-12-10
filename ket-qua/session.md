@@ -61,3 +61,8 @@
 - K2 L1: xem đủ 75 sheet camera/LiDAR trên 6 frame và kiểm lại 4 ca K1. Xuất `r1_L1_K2.csv` 75 hộp giữ nguyên K1, log K2 riêng 0 dòng lỗi mới. K1 L2: rà 66 hộp ≤50 m, sửa 6 đáy/chiều cao và 6 `occluded`, xuất `r1_L2_K1.csv` 67 hộp cùng 13 dòng audit (6 E2, 1 E3, 6 E8). Nguồn, số đo, ca chưa chắc trong `Long_round1_handoff.md`.
 - Gộp nguyên văn 6 log thành viên thành `audit_log_r1.csv`: 71 dòng, đủ ba trường bằng chứng 71/71. Hai lượt K2 L2 (Chung), K2 L3 (Trà) còn thiếu; checkpoint vòng 1 báo đúng hai snapshot đó. `member_report_v0.md` và Slide 3 chỉ được dùng như số tạm tính đến khi nhận đủ.
 - Lượt K1/K2 từ xa được kiểm trên CSV + Data-VF local theo cách bàn giao của Trà; không khẳng định đây là bản xuất từ CVAT task #47/#53 ở máy đồng đội. Không đẩy Data-VF, ảnh chiếu hay token lên repo.
+
+## Cập nhật K2 L2 và mục tiêu Chung · Long · 2026-12-10
+
+- Đã pull `main` đến `e408a16`: Chung bàn giao `r1_L2_K2.csv` 67 hộp/giữ đủ ID và log K2 11 dòng. Chạy lại `scripts/merge_audit_r1.py`: audit gộp **82 dòng từ 7 log**, đầy đủ mã/mức/ghi chú 82/82. `--checkpoint round-1` hiện chỉ báo thiếu `r1_L3_K2.csv` của Trà; không ghi checkpoint đã pass trước khi nhận file này.
+- Đã ghi mục tiêu V2 do Chung cung cấp vào `member_report_v0.md` và `slide3_Long.md`: 5 E5 nguồn T/21 lỗi, 89 hộp T L4 ≤50 m; 0,56 E5/10 hộp và 2,36 lỗi nguồn T/10 hộp ở V1. Hành động quét 7 camera/frame + QC `checks.py`; mục tiêu V2 E5 = 0,00 và tổng ≤0,50 lỗi/10 hộp.
