@@ -22,7 +22,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `L1` | `s02f39 s05f12 s05f44 s03f44 s03f50 s02f02` | `Tra` | `Anh` | `Long` | *(điền sau T2)* |
 | `L2` | `s02f18 s04f54 s03f16 s03f10 s02f00 s04f45` | `Anh` | `Long` | `Chung` | *(điền sau T2)* |
-| `L3` | `s04f43 s04f20 s03f36 s01f25 s02f48 s01f28` | `Long` | `Chung` | `Tra` | *(điền sau T2)* |
+| `L3` | `s04f43 s04f20 s03f36 s01f25 s02f48 s01f28` | `Long` | `Chung` | `Tra` | `9` — CVAT local máy Long |
 | `L4` | `s05f43 s01f56 s01f47 s01f44 s05f46 s04f10` | `Chung` | `Tra` | `Anh` | *(điền sau T2)* |
 
 ## Thay đổi ở Vòng 2 (`145′`)
@@ -40,3 +40,12 @@
 - Task ID, snapshot r0, thử guideline trên hai frame và audit: chưa thực hiện/xác nhận. Frame khó/bẫy QC5 cần xác nhận riêng; không tự coi frame ngẫu nhiên là frame bẫy.
 - Tiến độ L1 của Trà: đã tạo `frames_L1.txt` trong repo Day14, kiểm PointPillars báo TẤT CẢ OK, lấy đúng cấu hình Quốc Anh (Git blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`) và sinh 89 hộp trên sáu frame. JSON/CSV tạm giữ trong `local/`, chưa nạp CVAT và chưa coi là r0. Chi tiết: `L1_prelabel_report.md`.
 - CVAT local API hiện báo 2.74.1, dưới mức từ 2.83 của lab Day24; SDK chưa cài. Cần xử lý tương thích trước khi tạo/nạp task chính thức, bảo toàn task cũ khi nâng cấp.
+
+## Tiến độ máy Long · 2026-12-10
+
+- CVAT local máy Long: **2.84.1**, SDK **2.84.0** (cùng nhánh); dùng PAT trong `.env`, không ghi token vào hồ sơ. Thông tin 2.74.1 ở mục Trà phía trên thuộc bản ghi trước đó, không dùng để mô tả môi trường máy Long.
+- Task L3: [D14-DAY24-P3RIOD-L3-A · ID 9](http://localhost:8080/tasks/9), job 9. API xác nhận đủ 6 frame L3, mỗi frame có 7 ảnh camera liên quan, 5 lớp cuboid, **79 Shape**, không có Track/Tag. CVAT sắp xếp frame theo tên; CSV xuất dùng mã frame, không giả định chỉ số CVAT bằng thứ tự trong lịch.
+- Đã giải nén ZIP BTC vào `data/Data-VF` bị ignore. Sáu BIN L3 khớp dung lượng và CRC32 của `frame_manifest.csv`. PointPillars CPU qua selftest gồm suy luận `s05f40`; dùng cấu hình chung của Quốc Anh, blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`.
+- Đã nạp đủ 79 hộp, bỏ qua 0; xuất bản gốc `snapshots/r0_L3.csv`, SHA256 `2f1172243946b159dfdb214c26a6c0d072b31fcf7db9bfc9ca6a18dca18b4796`. Giữ nguyên r0; chi tiết trong `L3_prelabel_report.md`.
+- Long đã tích hợp `rule_heading_pca` và chuẩn bị hồ sơ Audit Lead. `audit_log_r1/r2.csv` hiện chỉ có tiêu đề, **chưa có kiểm chéo**. Các báo cáo thành viên và nội dung Slide 3 là bản chuẩn bị, chưa có số V1/V2. Không sao chép r0 thành các snapshot đã kiểm.
+- Kiểm kê trong checkout này: **1/28 snapshot** đã nhận (r0 L3); sheet ghi r0 L2 đã xong trên máy Anh nhưng CSV chưa được bàn giao vào repo. Dùng `scripts/long_audit_status.py` cập nhật kiểm kê khi nhận thêm hồ sơ.

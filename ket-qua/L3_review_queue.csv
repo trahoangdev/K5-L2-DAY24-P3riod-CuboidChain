@@ -1,0 +1,17 @@
+frame,box_id,ma_loi_can_kiem,luat,so_do_tu_dong,nguong,trang_thai,snapshot
+s01f25,7537,E2,R_DAY,bottom=-1.5780m; ground_estimate=-1.9974m; delta=0.4194m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s01f25,7543,E2,R_DAY,bottom=-1.6524m; ground_estimate=-2.2520m; delta=0.5996m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s01f25,7546,E2,R_DAY,bottom=-1.2496m; ground_estimate=-1.6965m; delta=0.4469m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s01f25,7547,E2,R_DAY,bottom=-0.8111m; ground_estimate=-1.3959m; delta=0.5848m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s01f28,7563,E1,R_HEADING_PCA,axis_delta=86.5415deg; points=46; l/w=2.424; eigen_ratio=13.281,axis_delta>30deg; PCA khong phan biet dau/duoi 180deg,chua_xac_minh,r0_L3.csv
+s02f48,7565,E1,R_HEADING_PCA,axis_delta=79.8286deg; points=229; l/w=1.927; eigen_ratio=1.957,axis_delta>30deg; PCA khong phan biet dau/duoi 180deg,chua_xac_minh,r0_L3.csv
+s02f48,7566,E2,R_DAY,bottom=-1.6578m; ground_estimate=-2.1366m; delta=0.4788m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s02f48,7567,E2,R_DAY,bottom=-2.2151m; ground_estimate=-2.6058m; delta=0.3906m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s02f48,7567,E1,R_HEADING_PCA,axis_delta=31.3654deg; points=87; l/w=2.002; eigen_ratio=2.294,axis_delta>30deg; PCA khong phan biet dau/duoi 180deg,chua_xac_minh,r0_L3.csv
+s03f36,7577,E1,R_HEADING_PCA,axis_delta=60.7963deg; points=111; l/w=2.052; eigen_ratio=3.518,axis_delta>30deg; PCA khong phan biet dau/duoi 180deg,chua_xac_minh,r0_L3.csv
+s04f20,7587,E2,R_DAY,bottom=-1.7906m; ground_estimate=-1.2110m; delta=-0.5796m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s04f20,7590,E2,R_DAY,bottom=-1.9424m; ground_estimate=-0.8786m; delta=-1.0637m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s04f20,7594,E2,R_DAY,bottom=-0.9157m; ground_estimate=-1.2336m; delta=0.3180m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s04f20,7596,E2,R_DAY,bottom=-1.2243m; ground_estimate=-1.5729m; delta=0.3486m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s04f20,7598,E2,R_DAY,bottom=-1.2435m; ground_estimate=-1.7232m; delta=0.4796m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv
+s04f20,7600,E2,R_DAY,bottom=-1.5260m; ground_estimate=-1.9906m; delta=0.4646m,abs(delta)>0.30m; can xac minh nen cuc bo,chua_xac_minh,r0_L3.csv

@@ -115,6 +115,47 @@ def rule_overlap(box, ctx):
     return []
 
 
+# Long's contribution: PCA estimates an undirected axis, not the vehicle front.
+HEADING_MIN_POINTS = 15
+HEADING_MIN_ASPECT = 1.6
+HEADING_MIN_EIGEN_RATIO = 1.5
+HEADING_AXIS_DEGREES = 30.0
+
+
+def rule_heading_pca(box, ctx):
+    """R_HEADING_PCA / E1: flag a >30 degree disagreement of vehicle axes.
+
+    Only elongated Car/Truck/Bus boxes with at least 15 finite points qualify.
+    Abstain on zero spread or nearly isotropic XY covariance (ratio <1.5).
+    The absolute dot product makes yaw and yaw+pi equivalent: PCA cannot
+    detect a reversed front. A flag always needs camera/point-cloud review.
+    """
+    aspect = box["l"] / box["w"]
+    if box["cls"] not in {"Car", "Truck", "Bus"} or (
+        aspect < HEADING_MIN_ASPECT
+        and not math.isclose(aspect, HEADING_MIN_ASPECT, rel_tol=0, abs_tol=1e-12)
+    ):
+        return []
+    points = ctx.points_in_box(box)
+    xy = np.asarray(points[:, :2], dtype=np.float64)
+    xy = xy[np.isfinite(xy).all(axis=1)]
+    if len(xy) < HEADING_MIN_POINTS:
+        return []
+    centered = xy - xy.mean(axis=0)
+    eigenvalues, eigenvectors = np.linalg.eigh(centered.T @ centered / len(xy))
+    minor, major = eigenvalues
+    if major <= 1e-12 or major < HEADING_MIN_EIGEN_RATIO * max(0.0, minor):
+        return []
+    axis = eigenvectors[:, -1]
+    heading = np.array([math.cos(box["yaw"]), math.sin(box["yaw"])])
+    angle = math.degrees(math.acos(float(np.clip(abs(axis @ heading), 0.0, 1.0))))
+    if angle > HEADING_AXIS_DEGREES and not math.isclose(
+        angle, HEADING_AXIS_DEGREES, rel_tol=0, abs_tol=1e-10
+    ):
+        return ["E1"]
+    return []
+
+
 def load_snapshot(path):
     boxes = {}
     seen = set()
