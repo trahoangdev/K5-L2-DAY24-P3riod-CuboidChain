@@ -1,0 +1,3 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L2,s03f16,9286,Cyclist,Anh,Chung,2,E3,chinh,co,T,"[R-P3RIOD-06] O luot T vong 2 tac gia ha ca hop -0.25m lam mep tren top=+0.19m cat mat 8 diem dinh dau/vat len toi +0.46m (thieu chieu cao ~0.27m); nang top len +0.46m giu day gan nen -1.35m (z=-0.445, h=1.81)",khong
+2,L2,s04f45,9267,Car,Anh,Chung,2,E3,chinh,co,T,"[R-P3RIOD-06] O luot T vong 2 tac gia ha ca hop -0.25m lam top=-0.29m cat mat 16 diem noc SUV tai z=-0.16m; nang top len -0.12m va giu nguyen day sat nen -1.84m (z=-0.98, h=1.72)",khong
