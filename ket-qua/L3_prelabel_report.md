@@ -32,7 +32,7 @@ Không có dự đoán Truck/Bus; chưa kết luận cảnh không có vật thu
 
 Chạy 5 luật đang có trên r0 tạo **16 cờ / 15 hộp**: R_DAY 12, R_HEADING_PCA 4; R_SIZE/R_PTS/R_OVERLAP 0. Cờ chỉ là nghi vấn, chưa dùng làm audit hoặc precision/recall V1.
 
-`L3_review_queue.csv` ghi từng frame/ID, số đo và ngưỡng. Có 15 hình BEV/Side ở `local/bev_r0_L3/`, không đưa lên repo. Đã xem 4 ca PCA và 2 ca đáy bằng BEV/Side; chưa đối chiếu camera hoặc xác nhận/sửa toàn bộ nhãn.
+`L3_review_queue.csv` ghi từng frame/ID, số đo và ngưỡng. Có 15 hình BEV/Side ở `local/bev_r0_L3/`, không đưa lên repo. Đã xem 4 ca PCA và 2 ca đáy bằng BEV/Side. Đã tạo và xem tổng quan 6 sheet chiếu r0 lên 7 camera bằng calibration, ở `local/camera_r0_L3/`; 79/79 hộp chiếu được lên ít nhất một camera. Đây chưa phải kiểm chi tiết và xác nhận/sửa toàn bộ nhãn; xem `L3_visual_review.md` về các ca cần soi tiếp.
 
 Hai ca mơ hồ để thử cách ghi bằng chứng trước khi chốt guideline:
 
