@@ -28,7 +28,9 @@ Lượt T của Long đã ghi nhận **3 E2 nguồn T** trong log K1 L3 của Ch
 
 **Chung đã chốt mục tiêu V2:** Điểm yếu là thiếu vật E5 nguồn T: **5/21 lỗi nguồn T**, tương đương `10 × 5 / 89 = 0,56` lỗi E5 trên 10 hộp trong 89 hộp ≤50 m của `r1_L4_T.csv` (91 hộp tổng). Ở V2, Chung quét đủ **7 ảnh camera mỗi frame L4** và chạy cổng QC `checks.py` trước khi lưu `r2_L4_T.csv`. Mục tiêu: **0,00 lỗi E5/10 hộp**; tổng lỗi nguồn T từ `10 × 21 / 89 = 2,36` xuống **≤0,50 lỗi/10 hộp**. Mẫu số V2 sẽ dùng số hộp ≤50 m của snapshot T V2 thực tế, không mặc định là 89.
 
-Trà và Anh cần tự chốt hành động cùng mục tiêu theo lỗi V1 của mình. Không tự chọn thay người khác; bảng trên cung cấp số làm cơ sở thảo luận. Chưa có CR được duyệt; giữ nguyên guideline v0.
+**Anh đã chốt mục tiêu V2:** Điểm yếu là sai đáy `E2` nguồn `T`: **3/4 lỗi nguồn `T`** (cộng 1 `E3`), tương đương `10 × 3 / 66 = 0,45` lỗi `E2` trên 10 hộp (tổng lỗi nguồn `T`: `10 × 4 / 66 = 0,61` lỗi/10 hộp trong 66 hộp ≤50 m của `r1_L2_T.csv`; `s04f54/9291` ở 54,331 m ngoài phạm vi). Ở V2, Anh chạy bắt buộc cổng QC `ket-qua/checks.py` trước khi lưu `r2_L2_T.csv`, đối chiếu trực tiếp `bottom = z − h/2` với hàng điểm nền cục bộ ở view Side cho toàn bộ hộp bị cờ `R_DAY`/`R_SIZE` (ưu tiên Cyclist và xe xa/che khuất). Mục tiêu: giảm `E2` nguồn `T` từ `0,45` xuống **`0,00` lỗi `E2`/10 hộp** (tổng lỗi nguồn `T` từ `0,61` xuống **`≤0,15` lỗi/10 hộp**; mẫu số V2 dùng số hộp ≤50 m thực tế của `r2_L2_T.csv`).
+
+Trà cần tự chốt hành động cùng mục tiêu theo lỗi V1 của mình. Không tự chọn thay người khác; bảng trên cung cấp số làm cơ sở thảo luận. Chưa có CR được duyệt; giữ nguyên guideline v0.
 
 ## Ca cần xác minh trước khi dùng bảng làm kết luận chất lượng
 
