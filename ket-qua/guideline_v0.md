@@ -2,7 +2,7 @@
 
 **Người soạn:** Hoàng Trọng Trà (`Tra`) · **Phạm vi:** vòng 1, trước CR/đơn đổi yêu cầu.
 
-Chỉ dùng frame coach giao; xét tâm hộp với `sqrt(x²+y²) ≤ 50 m`. Năm lớp: **Car, Truck, Bus, Pedestrian, Cyclist**. Dùng cuboid **Shape**, mét và yaw radian từ +x ngược chiều kim đồng hồ; x trái, y sau, z lên. Cyclist bao xe và người lái/ngồi trên xe; người dắt xe là Pedestrian; xe hai bánh không người không vẽ.
+Dùng 24 frame trong `schedule.csv`, nhóm tự sinh từ ZIP BTC theo hướng dẫn BTC do Trà xác nhận; xem `session.md`. Xét tâm hộp với `sqrt(x²+y²) ≤ 50 m`. Năm lớp: **Car, Truck, Bus, Pedestrian, Cyclist**. Dùng cuboid **Shape**, mét và yaw radian từ +x ngược chiều kim đồng hồ; x trái, y sau, z lên. Cyclist bao xe và người lái/ngồi trên xe; người dắt xe là Pedestrian; xe hai bánh không người không vẽ.
 
 **Quy tắc kiểm — áp dụng cho T, K1 và K2**
 

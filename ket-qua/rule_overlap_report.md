@@ -36,7 +36,7 @@ python -X utf8 -m unittest discover -s tests -p test_tools.py -v
 
 ## Đo trên dữ liệu thật sau vòng 1
 
-Hiện chưa có danh sách frame Day24 được giao, SEED, snapshot hoặc audit vòng 1 trong repo. Vì vậy **recall và precision thực chưa đo**; không dùng kết quả tự tạo để điền số thay thế. Sau khi Anh tích hợp đủ luật và có hồ sơ vòng 1:
+Đã tự sinh danh sách frame và SEED theo hướng dẫn BTC do Trà xác nhận; xem `session.md` và `schedule.csv`. Hiện chưa có snapshot hoặc audit vòng 1 trong repo. Vì vậy **recall và precision thực chưa đo**; không dùng kết quả tự tạo để điền số thay thế. Sau khi Anh tích hợp đủ luật và có hồ sơ vòng 1:
 
 ```powershell
 python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf "THU_MUC_DATA_VF" --round 1 --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json
