@@ -144,19 +144,60 @@ def rule_heading_pca(box, ctx):
     return ["E1"] if diff > math.radians(30.0) else []
 
 
-def rule_center_offset(box, ctx):
-    """R_CENTER_OFFSET / E7: point cloud midpoint in box-local XY is strongly off-center."""
-    pts = _above_ground_points(box, ctx)
-    if len(pts) < 12:
-        return []
-    dx = pts[:, 0] - box["x"]
-    dy = pts[:, 1] - box["y"]
+# Chung's contribution (TV4 · QA Lead): R_CENTER_OFFSET / E7.
+CENTER_GROUND_MARGIN = 0.25
+CENTER_MIN_POINTS = 12
+CENTER_OFFSET_MAX = 0.35
+CENTER_PERP_COS = 0.35  # |cos(angle)| < 0.35 (~20 deg from perpendicular): both ends visible
+
+
+def _center_offset_m(box, ctx):
+    """View-aware horizontal center offset (m) of above-ground points inside a cuboid.
+
+    Filters points above local ground + 0.25 m (falling back to box bottom + 0.25 m
+    when ground_z is unavailable) and uses the local 5th-95th percentile midpoint
+    so dense near-face returns do not bias the estimate. Shifts toward the LiDAR
+    origin (0, 0) along a sensor-facing axis are explained by single-sided
+    self-occlusion unless an empty gap remains on the sensor-facing edge itself.
+    """
+    pts = ctx.points_in_box(box)
+    if len(pts) < CENTER_MIN_POINTS:
+        return None
+    ground = ctx.ground_z(box)
+    z_floor = (ground if ground is not None else box["z"] - box["h"] / 2) + CENTER_GROUND_MARGIN
+    above = pts[pts[:, 2] > z_floor]
+    if len(above) < CENTER_MIN_POINTS:
+        return None
+
     c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    dx = above[:, 0] - box["x"]
+    dy = above[:, 1] - box["y"]
     u = c * dx + s * dy
     v = -s * dx + c * dy
-    mid_u = 0.5 * (float(np.percentile(u, 5)) + float(np.percentile(u, 95)))
-    mid_v = 0.5 * (float(np.percentile(v, 5)) + float(np.percentile(v, 95)))
-    if abs(mid_u) > max(0.35, 0.30 * box["l"]) or abs(mid_v) > max(0.35, 0.30 * box["w"]):
+
+    u5, u95 = float(np.percentile(u, 5)), float(np.percentile(u, 95))
+    v5, v95 = float(np.percentile(v, 5)), float(np.percentile(v, 95))
+    u_mid, v_mid = 0.5 * (u5 + u95), 0.5 * (v5 + v95)
+
+    # Vector from box center to LiDAR sensor (0, 0) in box-local (u, v) frame.
+    su = -(c * box["x"] + s * box["y"])
+    sv = -(-s * box["x"] + c * box["y"])
+    r = math.hypot(su, sv)
+
+    near_u = max(0.0, (box["l"] / 2 - u95) if su > 0 else (box["l"] / 2 + u5))
+    near_v = max(0.0, (box["w"] / 2 - v95) if sv > 0 else (box["w"] / 2 + v5))
+
+    eu = abs(u_mid) if (r < 1e-6 or u_mid * su <= 0 or abs(su) / r < CENTER_PERP_COS) else near_u
+    ev = abs(v_mid) if (r < 1e-6 or v_mid * sv <= 0 or abs(sv) / r < CENTER_PERP_COS) else near_v
+    return math.hypot(eu, ev)
+
+
+def rule_center_offset(box, ctx):
+    """R_CENTER_OFFSET / E7: review cuboids whose above-ground point cluster is off-center."""
+    offset = _center_offset_m(box, ctx)
+    if offset is None:
+        return []
+    if offset > CENTER_OFFSET_MAX and not math.isclose(offset, CENTER_OFFSET_MAX, rel_tol=0, abs_tol=1e-12):
         return ["E7"]
     return []
 

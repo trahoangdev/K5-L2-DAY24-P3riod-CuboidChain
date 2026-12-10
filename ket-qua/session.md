@@ -23,7 +23,7 @@
 | `L1` | `s02f39 s05f12 s05f44 s03f44 s03f50 s02f02` | `Tra` | `Anh` | `Long` | [47 · job 55](http://localhost:8080/tasks/47/jobs/55) |
 | `L2` | `s02f18 s04f54 s03f16 s03f10 s02f00 s04f45` | `Anh` | `Long` | `Chung` | `53` |
 | `L3` | `s04f43 s04f20 s03f36 s01f25 s02f48 s01f28` | `Long` | `Chung` | `Tra` | *(điền sau T2)* |
-| `L4` | `s05f43 s01f56 s01f47 s01f44 s05f46 s04f10` | `Chung` | `Tra` | `Anh` | *(điền sau T2)* |
+| `L4` | `s05f43 s01f56 s01f47 s01f44 s05f46 s04f10` | `Chung` | `Tra` | `Anh` | `50` |
 
 ## Thay đổi ở Vòng 2 (`145′`)
 - **Đơn đổi yêu cầu (Coach)**: *(cập nhật ở 145′)*
