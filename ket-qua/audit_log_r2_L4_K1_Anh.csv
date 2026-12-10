@@ -1,0 +1,2 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L4,s05f46,52018,Car,Chung,Anh,2,E3,chinh,co,PL,"[R-P3RIOD-06] Co 16 diem noc xe nho vuot top=0.33m len z=0.39m sau khi ha day; tang h 1.48->1.57m, z -0.41->-0.36m, giu nguyen day -1.15m sat nen -1.19m. 13 co script con lai da xac minh co nham va giu nguyen.",khong
