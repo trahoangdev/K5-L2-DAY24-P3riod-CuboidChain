@@ -1,6 +1,6 @@
 # L3 · Ghi chú xem sơ bộ camera và LiDAR
 
-**Long · Trạng thái:** sàng lọc ca cần kiểm, chưa hoàn tất lượt T, không phải nhật ký K1/K2.
+**Long · Mốc lịch sử trước tự kiểm:** sàng lọc ca cần kiểm, không phải nhật ký K1/K2. Bản T hiện đã xuất sau tự kiểm và AI kiểm lại; xem `L3_recheck_report.md` để biết các sửa đã lưu và việc còn lại.
 
 Đã tạo 6 sheet bằng `scripts/vf_qa.py` của Day14: 7 ảnh camera đã chiếu cuboid theo calibration + BEV cho từng frame. Dùng ID thật từ `r0_L3.csv`. Tất cả **79/79 hộp** chiếu được lên ít nhất một camera. Đã xem tổng quan cả sáu sheet; các quan sát dưới đây còn cần phóng to ảnh và kiểm vị trí/độ xa trong cloud. Không suy ra độ đúng chỉ từ việc chiếu được.
 

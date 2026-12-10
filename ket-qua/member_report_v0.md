@@ -52,4 +52,4 @@ $env:PYTHONUTF8 = '1'
 ./.venv/Scripts/python.exe -m labkit --checkpoint round-1
 ```
 
-Đối chiếu `snapshot_inventory.csv`: r0 và T/K1/K2 phải đủ cho 4 phần việc, không chép r0 làm snapshot đã kiểm. Sheet ghi L2 r0 đã xong nhưng file chưa được nhận trong checkout này; cần Anh bàn giao. Báo cáo dùng phản hồi nghề nghiệp, không xếp hạng người kiểm.
+Đối chiếu `snapshot_inventory.csv`: hiện nhận 5/28 snapshot — r0 L1/L2/L3 và T L2/L3. Vòng 1 còn thiếu 11 snapshot, gồm mọi bản K1/K2; chưa có dòng audit thật để lập hai bảng kết quả ở trên. Long đã chuẩn bị ghi chú K1 L2 trong `L2_K1_review_notes.md`, chưa lưu lượt K1 tại máy Anh. Không chép r0/T làm snapshot của người kiểm. Báo cáo dùng phản hồi nghề nghiệp, không xếp hạng người kiểm.

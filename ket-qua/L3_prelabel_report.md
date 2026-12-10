@@ -30,6 +30,8 @@ Không có dự đoán Truck/Bus; chưa kết luận cảnh không có vật thu
 
 ## Danh sách cần kiểm
 
+**Cập nhật sau Long tự kiểm và AI kiểm lại:** đã sửa 4 hộp, thêm 1 Pedestrian, xuất `snapshots/r1_L3_T.csv` với **74 hộp**. Chi tiết trong `L3_recheck_report.md`; danh sách cờ hiện hành là `L3_review_queue_T.csv` (25 cờ với 7 luật). Các số r0 dưới đây là mốc lịch sử, không mô tả trạng thái task hiện tại.
+
 Chạy 5 luật đang có trên r0 tạo **16 cờ / 15 hộp**: R_DAY 12, R_HEADING_PCA 4; R_SIZE/R_PTS/R_OVERLAP 0. Cờ chỉ là nghi vấn, chưa dùng làm audit hoặc precision/recall V1.
 
 `L3_review_queue.csv` ghi từng frame/ID, số đo và ngưỡng. Có 15 hình BEV/Side ở `local/bev_r0_L3/`, không đưa lên repo. Đã xem 4 ca PCA và 2 ca đáy bằng BEV/Side. Đã tạo và xem tổng quan 6 sheet chiếu r0 lên 7 camera bằng calibration, ở `local/camera_r0_L3/`; 79/79 hộp chiếu được lên ít nhất một camera. Đây chưa phải kiểm chi tiết và xác nhận/sửa toàn bộ nhãn; xem `L3_visual_review.md` về các ca cần soi tiếp.
@@ -54,6 +56,6 @@ Hai ca mơ hồ để thử cách ghi bằng chứng trước khi chốt guideli
 | 2 | K1 | L1, máy Tra | r2_L1_K1.csv |
 | 2 | K2 | L2, máy Anh | r2_L2_K2.csv |
 
-T cần kiểm cả 79 hộp và quét vùng ≤50 m tìm vật thiếu, sửa theo guideline v0, giữ r0 rồi xuất `r1_L3_T.csv`. Chung kiểm K1 và Tra kiểm K2 trên máy Long theo lịch. Các lượt Long trên L1/L2 cần phần việc đã lưu ở máy tác giả; không chuyển task sang máy khác hoặc thay người kiểm.
+Long đã tự kiểm, có AI kiểm lại các ca nêu trong `L3_recheck_report.md` và đã xuất `r1_L3_T.csv`; r0 giữ nguyên. Chung kiểm K1 và Tra kiểm K2 trên máy Long theo lịch. Các lượt Long trên L1/L2 cần phần việc đã lưu ở máy tác giả; không chuyển task sang máy khác hoặc thay người kiểm.
 
-Audit Lead tiếp nhận snapshot cả nhóm, gom audit có bằng chứng ngay sau mỗi lượt. Chưa có các snapshot đã kiểm nên chưa tính accept/edit/delete/missed, chi phí sửa, tỷ lệ tiết kiệm, điểm yếu, mức cải thiện hay kết quả Gold. Chưa thực hiện vòng 2 hoặc chốt CR/Đơn 145′.
+Audit Lead đã nhận thêm r0 L1/L2 và T của L2, hiện có 5/28 snapshot. Chỉ có chi phí tạm r0→T của L3; chưa có K2 cả nhóm để tính chi phí cuối, điểm yếu V1 đủ nhóm, mức cải thiện hay Gold. Chưa thực hiện vòng 2 hoặc chốt CR/Đơn 145′.

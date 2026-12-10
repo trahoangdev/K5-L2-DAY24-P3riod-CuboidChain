@@ -47,9 +47,10 @@
 
 ## Tiến độ máy Long · 2026-12-10
 
-- CVAT local máy Long: **2.84.1**, SDK **2.84.0** (cùng nhánh); dùng PAT trong `.env`, không ghi token vào hồ sơ. Thông tin 2.74.1 ở mục Trà phía trên thuộc bản ghi trước đó, không dùng để mô tả môi trường máy Long.
-- Task L3: [D14-DAY24-P3RIOD-L3-A · ID 9](http://localhost:8080/tasks/9), job 9. API xác nhận đủ 6 frame L3, mỗi frame có 7 ảnh camera liên quan, 5 lớp cuboid, **79 Shape**, không có Track/Tag. CVAT sắp xếp frame theo tên; CSV xuất dùng mã frame, không giả định chỉ số CVAT bằng thứ tự trong lịch.
+- CVAT local máy Long: **2.84.1**, SDK **2.84.0** (cùng nhánh); dùng PAT trong `.env`, không ghi token vào hồ sơ. Thông tin 2.74.1 ở mục Trà phía trên mô tả môi trường máy Trà, không phải CVAT máy Long.
+- Task L3: [D14-DAY24-P3RIOD-L3-A · ID 9](http://localhost:8080/tasks/9), job 9. API xác nhận đủ 6 frame L3, mỗi frame có 7 ảnh camera liên quan, 5 lớp cuboid; ban đầu **79 Shape** ở r0, hiện **74 Shape** sau lượt tác giả, không có Track/Tag. CVAT sắp xếp frame theo tên; CSV xuất dùng mã frame, không giả định chỉ số CVAT bằng thứ tự trong lịch.
 - Đã giải nén ZIP BTC vào `data/Data-VF` bị ignore. Sáu BIN L3 khớp dung lượng và CRC32 của `frame_manifest.csv`. PointPillars CPU qua selftest gồm suy luận `s05f40`; dùng cấu hình chung của Quốc Anh, blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`.
 - Đã nạp đủ 79 hộp, bỏ qua 0; xuất bản gốc `snapshots/r0_L3.csv`, SHA256 `2f1172243946b159dfdb214c26a6c0d072b31fcf7db9bfc9ca6a18dca18b4796`. Giữ nguyên r0; chi tiết trong `L3_prelabel_report.md`.
-- Long đã tích hợp `rule_heading_pca` và chuẩn bị hồ sơ Audit Lead. `audit_log_r1/r2.csv` hiện chỉ có tiêu đề, **chưa có kiểm chéo**. Các báo cáo thành viên và nội dung Slide 3 là bản chuẩn bị, chưa có số V1/V2. Không sao chép r0 thành các snapshot đã kiểm.
-- Kiểm kê trong checkout này: **1/28 snapshot** đã nhận (r0 L3); sheet ghi r0 L2 đã xong trên máy Anh nhưng CSV chưa được bàn giao vào repo. Dùng `scripts/long_audit_status.py` cập nhật kiểm kê khi nhận thêm hồ sơ.
+- Sau Long tự kiểm, đọc từ API được 73 hộp. AI hỗ trợ kiểm lại: sửa 4 hộp, thêm 1 Pedestrian ID 7611 cách 10,072 m; đã lưu API và xuất `snapshots/r1_L3_T.csv` gồm **74 hộp**, SHA256 `7ae1d3ec6371588e8044dc498248431d62563362ae4f46d2a7243c07db2179b7`. Chi tiết và các cờ K1 cần xem trong `L3_recheck_report.md`, `L3_review_queue_T.csv`. Đây là lượt T, chưa phải Chung K1 hoặc Tra K2.
+- Đã ghép script từ nhóm: giữ PCA đã kiểm thử của Long và nhận hai luật center-offset/ground-ghost; tổng **7 luật**, 43 kiểm thử repo đạt sau ghép. `audit_log_r1/r2.csv` hiện chỉ có tiêu đề, **chưa có kiểm chéo hoàn tất**. Báo cáo thành viên và Slide 3 còn chờ số V1/V2 đủ nhóm.
+- Kiểm kê sau pull: **5/28 snapshot** (r0 L1/L2/L3 và T L2/L3). Đã chuẩn bị kiểm từ CSV T L2 trong `L2_K1_review_notes.md`; chưa sửa/lưu task 53 ở máy Anh, chưa tạo K1 giả. Mốc vòng 1 còn thiếu 11 snapshot. Dùng `scripts/long_audit_status.py` cập nhật kiểm kê khi nhận thêm hồ sơ.

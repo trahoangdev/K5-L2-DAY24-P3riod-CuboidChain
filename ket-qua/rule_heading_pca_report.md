@@ -27,7 +27,9 @@ Nguồn: `snapshots/r0_L3.csv`, 79 hộp. Có **4 cờ PCA**, trên đúng ID CV
 
 Đã xem hình BEV/Side của bốn ca: nhiều điểm tập trung ở mặt ngắn/miền quan sát hẹp, nên chưa xác nhận đây là bốn lỗi E1. Tất cả giữ trạng thái `chua_xac_minh` trong `L3_review_queue.csv`. Chưa có audit V1 có ID đối chiếu nên **recall và precision trên nhãn thật chưa đo (`null`)**. Không chạy evaluator trên r0 hoặc K2 để thay cho T/K1.
 
-Khi có đủ đầu vào, Script Lead chạy evaluator trên T/K1 của **cả 4 phần việc**, nối audit theo lịch đúng vòng; mở từng cờ chưa khớp audit trước khi kết luận cờ nhầm. Các luật còn lại do thành viên phụ trách tích hợp; hiện `checks.py` có **5 luật**, chưa đạt mốc ≥6 của nhóm.
+Khi có đủ đầu vào, Script Lead chạy evaluator trên T/K1 của **cả 4 phần việc**, nối audit theo lịch đúng vòng; mở từng cờ chưa khớp audit trước khi kết luận cờ nhầm. Đã ghép cập nhật từ `main`: giữ bản PCA đã kiểm thử của Long, nhận thêm helper lọc điểm trên nền cùng `rule_center_offset` và `rule_ground_ghost` do nhóm tích hợp. Hiện `checks.py` có **7 luật**; 43 kiểm thử repo sau ghép đều đạt. Việc ghép không đổi guideline v0 hoặc coi cờ là lỗi đã xác nhận.
+
+Trên T L3 (74 hộp): 2 cờ PCA; trên T L2 (66 hộp trong 50 m): 2 cờ PCA. Các số này là cờ trên snapshot chưa qua người kiểm, không phải recall/precision cuối. Chi tiết trường hợp không nên xoay theo PCA trong `L3_recheck_report.md` và `L2_K1_review_notes.md`.
 
 ## Cách chạy
 
