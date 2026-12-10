@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # Cổng QC Vòng 2 · Long · K2 L2
 
 - Đầu vào `snapshots/r2_L2_K1.csv` (67 hộp, 66 hộp trong 50 m); đầu ra `snapshots/r2_L2_K2.csv` (giữ 67 ID).

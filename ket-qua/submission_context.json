@@ -1,0 +1,16 @@
+{
+  "lab_date": "2026-12-10",
+  "review_date": "2026-12-11",
+  "deadline": "2026-12-11T12:00:00+07:00",
+  "deadline_source": "Nguoi nop xac nhan trong chat ngay 11/12/2026: duoc gia han vao 12h trua nay.",
+  "coach_approved_cr_ids": [],
+  "coach_approval_evidence": null,
+  "change_order_or_waiver": null,
+  "coach_trap_frames": [],
+  "trap_frame_evidence": null,
+  "remote_csv_review_accepted": null,
+  "cvat_274_exception_accepted": null,
+  "gold_results": null,
+  "lms_submitted_members": [],
+  "exit_ticket_confirmed_members": []
+}

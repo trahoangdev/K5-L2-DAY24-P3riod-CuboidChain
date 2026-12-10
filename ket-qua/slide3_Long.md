@@ -1,16 +1,20 @@
-# Slide 3 · Điểm yếu → Hành động → Kết quả V2
+# Cải thiện v1 · sau đối soát
 
-**Người soạn/trình bày:** Long · **Bản tạm tính V1, chờ K2 L3 và toàn bộ V2.**
+Hậu kiểm ngày 11/12/2026: log nguồn giữ nguyên 104 dòng vòng 1 và 7 dòng vòng 2. Sau đối soát: **97 / 1 dòng** dùng đo; **5 tinh chỉnh** và **8 ca chờ phân xử** nằm trong `audit_corrections.json`. Không coi cờ script, số dòng audit hoặc việc giữ nguyên nhãn là kết quả Gold.
 
-| Thành viên | Điểm yếu V1 có số | Hành động đã chốt | V1 → V2 (cùng đơn vị) | Mục tiêu | % đạt |
-| --- | --- | --- | --- | --- | --- |
-| Tra | L1: 2 E3 nguồn T (mã cần xác minh ngưỡng) | Chờ Trà tự chốt | V1 tạm 2 → V2 N/D | N/D | N/D |
-| Anh | L2: 4 lỗi nguồn T (3 E2, 1 E3) | Chờ Anh tự chốt | V1 4 → V2 N/D | N/D | N/D |
-| Long | L3: 3 E2 nguồn T (chờ K2) | So đáy hộp với nền cục bộ trên LiDAR Side/Front và camera cho từng vật | V1 tạm 3 → V2 N/D | 0 E2 nguồn T | N/D |
-| Chung | L4: E5 nguồn T = 5/21 lỗi; 0,56 E5/10 hộp (89 hộp ≤50 m) | Quét 7 camera/frame L4 và chạy QC `checks.py` trước khi lưu T | E5: 0,56 → V2 N/D; tổng: 2,36 → V2 N/D lỗi/10 hộp | E5 = 0,00; tổng ≤0,50 lỗi/10 hộp | N/D |
+Đủ 8/8 log mỗi vòng và 28/28 snapshot. Audit dùng đo giảm 97→1 dòng (99.0%). Đây là số dòng ghi nhận sau đối soát, không phải tỷ lệ lỗi toàn lô hoặc kết quả Gold.
 
-**CR đã duyệt và tác động:** chờ `cr_form.csv` và kết quả đo; không trình bày CR chưa duyệt như thay đổi đã áp dụng.
+| Thành viên | Chỉ số | V1 (lỗi/10 hộp) | V2 (lỗi/10 hộp) | Mức đạt nội bộ |
+| --- | --- | --- | --- | --- |
+| Tra | E3 nguồn T | Chờ phân xử 2/75 | 0/75 = 0,00 | Chưa tính |
+| Anh | E2 nguồn T | 3/66 × 10 = 0,4545 | 0/66 = 0,00 | 100% |
+| Long | E2 nguồn T | 3/74 × 10 = 0,4054 | 0/83 = 0,00 | 100% |
+| Chung | E5 nguồn T | 5/89 × 10 = 0,5618 | 0/84 = 0,00 | 100% |
 
-**Lời trình bày sau khi có số:** nêu điểm yếu bằng tử/mẫu số, thao tác thay đổi, số V2 và mức đạt mục tiêu; giải thích khác biệt về phần việc/độ phủ khi vai K1 đổi. Không xếp hạng thành viên. Ba mã E2/E3 trong log K1 L1 cần đối chiếu ngưỡng trước khi chốt số của Trà.
+Cùng định nghĩa: lỗi nguồn T / 10 hộp ≤50 m ở snapshot T cùng vòng. Mức đạt = clamp((V2−V1)/(mục tiêu−V1),0,1). Không chốt 7 điểm cải thiện của nhóm khi baseline Tra chưa phân xử; Coach quyết định kết quả chính thức. Nếu hai ca E3 của Tra không được tính, baseline=0 và mục tiêu=0 không tạo thành cải thiện, thành viên đó được 0 theo rubric.
 
-Nguồn khi hoàn thiện: `member_report_v0.md`, `member_report_v1.md`, hai audit report và CR đã duyệt. Chung ghép vào `present.pdf` đủ 5 slide. Bản này chưa phải slide kết quả cuối; không chèn ảnh camera/CVAT/BEV.
+Vòng 2 còn 1 lỗi dùng đo: s03f10/#9247, E3 nguồn T, lượt K2 Long. Hộp cao 2,386→1,958 m (chênh 21,86% so với hộp sau sửa), script không cờ; đây là ca cần kiểm nóc khi dời đáy. Hai ca E3 khác nguồn T ở L2 đang chờ phân xử; mục tiêu phụ tổng lỗi của Anh chưa thể chốt từ riêng một dòng đã xác nhận.
+
+Đổi vai: Tra K1 L4→L3, K2 L3→L4; Anh K1 L1→L4, K2 L4→L1; Long K1 L2→L1, K2 L1→L2; Chung K1 L3→L2, K2 L2→L3.
+
+V2 đã có ghi chép chạy checks.py trước chuyền; bản cuối L1/L2/L3/L4 giữ 10/7/13/13 cờ có giải trình. Các ghi chép này không xác nhận Coach đã chấp thuận kiểm CSV từ xa, CVAT cũ hoặc CR. QC5 hiện HOLD; xem decision.md.

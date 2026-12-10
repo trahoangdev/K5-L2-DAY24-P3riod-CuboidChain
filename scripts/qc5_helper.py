@@ -26,11 +26,12 @@ def load_schedule(path):
 
 
 def bundle_sha256(paths):
+    """Hash names and UTF-8/LF content so Windows and the committed fork agree."""
     digest = hashlib.sha256()
     for path in sorted(paths, key=lambda p: p.name):
         digest.update(path.name.encode("utf-8"))
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(path.read_text(encoding="utf-8-sig").encode("utf-8"))
         digest.update(b"\0")
     return digest.hexdigest()
 

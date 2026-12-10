@@ -1,6 +1,8 @@
-# Guideline v1 · P3riod · K5-L2 · Day 24
+# Guideline v1 · bản nhóm đã thử, chờ Coach duyệt
 
-**Người soạn:** Hoàng Trọng Trà (`Tra`) · **Phiên bản:** `v1` (áp dụng toàn bộ Vòng 2, từ bản cuối Vòng 1 `r1_L<n>_K2.csv` theo `ket-qua/schedule_r2.csv`).
+**Người soạn:** Hoàng Trọng Trà (`Tra`) · **Phiên bản ghi nhận:** `v1-draft` (nhóm đã dùng thử ở Vòng 2, từ bản cuối Vòng 1 `r1_L<n>_K2.csv` theo `ket-qua/schedule_r2.csv`).
+
+> **Đối soát ngày 11/12/2026:** Cả 4 CR đang `cho_duyet`; đồng thuận nhóm không thay cho Coach duyệt. Chưa có đơn A/B hoặc miễn áp dụng. Các quy tắc dưới đây ghi lại cách nhóm đã thử, không xác nhận đã đổi guideline đúng quy trình. Để nghiệm thu cần Coach duyệt hoặc kiểm lại theo yêu cầu được xác nhận. Ngưỡng gốc v0 vẫn là căn cứ đối soát lỗi. Số 104/29/7 trong phần căn cứ cũ là log thô tại lúc đề xuất; số đo hiện hành xem `script_report.md` và `audit_corrections.json`.
 
 ## Changelog `v0 → v1` (đối chiếu `ket-qua/cr_form.csv`)
 
@@ -19,7 +21,7 @@
 - Phạm vi: tâm hộp `sqrt(x² + y²) ≤ 50 m`. Năm lớp: **Car, Truck, Bus, Pedestrian, Cyclist**. Hệ trục: `x` trái, `y` sau (`-y` trước), `z` lên; `yaw` radian ngược chiều kim đồng hồ từ `+x`.
 - `Cyclist` gồm xe hai bánh + người lái/ngồi; người dắt bộ là `Pedestrian`; xe đỗ không người không vẽ hộp.
 
-## Quy tắc kiểm Vòng 2 (đã tích hợp `CR-01..CR-04`)
+## Quy tắc nhóm đã thử ở Vòng 2 (CR chưa có bằng chứng Coach duyệt)
 
 | Rule ID | Tiêu chí và thao tác bắt buộc ở Vòng 2 |
 | --- | --- |
@@ -31,7 +33,7 @@
 | `[R-P3RIOD-06]` Kích thước & tâm *(CR-02)* | 6 mặt ôm sát vật (tính cả gương/phần chìa và phần khuất suy luận được); sai mỗi chiều `≤ 15%` so với vật/Bảng 4.3 Day 13. Với `Truck`/`Bus`/`Cyclist` và hộp mới thêm, kiểm kỹ điểm đỉnh (`z98`) và hai đầu `u` trên Top/Side để không cắt ngắn hay thiếu chiều cao `E3`. Tâm lệch rõ (`> 0,30 m`): soi `E7`. |
 | `[R-P3RIOD-07]` Đủ vật, không hộp ma & Cổng QC *(CR-03)* | Trước khi xuất snapshot ở mỗi lượt, quét đủ **7 ảnh camera + BEV vùng ngoài hộp** trong bán kính `≤ 50 m` (ưu tiên `≤ 30 m` cho `Cyclist`/`Pedestrian` và xe sau xe gần) để chặn `E5`, đồng thời xóa hộp ma `E6` sau xác minh camera. |
 
-## Quy trình Cổng QC bắt buộc ở Vòng 2
+## Quy trình Cổng QC nhóm đã ghi nhận ở Vòng 2
 
 1. Xuất phát từ `ket-qua/snapshots/r1_L<n>_K2.csv` (giữ nguyên toàn bộ `box_id` cũ; hộp mới nếu có đánh ID tăng tiếp không trùng).
 2. Chạy cổng QC 7 luật trước khi chuyền máy:

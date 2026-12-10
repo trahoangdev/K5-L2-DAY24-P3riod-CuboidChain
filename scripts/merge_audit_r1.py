@@ -7,6 +7,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.audit_corrections import apply_corrections, canonical_bytes
 OUT = ROOT / 'ket-qua'
 FIELDS = 'round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu'.split(',')
 PATTERN = re.compile(r'audit_log_r1_(L[1-4])_(K[12])_(Tra|Anh|Long|Chung)\.csv$')
@@ -51,20 +53,24 @@ def main():
                 raise ValueError(f'{path.name}:{number}: lỗi trùng')
             seen_errors.add(key)
         manifest.append(dict(file=path.name, rows=len(rows),
-                             sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                             sha256=hashlib.sha256(canonical_bytes(path.read_bytes())).hexdigest()))
         collected.extend(rows)
     target = OUT / 'audit_log_r1.csv'
     old = read(target) if target.exists() else []
     if any(row not in collected for row in old):
         raise ValueError('audit_log_r1.csv có dòng riêng chưa nằm trong log thành viên; dừng để tránh mất dữ liệu')
+    source_rows = len(collected)
+    collected, excluded = apply_corrections(collected, OUT / 'audit_corrections.json', 1)
     with target.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, FIELDS, lineterminator='\n')
         writer.writeheader(); writer.writerows(collected)
     (OUT / 'audit_merge_r1.json').write_text(json.dumps(dict(
-        rows=len(collected), sources=manifest,
+        rows=len(collected), source_rows=source_rows, sources=manifest,
+        sha256_scheme='utf8-lf',
+        excluded_corrections=[entry['correction_id'] for entry in excluded],
         missing_passes=[f'{lat}_{role}' for lat in sorted(schedule) for role in ('K1','K2')
                         if (lat, role) not in seen_passes],
-        note='Log nguồn giữ nguyên; dòng audit chưa tự xác thực chất lượng nhãn.'
+        note='Log nguồn giữ nguyên. Hiệu chỉnh từng dòng nằm trong audit_corrections.json; chỉ audit đã đối soát được dùng tính số đo.'
     ), ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(f'Merged {len(collected)} rows from {len(sources)} logs; {8-len(sources)} passes missing')
 

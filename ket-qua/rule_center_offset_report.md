@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # Bàn giao R_CENTER_OFFSET · Chung (TV4) · P3riod
 
 **Phạm vi:** luật mới #3 được giao cho Chung (`TV4 · QA Lead`) ở tab `03_KeHoach_240Phut`. Đã tích hợp vào [checks.py](checks.py) cùng 3 luật starter và các luật của Tra, Long, Anh (tổng **7 luật ≥ 6 luật**: `R_DAY`, `R_SIZE`, `R_PTS`, `R_OVERLAP`, `R_HEADING_PCA`, `R_CENTER_OFFSET`, `R_GROUND_GHOST`). Tài liệu này là ghi chú bàn giao luật, chưa thay thế `script_report.md` toàn nhóm.

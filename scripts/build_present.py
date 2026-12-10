@@ -156,7 +156,7 @@ def build_slide1(out_dir, prelabel_mod):
     kpis = [
         ("Gói dữ liệu VF", "24 frame (6×4)", "SEED=202624 · 5 seq"),
         ("Pre-label r0", f"{total_pre} hộp", "1 best_config.json chung"),
-        ("Bản nhãn V1", f"{total_fin} hộp", f"Giữ {total_kept} · Sửa {total_edit}"),
+        ("Sau vòng 1 (v0)", f"{total_fin} hộp", f"Giữ {total_kept} · Sửa {total_edit}"),
         ("Tiết kiệm công vẽ", f"{total_sav:.1f}%", f"Chi phí {total_cost} / {total_fin}"),
     ]
     for i, (k, v, sub) in enumerate(kpis):
@@ -217,7 +217,7 @@ def build_slide2(out_dir):
     fig, ax_bg = new_slide(
         2,
         "Dây chuyền 4 người × 3 lượt & Phân vai cố định",
-        "Không ai tự kiểm việc của mình · Vòng 2 đảo chỗ K1 ↔ K2 & qua cổng QC checks.py",
+        "Đảo K1 ↔ K2 · Kiểm CSV từ xa: chờ Coach chấp nhận ngoại lệ",
         "Anh (TV2)",
     )
 
@@ -273,9 +273,10 @@ def build_slide2(out_dir):
         f"• Quy mô gói: 24 frame (4 × 6 frame)",
         f"• Snapshot hiện có: {r1_snaps}/16 V1 · {r2_snaps}/12 V2",
         f"• Tổng cuboid bản mới nhất: {v1_boxes} hộp",
-        f"• Năng suất ước tính: ~{round(v1_boxes / 1.5, 1)} hộp / giờ kiểm",
-        "• Ràng buộc ID: giữ nguyên 100% box_id",
-        "  giữa lượt T → K1 → K2 để nối audit.",
+        "• Trong 50 m: 308 hộp; ngoài 50 m: 3 hộp",
+        "• Chưa có tổng phút thực tế của hai vòng:",
+        "  chưa tính năng suất hộp/giờ.",
+        "• Nối audit theo frame + ID; giữ dấu vết thêm/xóa.",
     ]
     ax_bg.text(0.715, 0.455, "\n".join(stats), color=TEXT, fontsize=8.8, va="top", linespacing=1.65)
     return fig
@@ -323,31 +324,33 @@ def build_slide3(out_dir, meta):
     rates = []
     for m in members:
         v2_s = f"{m['v2']:.2f}" if m["v2"] is not None else "Chờ V2"
-        r_s = f"{100 * m['rate']:.0f}%" if m["rate"] is not None else "Chờ V2"
+        r_s = f"{100 * m['rate']:.0f}%" if m["rate"] is not None else "Chờ phân xử"
         if m["rate"] is not None:
             rates.append(m["rate"])
-        rows.append([m["name"], m["weak"], m["action"], f"{m['v1']:.2f}", f"{m['target']:.2f}", v2_s, r_s])
+        v1_s = f"{m['v1']:.2f}" if m["v1"] is not None else "Chờ phân xử"
+        rows.append([m["name"], m["weak"], m["action"], v1_s, f"{m['target']:.2f}", v2_s, r_s])
     avg_rate = (sum(rates) / len(members)) if len(rates) == len(members) else None
     score_7 = round(7 * avg_rate, 2) if avg_rate is not None else None
     rows.append(["Tổng nhóm", f"Audit R1: {total_r1_rows} dòng · CR: {cr_approved}/{cr_total} duyệt",
                  "Công thức: 7 × TB mức đạt 4 thành viên", "—", "—",
-                 f"{score_7:.2f}/7 đ" if score_7 is not None else "Chờ V2",
+                 f"{score_7:.2f}/7 đ" if score_7 is not None else "Chờ phân xử",
                  f"{100 * avg_rate:.1f}%" if avg_rate is not None else "—"])
     draw_table(ax_tbl, headers, rows, col_widths=[0.11, 0.24, 0.29, 0.09, 0.09, 0.10, 0.08], font_size=8.6, row_height=2.0)
 
     # Bottom-left: V1 vs V2 comparison chart
     ax_ch = fig.add_axes([0.06, 0.11, 0.52, 0.27])
     names = [m["name"] for m in members]
-    v1_vals = [m["v1"] for m in members]
+    v1_vals = [m["v1"] if m["v1"] is not None else np.nan for m in members]
     v2_vals = [m["v2"] if m["v2"] is not None else 0.0 for m in members]
     x = np.arange(len(names))
     ax_ch.bar(x - 0.18, v1_vals, 0.34, label="Vòng 1 (lỗi / 10 hộp)", color=VIN_RED, alpha=0.85)
     ax_ch.bar(x + 0.18, v2_vals, 0.34, label="Vòng 2 (lỗi / 10 hộp)", color=OK_GREEN)
     ax_ch.set_xticks(x)
     ax_ch.set_xticklabels(names, fontsize=9, fontweight="bold")
-    ax_ch.set_ylim(0, max(max(v1_vals + v2_vals, default=1.0) * 1.35, 0.2))
+    finite_vals = [v for v in v1_vals + v2_vals if np.isfinite(v)]
+    ax_ch.set_ylim(0, max(max(finite_vals, default=1.0) * 1.35, 0.2))
     ax_ch.set_ylabel("Lỗi / 10 hộp", fontsize=8.5)
-    ax_ch.set_title("So sánh chỉ số cá nhân V1 vs V2 (cùng đơn vị)", fontsize=9.5, fontweight="bold", color=VIN_DARK)
+    ax_ch.set_title("Lỗi đã đối soát / 10 hộp (Trà: chờ phân xử E3)", fontsize=9.5, fontweight="bold", color=VIN_DARK)
     ax_ch.legend(fontsize=8, loc="upper right")
     ax_ch.grid(axis="y", alpha=0.3)
 
@@ -432,11 +435,14 @@ def build_slide4(out_dir, meta):
     ax_bg.add_patch(FancyBboxPatch((0.03, 0.068), 0.94, 0.148, boxstyle="round,pad=0.008",
                                    fc="#eef4fc", ec=VIN_BLUE, lw=1.0))
     rec_s = f"{100 * tot_rec:.1f}% ({tot_khop}/{eval_r1.get('audit_so_duoc', '?')})" if isinstance(tot_rec, (int, float)) else "chờ script_eval_r1.json"
+    day = by_code.get("E2", {})
+    day_s = f"{100 * day['recall']:.1f}% ({day['khop']}/{day['audit']})" if day.get("recall") is not None else "null"
+    eval_r2 = json.loads((out_dir / "script_eval_r2.json").read_text(encoding="utf-8"))
     v2_gate = meta.get("v2_qc_gate_note", "Cổng QC V2: mọi phần việc chạy checks.py trước khi chuyền, xử lý hoặc ghi rõ lý do cờ giả (bồn hoa/che khuất).")
     ax_bg.text(0.045, 0.193, "Nhận xét luật tốt nhất & nguyên nhân cờ nhầm / bỏ sót:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
     ax_bg.text(0.045, 0.167,
-               f"• Tổng R1: Recall = {rec_s}. Luật R_DAY (E2) bắt tốt nhất (82,8% recall); R_CENTER_OFFSET view-aware giảm cờ nhầm một mặt từ 67→5 trên r0_L4.\n"
-               f"• Bỏ sót đặc trưng: R_HEADING_PCA bất biến 180° nên không tự bắt ngược đầu E1 (cần camera); 7/7 lỗi V2 nằm dưới ngưỡng script (6 E3 trong ±15%).\n"
+               f"• Tổng R1: Recall = {rec_s}. R_DAY (E2): recall {day_s}; precision là cận dưới theo audit đã đối soát.\n"
+               f"• PCA không phân biệt đầu/đuôi 180°. V2: {eval_r2['khop']}/{eval_r2['audit_so_duoc']} lỗi khớp; tinh chỉnh và ca chờ phân xử tách riêng khỏi mẫu đo.\n"
                f"• {v2_gate}",
                color=TEXT, fontsize=8.4, va="top", linespacing=1.42)
     return fig
@@ -445,8 +451,8 @@ def build_slide4(out_dir, meta):
 def build_slide5(out_dir, meta):
     fig, ax_bg = new_slide(
         5,
-        "Quyết định Nghiệm thu QC 5 & Bài học từ Gold ẩn",
-        "Khóa bộ snapshot v1 (r2_L1..L4_K2.csv) · Quyết định theo docs/qc5.html + Wilson 95%",
+        "QC 5: Chờ xác nhận & Chuẩn bị đối chiếu Gold",
+        "Khóa bộ v1 · Chưa có Gold; bài học dưới đây chỉ lấy từ audit nội bộ",
         "Chung (TV4 · QA Lead)",
     )
 
@@ -487,7 +493,7 @@ def build_slide5(out_dir, meta):
     # Bottom: Two key lessons
     ax_bg.add_patch(FancyBboxPatch((0.03, 0.085), 0.455, 0.31, boxstyle="round,pad=0.01",
                                    fc="#fff6f6", ec=VIN_RED, lw=1.2))
-    ax_bg.text(0.045, 0.362, "Bài học 1 · Kiểm quá tay (đúng → sai)", color=VIN_RED, fontsize=10, fontweight="bold")
+    ax_bg.text(0.045, 0.362, "Audit nội bộ · Kiểm nóc sau khi dời đáy", color=VIN_RED, fontsize=10, fontweight="bold")
     ax_bg.text(0.045, 0.325,
                gold.get("lesson_overedit",
                         "• Dẫn chứng có số từ bảng chuyển tiếp Gold / audit K1→K2\n"
@@ -498,7 +504,7 @@ def build_slide5(out_dir, meta):
 
     ax_bg.add_patch(FancyBboxPatch((0.515, 0.085), 0.455, 0.31, boxstyle="round,pad=0.01",
                                    fc="#eef4fc", ec=VIN_BLUE, lw=1.2))
-    ax_bg.text(0.53, 0.362, "Bài học 2 · Đồng thuận ≠ Đúng (lọt từ r0 → K2)", color=VIN_DARK, fontsize=10, fontweight="bold")
+    ax_bg.text(0.53, 0.362, "Audit nội bộ · Lỗi lọt tới K2", color=VIN_DARK, fontsize=10, fontweight="bold")
     ax_bg.text(0.53, 0.325,
                gold.get("lesson_consensus",
                         "• Khi cả T và K1 cùng tin pre-label r0, lỗi lặp lại đi lọt không có\n"
@@ -519,7 +525,8 @@ def main():
 
     setup_fonts()
     prelabel_mod = load_module("day24_prelabel", ROOT / "scripts" / "prelabel.py")
-    meta = json.loads(args.meta.read_text(encoding="utf-8")) if (args.meta and args.meta.is_file()) else {}
+    meta_path = args.meta or args.ket_qua / "presentation_meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
 
     builders = [
         lambda: build_slide1(args.ket_qua, prelabel_mod),

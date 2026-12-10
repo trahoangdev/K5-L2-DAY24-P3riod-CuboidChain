@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # Cổng QC Vòng 2 · Chung (`TV4`) · `r2_L4_T.csv` & `r2_L2_K1.csv`
 
 ## 1. Lượt 1 Vòng 2 (`T` cho `L4` → `ket-qua/snapshots/r2_L4_T.csv`)

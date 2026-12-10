@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # Cổng QC Vòng 2 · Long · K1 L1
 
 - Đầu vào `snapshots/r2_L1_T.csv` (75 hộp của Trà); đầu ra `snapshots/r2_L1_K1.csv` (75 hộp, giữ nguyên ID và hình học). Nhật ký K1 có 0 lỗi xác minh.

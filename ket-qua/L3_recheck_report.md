@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # L3 · Kiểm lại sau tự kiểm và bàn giao lượt T
 
 **Tác giả:** Long · **Hỗ trợ kiểm lại:** AI theo yêu cầu của Long · **Task local:** [9 / job 9](http://localhost:8080/tasks/9/jobs/9).

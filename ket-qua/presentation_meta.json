@@ -1,0 +1,69 @@
+{
+  "members_improvement": [
+    {
+      "name": "Tra (L1)",
+      "weak": "2 E3/75: chờ phân xử ngưỡng",
+      "action": "Kiểm bottom & top/z98; CR-02 chờ duyệt",
+      "v1": null,
+      "target": 0.0,
+      "v2": 0.0,
+      "rate": null
+    },
+    {
+      "name": "Anh (L2)",
+      "weak": "E2 nguồn T: 3/66 hộp",
+      "action": "Đo nền cục bộ + cổng QC",
+      "v1": 0.45454545454545453,
+      "target": 0.0,
+      "v2": 0.0,
+      "rate": 1.0
+    },
+    {
+      "name": "Long (L3)",
+      "weak": "E2 nguồn T: 3/74 hộp",
+      "action": "Kiểm đáy từng vật trên Side/Front",
+      "v1": 0.40540540540540543,
+      "target": 0.0,
+      "v2": 0.0,
+      "rate": 1.0
+    },
+    {
+      "name": "Chung (L4)",
+      "weak": "E5 nguồn T: 5/89 hộp",
+      "action": "Quét 7 camera/frame + cổng QC",
+      "v1": 0.5617977528089888,
+      "target": 0.0,
+      "v2": 0.0,
+      "rate": 1.0
+    }
+  ],
+  "cr_summary_lines": [
+    "• CR: 4 đề xuất, 0 có bằng chứng Coach duyệt",
+    "• CR-01: camera +X; CR-02: kiểm đáy và nóc",
+    "• CR-03: quét ngoài hộp; CR-04: occluded/cờ giả",
+    "• Tất cả đang chờ; đơn A/B chưa xác nhận",
+    "• 8 ca audit chờ phân xử; chưa chốt điểm nhóm"
+  ],
+  "v2_qc_gate_note": "R1 log thô: 32/88 (36,4%). Recall đổi do mẫu audit, không do sửa script. Ngoại lệ quy trình chờ Coach.",
+  "qc5": {
+    "decision": "Hold",
+    "boxes": 60,
+    "minPart": 12,
+    "traps": 0,
+    "severeBoxes": 0,
+    "pendingBoxes": 0,
+    "major_text": "0/60; Wilson 95%: 0–6,0% (theo CSV)",
+    "e5_frames_text": "0/4 frame theo nhật ký",
+    "severeE5": 0,
+    "reason": "Chờ xác nhận phạm vi/CR và frame bẫy."
+  },
+  "gold": {
+    "weighted_f1": "Chờ bảng Coach",
+    "class_f1_range": "Chờ F1 từng lớp",
+    "flipped_count": "Chờ bảng Coach",
+    "geom_err": "Chờ bảng Coach",
+    "transitions": "Chờ so với Gold",
+    "lesson_overedit": "• V2: s03f10/#9247 (E3 nguồn T) giữ h=2,386 m khi nâng đáy.\n• K2 sửa h=1,958 m (chênh 21,86%); script không cờ.\n• Đây là số audit nội bộ; cần Gold để xác nhận chuyển tiếp.\n• Kiểm cả bottom và top/z98 khi dời hộp.",
+    "lesson_consensus": "• 11 vật E5 ở L3 được thêm tại K2 vòng 1.\n• PCA không phân biệt hướng 180°; cần camera độc lập.\n• Chưa có bằng chứng Gold cho ca cả chuỗi giữ nguyên mà sai.\n• Phần nhận xét Gold sẽ bổ sung sau bảng Coach."
+  }
+}

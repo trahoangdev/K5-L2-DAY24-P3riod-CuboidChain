@@ -7,8 +7,8 @@
   "missing_snapshots": [],
   "audit_round_1": {
     "file": "audit_log_r1.csv",
-    "rows": 104,
-    "complete_rows": 104,
+    "rows": 97,
+    "complete_rows": 97,
     "completeness": 1.0,
     "meets_90_percent": true,
     "status": "recorded_unverified",
@@ -16,8 +16,8 @@
   },
   "audit_round_2": {
     "file": "audit_log_r2.csv",
-    "rows": 7,
-    "complete_rows": 7,
+    "rows": 1,
+    "complete_rows": 1,
     "completeness": 1.0,
     "meets_90_percent": true,
     "status": "recorded_unverified",

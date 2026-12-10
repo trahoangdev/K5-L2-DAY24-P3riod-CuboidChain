@@ -1,5 +1,19 @@
 # Session · Day 24 · Nhóm P3riod
 
+## Trạng thái hiện hành · đối soát 11/12/2026
+
+- **Hạn đã gia hạn:** 12:00 trưa 11/12/2026 (UTC+7), theo người nộp xác nhận trong chat. Không tiếp tục áp hạn mặc định 23:59 ngày 10/12 cho phiên này.
+- **Hồ sơ thực có:** 28/28 snapshot, 8/8 log mỗi vòng. Log gốc 104/7 dòng; audit sau đối soát và số đo hiện hành nằm trong `member_report_v1.md`, `script_report.md`, `audit_corrections.json`.
+- **Trạng thái nghiệm thu: HOLD**, xem `decision.md`; đã rút kết luận Release khi chưa đủ bằng chứng Coach chỉ định frame bẫy/phê duyệt phạm vi và CR.
+- **CR và đơn đổi yêu cầu:** 4 CR chờ Coach duyệt; đơn A/B hoặc miễn áp dụng chưa được cung cấp. Không ghi như đã có phê duyệt.
+- **Môi trường/quy trình thực tế:** máy Trà ghi CVAT 2.74.1; các lượt kiểm từ xa dùng CSV + VF. Cần Coach chấp thuận ngoại lệ hoặc kiểm lại đúng môi trường và máy tác giả. Không thay mô tả lịch sử bằng thông tin setup chưa kiểm chứng.
+- **Khóa đối soát:** `snapshot_lock.json` ghi commit nguồn có thật và hash chuẩn LF. Đây là khóa khi sửa hồ sơ, không lùi thời gian khóa về QC ban đầu.
+- **Gold/LMS/exit ticket:** chưa có bảng Gold hoặc xác nhận từng người đã nộp/làm exit ticket; xem `submission_status.md`.
+
+## Nhật ký lịch sử trong buổi (giữ để truy vết)
+
+Các đoạn dưới phản ánh thời điểm ghi; câu “chưa có K2/chưa thực hiện vòng 2” là trạng thái cũ. Các số audit cũ chưa qua hiệu chỉnh, không dùng thay số hiện hành phía trên.
+
 ## Thông tin phiên
 - **Mã nhóm / Fork**: `K5-L2-DAY24-P3riod-CuboidChain`
 - **Lớp**: `K5 · Level 2 · Day 24`

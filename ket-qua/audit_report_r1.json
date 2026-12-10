@@ -49,11 +49,6 @@
       "tac_gia": "Long",
       "ma_loi": "E2",
       "so_loi": 3
-    },
-    {
-      "tac_gia": "Tra",
-      "ma_loi": "E3",
-      "so_loi": 2
     }
   ],
   "loi_con_ton_sau_k1": [
@@ -65,7 +60,7 @@
     {
       "k1": "Chung",
       "ma_loi": "E2",
-      "so_loi": 3
+      "so_loi": 1
     },
     {
       "k1": "Chung",
@@ -101,11 +96,6 @@
       "k1": "Long",
       "ma_loi": "E4",
       "so_loi": 2
-    },
-    {
-      "k1": "Tra",
-      "ma_loi": "E2",
-      "so_loi": 1
     },
     {
       "k1": "Tra",

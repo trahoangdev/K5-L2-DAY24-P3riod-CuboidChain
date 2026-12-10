@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # L2 · Chuẩn bị kiểm K1 cho Long từ snapshot tác giả
 
 > **Cập nhật 10/12/2026:** K1 đã được thực hiện từ CSV + Data-VF local, xuất `snapshots/r1_L2_K1.csv` (67 hộp) và `audit_log_r1_L2_K1_Long.csv` (13 dòng). Phần dưới là **ghi chú tiền kiểm trước khi sửa**, giữ để đối chiếu lịch sử; kết quả bàn giao mới nhất ở `Long_round1_handoff.md`.

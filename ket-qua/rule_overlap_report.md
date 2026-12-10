@@ -1,3 +1,5 @@
+> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
+
 # Bàn giao R_OVERLAP · Tra · P3riod
 
 **Phạm vi:** phần sprint script được giao cho Tra ở tab `03_KeHoach_240Phut`. `checks.py` hiện gồm **3 luật starter + rule_overlap = 4 luật**, chưa đạt tổng ít nhất 6 luật của bài lab. Anh tích hợp tiếp các luật của Long, Chung và Anh theo phân công; chưa thay thế `script_report.md` toàn nhóm.

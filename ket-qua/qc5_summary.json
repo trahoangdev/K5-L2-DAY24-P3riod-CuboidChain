@@ -1,0 +1,37 @@
+{
+  "decision": "Hold",
+  "reason": "Xác minh phiên bản và phạm vi của phát hiện.",
+  "major_rate_pct": 0.0,
+  "wilson_95_pct": [
+    0.0,
+    6.0
+  ],
+  "qc5_html_inputs": {
+    "lotFrames": 24,
+    "scope": "no",
+    "boxes": 60,
+    "severeBoxes": 0,
+    "majorBoxes": 0,
+    "minorBoxes": 0,
+    "pendingBoxes": 0,
+    "minPart": 12,
+    "traps": 0,
+    "coverage": "yes",
+    "planned": 4,
+    "scanned": 4,
+    "e5Frames": 0,
+    "severeE5": 0,
+    "majorE5": 0,
+    "pendingE5": 0,
+    "frameCoverage": "yes",
+    "logs": "yes"
+  },
+  "evidence_blockers": [
+    "Chưa có bằng chứng Coach duyệt CR.",
+    "Chưa có đơn A/B hoặc xác nhận miễn áp dụng.",
+    "Chưa có frame bẫy được Coach chỉ định/chấp nhận.",
+    "Kiểm CSV từ xa: chờ chấp nhận ngoại lệ hoặc kiểm lại trên máy tác giả.",
+    "CVAT 2.74.1 ở máy Trà: chờ chấp nhận ngoại lệ hoặc xác nhận môi trường được hỗ trợ."
+  ],
+  "self_selected_trap_boxes_not_counted": 14
+}
