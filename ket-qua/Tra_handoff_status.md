@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao của Trà
 
-Cập nhật ngày 10/12/2026 trên `main` (sau `9e35b74`). **Trà đã hoàn tất 100% Vòng 1 (`r1_L3_K2.csv` + gộp đủ 8/8 lượt `audit_log_r1.csv` pass `labkit --checkpoint round-1`), lập `cr_form.csv` + `guideline_v1.md`, chốt số cuối `slide1_Tra.md`, điền mục tiêu V2 vào `member_report_v0.md`, và hoàn tất 2/3 lượt Vòng 2: Tác giả L1 (`r2_L1_T.csv`) + K2 L4 (`r2_L4_K2.csv` + `audit_log_r2_L4_K2_Tra.csv`).**
+Cập nhật ngày 10/12/2026 trên `main` (sau `cfe8885`). **Trà đã hoàn tất 100% toàn bộ Vòng 1 và 100% cả 3 lượt Vòng 2 (`r2_L1_T.csv`, `r2_L3_K1.csv`, `r2_L4_K2.csv`), cùng `cr_form.csv`, `guideline_v1.md` và `slide1_Tra.md` chốt cuối.**
 
 | Phần được phân công | Trạng thái và hồ sơ |
 | --- | --- |
@@ -11,7 +11,7 @@ Cập nhật ngày 10/12/2026 trên `main` (sau `9e35b74`). **Trà đã hoàn t�
 | K2 L3 vòng 1 (`r1_L3_K2.csv`) | **Đã xong K2 từ xa** trên `r1_L3_K1.csv` (72 hộp của Chung, `20d8d9f`). Đã rà 100% 72 hộp (gồm đủ 12 hộp Chung sửa + 2 hộp ma Chung xóa `#7545`/`#7547`: **0 lỗi thoái lui K1**) và xuất `ket-qua/snapshots/r1_L3_K2.csv` (**83 hộp**, SHA256 `29d4ffdac00b68390f2e9b7fc662945ba3ec5779f98b70adb0a35e313eb8b428`) + `ket-qua/audit_log_r1_L3_K2_Tra.csv` (**22 dòng lỗi** đều có `[R-P3RIOD-0X]` + số đo, `nguon_loi=PL`: **4 E1 nặng ngược đầu 180°**, **1 E4 `Car→Cyclist`**, **3 E2 đáy**, **3 E8 che khuất**, **11 E5 vật thật bỏ sót** gồm 5 nặng ≤30m và 6 chính 30–45m). **L3 xong trọn Vòng 1** (chờ Long merge `r0_L3`/`r1_L3_T` vào `main`). |
 | CR, guideline v1 | **Đã xong** (`ket-qua/cr_form.csv`: 4 CR `CR-01..CR-04` có bằng chứng 104 dòng V1; `ket-qua/guideline_v1.md` kèm changelog và quy trình cổng QC V2). |
 | Slide 1 | **Đã chốt số cuối Vòng 1** trong `ket-qua/slide1_Tra.md` (`L1: 89→75, kept=46, edited=11, deleted=32, added=18, chi_phi_sua=33,1, tiet_kiem=55,9%`; tổng 4 lát `328→311`, tiết kiệm `61,9%`). |
-| Vòng 2 (`r2_L1_T`, `K1 L3`, `K2 L4`) | **Đã xong 2/3 lượt V2:** (1) `r2_L1_T.csv` (75 hộp, 5 tinh chỉnh dọc theo `CR-02`, sẵn sàng cho Long K1 & Anh K2); (2) `r2_L4_K2.csv` (86 hộp) + `audit_log_r2_L4_K2_Tra.csv` (0 lỗi tồn, xác nhận 0 lỗi thoái lui K1 của Anh ở `#52018` — **L4 xong 100% V2!**). Chi tiết cổng QC tại `ket-qua/Tra_r2_qc_gate.md`. Chỉ còn chờ **Long đẩy `r2_L3_T.csv`** để Trà chấm nốt `r2_L3_K1.csv` (cho Chung chốt `r2_L3_K2.csv`). |
+| Vòng 2 (`r2_L1_T`, `r2_L3_K1`, `r2_L4_K2`) | **Đã xong 3/3 lượt V2 (100% phần Trà):** (1) `r2_L1_T.csv` (75 hộp, Long đã K1 xong → chờ Anh K2); (2) `r2_L3_K1.csv` (83 hộp) + `audit_log_r2_L3_K1_Tra.csv` (3 sửa biên dọc `#7544`, `#7589`, `#7595` theo `CR-02`, xác nhận 2 cờ `R_DAY` giả `#7587`/`#7590` → **chuyển Chung K2 chốt `r2_L3_K2.csv`**); (3) `r2_L4_K2.csv` (86 hộp) + `audit_log_r2_L4_K2_Tra.csv` (**L4 xong 100% V2**). Chi tiết cổng QC tại `ket-qua/Tra_r2_qc_gate.md`. |
 
 ## Tóm tắt hoàn tất lượt Tác giả L1 (`r0_L1.csv` → `r1_L1_T.csv`)
 

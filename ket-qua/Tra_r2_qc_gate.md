@@ -24,3 +24,15 @@
   - Xác nhận 8 hộp Chung cập nhật `occluded: 0 → 1` ở `r2_L4_T.csv` (`#51943, #51947, #51964, #51965, #51981, #51982, #51992, #51995`) đều hợp lệ.
   - Soi lại các ca biên trên Side/Front (`s05f46/#52019` cờ `R_DAY` giả do bồn hoa nâng `ground_z=-1,44 m` trong khi mặt đường thực `-1,88 m` khớp đáy `-1,79 m`; `s05f43/#52006` chênh nóc 3 mm không lỗi `E3`).
 - **Kết quả K2 V2 cho L4:** **0 lỗi mới phát sinh** (`ket-qua/audit_log_r2_L4_K2_Tra.csv` chuẩn 14 cột, 0 dòng lỗi; `ket-qua/snapshots/r2_L4_K2.csv` giữ nguyên 86 hộp chuẩn). Cổng QC `checks.py`: **13 cờ giả đã xác minh** (`0 R_SIZE`, `0 R_PTS`, `0 R_OVERLAP`, `0 R_GROUND_GHOST`). **L4 hoàn tất 100% trọn Vòng 1 + Vòng 2!**
+
+## Lượt 2 Vòng 2 (`K1` mới cho `L3` → `ket-qua/snapshots/r2_L3_K1.csv` & `ket-qua/audit_log_r2_L3_K1_Tra.csv`)
+
+- **Đầu vào:** `ket-qua/snapshots/r2_L3_T.csv` (**83 hộp**, giữ nguyên 83 ID từ `r1_L3_K2.csv`; Long chuyển giao 2 cờ `R_DAY` tại `s04f20/#7587, #7590` để Trà kiểm độc lập).
+- **Xác minh độc lập 2 cờ `R_DAY` ưu tiên của Long:**
+  - `s04f20/#7587` (`occ=1`): bị xe trước `#7586/#7589` che nên `ground_z=-1,21 m` bị kéo lên thân xe gần; mặt đường thực từ 4 xe lân cận (`#7586: -1,76 m`, `#7589: -1,73 m`, `#7593: -1,73 m`, `#7598: -1,72 m`) khớp đáy hộp `-1,79 m` (`|dg| ≤ 0,06 m`) → **xác nhận cờ giả, giữ nguyên**.
+  - `s04f20/#7590` (`occ=1`): bị `#7581/#7586` che nên `ground_z=-0,88 m` bị nhiễu; mặt đường làn ngược chiều ngay cạnh tại `#7608` là `-2,09 m`, khớp đáy hộp `-1,94 m` (`dg=+0,15 m`) → **xác nhận cờ giả, giữ nguyên**.
+- **3 lỗi biên dọc theo `CR-02` phát hiện & sửa ở K1 V2 (`audit_log_r2_L3_K1_Tra.csv`, `co_bi_script_co=khong`, `nguon_loi=PL`):**
+  1. `s01f25/#7544` (`Car`, `E3`): minivan trắng cắt 32 điểm nóc (`-0,32 m > top=-0,36 m`) và đáy cách nền `+0,15 m` → nâng nóc `-0,26 m`, hạ đáy `-2,04 m` (`z=-1,15, h=1,78`, `dg=+0,04 m`, `pts: 290 → 322`, `abvTop=0, blwBot=0`).
+  2. `s04f20/#7589` (`Car`, `E3`): taxi xanh-trắng cắt 10 điểm đèn mào nóc (`-0,12 m > top=-0,18 m`) → nâng nóc `-0,09 m`, giữ đáy `-1,65 m` (`z=-0,87, h=1,56`, `dg=+0,08 m`, `pts: 1245 → 1255`, `abvTop=0, blwBot=0`).
+  3. `s04f20/#7595` (`Car`, `E2`): MPV đen có đáy `-1,42 m` cao hơn nền `-1,65 m` (`dg=+0,22 m`, bỏ sót 21 điểm bánh/gầm) → hạ đáy `-1,61 m`, giữ nóc `+0,34 m` (`z=-0,635, h=1,95`, `dg=+0,04 m`, `pts: 586 → 666`, `abvTop=0, blwBot=0`).
+- **Kết quả Cổng QC `checks.py` trên `r2_L3_K1.csv`:** **13 cờ giả đã xác minh** (`0 R_SIZE`, `0 R_PTS`, `0 R_OVERLAP`, `0 R_GROUND_GHOST`). Sẵn sàng cho **Chung (`K2` V2 của `L3`)** chốt `r2_L3_K2.csv`!
