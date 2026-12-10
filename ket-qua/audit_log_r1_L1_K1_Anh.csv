@@ -1,0 +1,5 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s05f12,7634,Car,Tra,Anh,2,E7,chinh,co,PL,"[R-P3RIOD-06] BEV cho thay can truoc tai y=-29.2m nhung hop lech tam tien ~1.5m (y=-29.2->-30.7m, yaw 83.1->90deg) khop co R_CENTER_OFFSET"
+1,L1,s05f44,7648,Truck,Tra,Anh,2,E3,chinh,co,T,"[R-P3RIOD-06] Co 25 diem noc thung xe nho vuot top=+1.38m len z=+1.76m; tang h 2.85->3.25m, z -0.04->0.16m, giu nguyen day -1.47m"
+1,L1,s03f44,7585,Car,Tra,Anh,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe gan 6.0m (2606 diem) co day -1.52m cao hon nen -1.76m (+0.24m) va 23 diem than/banh duoi day; ha day xuong -1.715m (h 1.41->1.61m, z -0.81->-0.91m)"
+1,L1,s02f02,7573,Bus,Tra,Anh,2,E3,chinh,co,T,"[R-P3RIOD-06] Co 16 diem noc xe buyt nho vuot top=+1.235m len z=+1.35m; tang h 3.05->3.20m, z -0.29->-0.215m, giu nguyen day -1.815m"
