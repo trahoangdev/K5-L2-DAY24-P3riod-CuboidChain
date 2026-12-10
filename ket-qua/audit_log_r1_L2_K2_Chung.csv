@@ -1,0 +1,12 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s02f18,9233,Car,Anh,Chung,3,E1,nang,co,PL,[R-P3RIOD-03] Nguoc dau 180 deg: xe cung lan phia truoc Mercedes den di ra xa nhung yaw=89.6 deg dat mat truoc +x quay nguoc ve ego tren cam01; xoay yaw 89.6->269.6 deg
+1,L2,s02f18,9233,Car,Anh,Chung,3,E2,chinh,co,PL,"[R-P3RIOD-04] Hop lo lung bot=-1.62m vs ground=-1.93m (dg=+0.31m, noc -0.38m du 0.25m tren top=-0.13m); ha hop bot=-1.86m, top=-0.32m (z=-1.09, h=1.54); khop co R_DAY"
+1,L2,s03f10,9244,Car,Anh,Chung,3,E4,chinh,co,PL,[R-P3RIOD-05] Van cho hang trang-xanh khoang sau kin co decal van tai tren cam01; doi lop Car->Truck
+1,L2,s03f10,9244,Car,Anh,Chung,3,E2,chinh,co,PL,"[R-P3RIOD-04] Van cho hang lo lung bot=-1.37m vs ground=-1.77m (dg=+0.40m, bo sot 34 diem banh/than duoi day, noc +0.14m); ha day -1.70m, top=+0.20m (z=-0.75, h=1.90); khop co R_DAY"
+1,L2,s03f10,9284,Cyclist,Anh,Chung,3,E2,chinh,co,T,"[R-P3RIOD-04] Nguoi doi mu vang di xe may dien sau bui cay tren cam01 chi ve phan tren: bot=-1.20m vs ground=-1.80m (dg=+0.61m); keo day xuong nen -1.75m (z=-0.85, h=1.80); khop co R_DAY"
+1,L2,s03f10,9284,Cyclist,Anh,Chung,3,E3,chinh,co,T,"[R-P3RIOD-06] Hop tac gia them co l=1.18m, h=1.22m nho hon dai Cyclist Bang 4.3 (1.6-3.5m / 1.4-2.0m) do chua suy phan xe khuat sau bui; noi l 1.18->1.75m, h 1.22->1.80m; khop co R_SIZE"
+1,L2,s03f16,9252,Car,Anh,Chung,3,E1,nang,co,PL,[R-P3RIOD-03] Nguoc dau 180 deg: cam01 thay ro duoi xe/den hau/bien so sedan den di ra xa nhung yaw=90.2 deg quay nguoc mat +x ve ego (K1 da ha day nhung bo sot yaw); xoay yaw 90.2->270.2 deg
+1,L2,s03f16,9257,Car,Anh,Chung,3,E1,nang,co,PL,[R-P3RIOD-03] Nguoc dau 180 deg: cam09 thay luoi tan nhiet/den pha van cho hang huong ve phia phai gan camera nhung yaw=89.6 deg dat mat +x o duoi xe; xoay yaw 89.6->269.6 deg
+1,L2,s03f16,9257,Car,Anh,Chung,3,E4,chinh,co,PL,"[R-P3RIOD-05] Cung xe van cho hang trang-xanh vach sau kin co decal van tai tren cam09; doi lop Car->Truck va ha day -1.42->-1.68m (z=-0.72, h=1.92) om 37 diem banh duoi day"
+1,L2,s03f16,9261,Car,Anh,Chung,3,E2,chinh,co,PL,"[R-P3RIOD-04] Hop chim duoi nen bot=-2.49m vs ground=-2.13m (dg=-0.37m, noc -0.86m); nang day len -2.15m, top=-0.70m (z=-1.425, h=1.45); khop co R_DAY"
+1,L2,s04f45,9289,Car,Anh,Chung,3,E2,chinh,co,T,"[R-P3RIOD-04] Xe trang sau rao chan tren cam01 lo lung nang bot=-1.29m vs ground=-1.85m (dg=+0.56m, top=+0.27m cao hon noc xe -0.55m toi 0.82m); ha hop bot=-1.81m, top=-0.24m (z=-1.025, h=1.57); khop co R_DAY"
