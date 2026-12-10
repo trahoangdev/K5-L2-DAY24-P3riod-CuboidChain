@@ -1,55 +1,37 @@
-# Báo cáo điểm yếu v0 · P3riod
+# Báo cáo điểm yếu v0 · P3riod · tạm tính Vòng 1
 
-**Người tổng hợp:** Long · **Trạng thái:** bản chuẩn bị, chưa có audit vòng 1 để kết luận điểm yếu.
+**Người tổng hợp:** Long · **Ngày:** 10/12/2026. Đã gộp 71 dòng từ 6 lượt K1/K2 vào `audit_log_r1.csv`; 71/71 dòng có mã, mức và ghi chú. Còn thiếu K2 L2 (Chung) và K2 L3 (Trà), nên đây là số đã ghi nhận, **chưa phải kết quả vòng 1 cuối**. `audit_merge_r1.json` ghi hash từng log nguồn; không sửa lịch sử đồng đội. Các lượt kiểm Long được hỗ trợ phân tích camera/LiDAR từ CSV ở máy Long, không được xuất từ task CVAT máy thành viên khác.
 
-Đã khởi tạo `audit_log_r1.csv` đúng 13 cột và chạy `scripts/audit_report.py` ra `audit_report_r1.json`. Nhật ký hiện có **0 dòng ghi nhận**; hai mảng kết quả rỗng có nghĩa là **chưa có bằng chứng**, không phải nhóm không mắc lỗi. Tỷ lệ đầy đủ bằng chứng là `null` (mẫu số 0), chưa thể xác nhận đạt ngưỡng 90%.
+## Bảng 1 · Lỗi theo tác giả, chỉ tính `nguon_loi=T`
 
-## Bảng 1 · Mã lỗi × tác giả
+| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng đang ghi nhận |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trà · L1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| Anh · L2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Long · L3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Chung · L4 | 3 | 1 | 3 | 4 | 5 | 0 | 3 | 2 | 21 |
 
-`N/D` = chưa đo. Bảng chỉ được điền từ audit đã xác minh, không từ cờ script hay pre-label r0. `audit_report.py` đếm nguồn `T`; không quy lỗi nguồn `PL` hoặc `K1` cho tác giả.
+Số 0 nghĩa là **chưa có dòng tương ứng** trong các lượt đã nhận, không chứng minh không còn lỗi. L1/L4 đã có K2; L2/L3 chưa có K2. Không quy lỗi nguồn `PL` hoặc `K1` cho tác giả. Theo `audit_report.py`, các lỗi nguồn T được gộp theo round/lat/frame/ID/mã/nguồn trước khi đếm.
 
-| Tác giả | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tra | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Anh | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Long | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Chung | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
+## Bảng 2 · K1 bỏ lọt và gây thêm
 
-## Bảng 2 · K1 bỏ lọt và lỗi gây thêm
+| K1 | Phần việc | Bỏ lọt `T/PL` xác nhận ở K2 | Lỗi nguồn `K1` gây thêm | Độ phủ |
+| --- | --- | --- | --- | --- |
+| Trà | L4 | 2: E2 ×1, E7 ×1 | 1: E2 ×1, ID 52038 | Đã có K2 Anh |
+| Anh | L1 | 0 dòng mới | 0 dòng mới | Đã có K2 Long, 75 hộp giữ nguyên |
+| Long | L2 | Chưa đo | Chưa đo | Chờ K2 Chung |
+| Chung | L3 | Chưa đo | Chưa đo | Chờ K2 Trà |
 
-K1 bỏ lọt: dòng `luot=3`, nguồn `T/PL`, gán về K1 của phần việc theo `schedule.csv`; xem `loi_con_ton_sau_k1` trong JSON. Gây thêm: dòng `luot=3`, nguồn `K1`, tổng hợp riêng từ audit; JSON hiện tại không có cột gây thêm. Một lỗi cùng frame/ID/mã/nguồn chỉ tính một lần trong phạm vi cùng vòng/phần việc. E5 chưa có ID cần đối chiếu vị trí trong ghi chú trước khi gộp.
+## Điểm yếu và hành động V2
 
-| K1 | Phần việc V1 | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Gây thêm |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tra | L4 | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Anh | L1 | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Long | L2 | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
-| Chung | L3 | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D | N/D |
+Lượt T của Long đã ghi nhận **3 E2 nguồn T** trong log K1 L3 của Chung; đây là điểm yếu hiện có bằng chứng. Long sẽ kiểm `bottom=z−h/2` với nền cục bộ trên LiDAR Side/Front và camera cho từng vật trong sáu frame L3 ở V2, đặt mục tiêu **0 E2 nguồn T**. Số V2 và tỷ lệ trên số hộp V2 sẽ điền sau khi có snapshot/audit V2.
 
-## Mỗi người một điểm yếu, một hành động
+Trà, Anh và Chung cần tự chốt hành động cùng mục tiêu theo lỗi V1 của mình. Không tự chọn thay người khác; bảng trên cung cấp số làm cơ sở thảo luận. Chưa có CR được duyệt; giữ nguyên guideline v0.
 
-Chưa xác định điểm yếu cá nhân khi chưa có audit. Mỗi người tự chọn mã lỗi và chốt mục tiêu có số **trước vòng 2**; không tự điền thay xác nhận của thành viên.
+## Ca cần xác minh trước khi dùng bảng làm kết luận chất lượng
 
-| Thành viên | Điểm yếu V1 có số | Hành động V2 | Chỉ số, tử số/mẫu số, mục tiêu |
-| --- | --- | --- | --- |
-| Tra | Chờ audit V1 | Chờ tự chốt | Chờ số đo và mục tiêu |
-| Anh | Chờ audit V1 | Chờ tự chốt | Chờ số đo và mục tiêu |
-| Long | Chờ audit V1; 4 cờ PCA r0 chưa phải 4 lỗi E1 | Dự kiến đối chiếu camera cho hướng đầu từng hộp xe; xem lại cả cờ PCA và ca quay 180° PCA không bắt được | Đề xuất lỗi E1 do T / 10 hộp xe ở snapshot T. Ghi số hộp xe thực tế từng vòng; chốt mục tiêu sau V1 |
-| Chung | Chờ audit V1 | Chờ tự chốt | Chờ số đo và mục tiêu |
+- Log K1 L1 của Anh có `s03f44/7585` mã E2 nhưng ghi chênh đáy **0,24 m**, dưới ngưỡng **>0,30 m** của guideline. Đây là tinh chỉnh hình học có bằng chứng, mã lỗi cần người ghi xác nhận.
+- Cùng log có `s05f44/7648` và `s02f02/7573` mã E3: mức chỉnh `h` lần lượt 2,85→3,25 m và 3,05→3,20 m. Chỉ từ các con số này chưa chứng minh sai chiều **>15%**; cần so kích thước vật hoặc Bảng 4.3. Giữ nguyên ba dòng nguồn trong audit gộp để không làm mất lịch sử.
+- K1 L2 còn cờ `s03f10/9284` (Cyclist khuất sau bụi, chưa chắc lớp/kích thước) và các cờ nền ở vật bị che. Không biến cờ script thành lỗi xác minh. `s04f54/9291` có tâm 54,331 m, ngoài phạm vi ≤50 m, vẫn giữ nguyên snapshot tác giả.
 
-Nếu chọn tỷ lệ lỗi, dùng `10 × số lỗi xác minh / số hộp đủ điều kiện đã kiểm` và giữ cùng định nghĩa/đơn vị hai vòng. Không lấy 6 frame làm mẫu số hộp. Với E5, dùng một cơ sở quét frame/vật có thể đối chiếu được và ghi riêng; không trộn với tỷ lệ lỗi trên hộp đã có.
-
-## Lỗi lặp lại và CR
-
-Chưa có lỗi lặp lại đã xác minh hoặc CR đã duyệt để dẫn chứng. Chuyển các ca thật kèm `frame,box_id`, số đo và Rule ID cho Tra khi có audit; chỉ áp dụng CR được Coach duyệt. Ngưỡng gắn cờ PCA không tự thay guideline v0.
-
-## Cập nhật khi nhận đủ vòng 1
-
-```powershell
-$env:PYTHONUTF8 = '1'
-./.venv/Scripts/python.exe scripts/long_audit_status.py
-./.venv/Scripts/python.exe scripts/audit_report.py ket-qua/audit_log_r1.csv --schedule ket-qua/schedule.csv --out ket-qua/audit_report_r1.json
-./.venv/Scripts/python.exe -m labkit --checkpoint round-1
-```
-
-Đối chiếu `snapshot_inventory.csv`: hiện nhận 5/28 snapshot — r0 L1/L2/L3 và T L2/L3. Vòng 1 còn thiếu 11 snapshot, gồm mọi bản K1/K2; chưa có dòng audit thật để lập hai bảng kết quả ở trên. Long đã chuẩn bị ghi chú K1 L2 trong `L2_K1_review_notes.md`, chưa lưu lượt K1 tại máy Anh. Không chép r0/T làm snapshot của người kiểm. Báo cáo dùng phản hồi nghề nghiệp, không xếp hạng người kiểm.
+Nguồn số: `audit_log_r1.csv`, `audit_report_r1.json`, `audit_status.json`, `Long_round1_handoff.md`. Báo cáo này chỉ là phản hồi theo bằng chứng, không xếp hạng thành viên.

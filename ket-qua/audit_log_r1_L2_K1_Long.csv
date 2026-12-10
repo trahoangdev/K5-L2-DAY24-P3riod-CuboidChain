@@ -1,0 +1,14 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L2,s02f18,9223,Car,Anh,Long,2,E2,chinh,co,PL,[R-P3RIOD-04] SUV den cam05/06 co banh/chan than bi rao trang che; day -1.502m vs nen cuc bo -1.97m (lech +0.468m); mo rong day ->-1.94m va giu noc ~-0.05m.
+1,L2,s02f18,9224,Car,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] SUV trang cam03/01 sau rao, diem nen LiDAR cung lan; day -1.759m vs nen cuc bo -2.10m (lech +0.341m); mo rong day ->-2.08m va giu noc ~-0.25m."
+1,L2,s03f16,9252,Car,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] Sedan den cam03/01, anh thay banh nam duoi mep hop; day -1.171m vs nen cuc bo -1.53m (lech +0.359m); mo rong day ->-1.52m va giu noc ~0.28m."
+1,L2,s03f16,9256,Truck,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe tai thung ho cam05/06, diem banh duoi day hop; day -1.397m vs nen cuc bo -1.71m (lech +0.313m); mo rong day ->-1.70m va giu noc ~0.32m."
+1,L2,s03f16,9256,Truck,Anh,Long,2,E3,chinh,co,PL,"[R-P3RIOD-06] Cabin/thung tren cam05/06 va LiDAR vuot noc cu +0.014m toi +0.32m; h 1.4104->2.020m (tang 30.2% so voi h moi), giu day -1.70m."
+1,L2,s03f16,9287,Cyclist,Anh,Long,2,E2,chinh,co,T,"[R-P3RIOD-04] Cyclist o vach qua duong cam03/01, banh/duong nam duoi day; ha mep noc .033m de h=1.99m; day -0.772m vs nen cuc bo -1.14m (lech +0.368m); mo rong day ->-1.13m va giu noc ~0.86m."
+1,L2,s04f54,9279,Car,Anh,Long,2,E2,chinh,co,PL,[R-P3RIOD-04] SUV xam cam03/01 bi sedan do che phan than duoi; diem nen cung lan o -1.82m; day -1.382m vs nen cuc bo -1.82m (lech +0.438m); mo rong day ->-1.80m va giu noc ~0.01m.
+1,L2,s02f18,9219,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] sedan xanh cam09/05 bi rao trang cat ngang phan banh va than duoi; occluded 0->1.
+1,L2,s02f18,9222,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] sedan xanh dam cam09/05 bi rao trang che phan duoi; occluded 0->1.
+1,L2,s02f18,9223,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV den cam05/06 bi rao trang che banh va than duoi; occluded 0->1.
+1,L2,s02f18,9224,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV trang cam03/01 bi rao trang che mep duoi va banh; occluded 0->1.
+1,L2,s02f18,9227,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] xe trang xa cam03/01 bi rao trang che phan duoi; occluded 0->1.
+1,L2,s04f54,9279,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV xam cam03/01 bi sedan do tien canh che nua than duoi; occluded 0->1.

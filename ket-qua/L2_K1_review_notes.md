@@ -1,5 +1,7 @@
 # L2 · Chuẩn bị kiểm K1 cho Long từ snapshot tác giả
 
+> **Cập nhật 10/12/2026:** K1 đã được thực hiện từ CSV + Data-VF local, xuất `snapshots/r1_L2_K1.csv` (67 hộp) và `audit_log_r1_L2_K1_Long.csv` (13 dòng). Phần dưới là **ghi chú tiền kiểm trước khi sửa**, giữ để đối chiếu lịch sử; kết quả bàn giao mới nhất ở `Long_round1_handoff.md`.
+
 **Tác giả L2:** Anh · **K1 theo lịch:** Long · **Task:** 53 trên CVAT máy Anh.
 
 Đã nhận `snapshots/r1_L2_T.csv` qua Git, SHA256 **ddc52a82ea2bdf73805c2312d828f99db0ded6e3a5690cf09caec5da356559e5**. Có **67 dòng**, gồm 66 hộp tâm trong 50 m; `s04f54/9291` ở 54,331 m nên không nằm trong tập chạy luật ≤50 m. Giữ nguyên snapshot nguồn.

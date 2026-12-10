@@ -1,0 +1,40 @@
+{
+  "rows": 71,
+  "sources": [
+    {
+      "file": "audit_log_r1_L1_K1_Anh.csv",
+      "rows": 4,
+      "sha256": "0cc7f7949c31e62e27875cf39685396fe5072818694cdae1439a25de808dcf95"
+    },
+    {
+      "file": "audit_log_r1_L1_K2_Long.csv",
+      "rows": 0,
+      "sha256": "f8df703ecc1764f1225e84c22f01e90e13bd32cdcb3d0dfb728105db910fd84c"
+    },
+    {
+      "file": "audit_log_r1_L2_K1_Long.csv",
+      "rows": 13,
+      "sha256": "045361debc482705cfbe91f4482c6a7b5f8a4146a8c1305e0e85680e1f961098"
+    },
+    {
+      "file": "audit_log_r1_L3_K1_Chung.csv",
+      "rows": 16,
+      "sha256": "8ea58d5d63ee43576bff8c54cbd14e72346c9c9154c74aa977460be6cf881c3c"
+    },
+    {
+      "file": "audit_log_r1_L4_K1_Tra.csv",
+      "rows": 35,
+      "sha256": "513678de8c153699606e14f192e9fef9a710cf5adef7582e3ea5f7a99882dce8"
+    },
+    {
+      "file": "audit_log_r1_L4_K2_Anh.csv",
+      "rows": 3,
+      "sha256": "a8ba02331dc704cba0b45daa320ca39da4bad842332d5574132045b613069d97"
+    }
+  ],
+  "missing_passes": [
+    "L2_K2",
+    "L3_K2"
+  ],
+  "note": "Log nguồn giữ nguyên; dòng audit chưa tự xác thực chất lượng nhãn."
+}

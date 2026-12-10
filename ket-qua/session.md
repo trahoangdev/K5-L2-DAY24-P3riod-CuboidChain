@@ -54,3 +54,10 @@
 - Sau Long tự kiểm, đọc từ API được 73 hộp. AI hỗ trợ kiểm lại: sửa 4 hộp, thêm 1 Pedestrian ID 7611 cách 10,072 m; đã lưu API và xuất `snapshots/r1_L3_T.csv` gồm **74 hộp**, SHA256 `7ae1d3ec6371588e8044dc498248431d62563362ae4f46d2a7243c07db2179b7`. Chi tiết và các cờ K1 cần xem trong `L3_recheck_report.md`, `L3_review_queue_T.csv`. Đây là lượt T, chưa phải Chung K1 hoặc Tra K2.
 - Đã ghép script từ nhóm: giữ PCA đã kiểm thử của Long và nhận hai luật center-offset/ground-ghost; tổng **7 luật**, 43 kiểm thử repo đạt sau ghép. `audit_log_r1/r2.csv` hiện chỉ có tiêu đề, **chưa có kiểm chéo hoàn tất**. Báo cáo thành viên và Slide 3 còn chờ số V1/V2 đủ nhóm.
 - Kiểm kê sau pull: **5/28 snapshot** (r0 L1/L2/L3 và T L2/L3). Đã chuẩn bị kiểm từ CSV T L2 trong `L2_K1_review_notes.md`; chưa sửa/lưu task 53 ở máy Anh, chưa tạo K1 giả. Mốc vòng 1 còn thiếu 11 snapshot. Dùng `scripts/long_audit_status.py` cập nhật kiểm kê khi nhận thêm hồ sơ.
+
+## Cập nhật sau pull và kiểm chéo từ CSV · Long · 2026-12-10
+
+- Đã kéo `origin/main` đến `093f323` và ghép vào nhánh Long. Main đã có L1 K1, L3 K1, L4 K1/K2. Hai snapshot Long `r0_L3.csv`, `r1_L3_T.csv` giữ đúng 79/74 hộp và ID gốc; sẽ đưa cùng nhánh này lên main.
+- K2 L1: xem đủ 75 sheet camera/LiDAR trên 6 frame và kiểm lại 4 ca K1. Xuất `r1_L1_K2.csv` 75 hộp giữ nguyên K1, log K2 riêng 0 dòng lỗi mới. K1 L2: rà 66 hộp ≤50 m, sửa 6 đáy/chiều cao và 6 `occluded`, xuất `r1_L2_K1.csv` 67 hộp cùng 13 dòng audit (6 E2, 1 E3, 6 E8). Nguồn, số đo, ca chưa chắc trong `Long_round1_handoff.md`.
+- Gộp nguyên văn 6 log thành viên thành `audit_log_r1.csv`: 71 dòng, đủ ba trường bằng chứng 71/71. Hai lượt K2 L2 (Chung), K2 L3 (Trà) còn thiếu; checkpoint vòng 1 báo đúng hai snapshot đó. `member_report_v0.md` và Slide 3 chỉ được dùng như số tạm tính đến khi nhận đủ.
+- Lượt K1/K2 từ xa được kiểm trên CSV + Data-VF local theo cách bàn giao của Trà; không khẳng định đây là bản xuất từ CVAT task #47/#53 ở máy đồng đội. Không đẩy Data-VF, ảnh chiếu hay token lên repo.

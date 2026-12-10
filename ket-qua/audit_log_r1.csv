@@ -1,1 +1,72 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s05f12,7634,Car,Tra,Anh,2,E7,chinh,co,PL,"[R-P3RIOD-06] BEV cho thay can truoc tai y=-29.2m nhung hop lech tam tien ~1.5m (y=-29.2->-30.7m, yaw 83.1->90deg) khop co R_CENTER_OFFSET"
+1,L1,s05f44,7648,Truck,Tra,Anh,2,E3,chinh,co,T,"[R-P3RIOD-06] Co 25 diem noc thung xe nho vuot top=+1.38m len z=+1.76m; tang h 2.85->3.25m, z -0.04->0.16m, giu nguyen day -1.47m"
+1,L1,s03f44,7585,Car,Tra,Anh,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe gan 6.0m (2606 diem) co day -1.52m cao hon nen -1.76m (+0.24m) va 23 diem than/banh duoi day; ha day xuong -1.715m (h 1.41->1.61m, z -0.81->-0.91m)"
+1,L1,s02f02,7573,Bus,Tra,Anh,2,E3,chinh,co,T,"[R-P3RIOD-06] Co 16 diem noc xe buyt nho vuot top=+1.235m len z=+1.35m; tang h 3.05->3.20m, z -0.29->-0.215m, giu nguyen day -1.815m"
+1,L2,s02f18,9223,Car,Anh,Long,2,E2,chinh,co,PL,[R-P3RIOD-04] SUV den cam05/06 co banh/chan than bi rao trang che; day -1.502m vs nen cuc bo -1.97m (lech +0.468m); mo rong day ->-1.94m va giu noc ~-0.05m.
+1,L2,s02f18,9224,Car,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] SUV trang cam03/01 sau rao, diem nen LiDAR cung lan; day -1.759m vs nen cuc bo -2.10m (lech +0.341m); mo rong day ->-2.08m va giu noc ~-0.25m."
+1,L2,s03f16,9252,Car,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] Sedan den cam03/01, anh thay banh nam duoi mep hop; day -1.171m vs nen cuc bo -1.53m (lech +0.359m); mo rong day ->-1.52m va giu noc ~0.28m."
+1,L2,s03f16,9256,Truck,Anh,Long,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe tai thung ho cam05/06, diem banh duoi day hop; day -1.397m vs nen cuc bo -1.71m (lech +0.313m); mo rong day ->-1.70m va giu noc ~0.32m."
+1,L2,s03f16,9256,Truck,Anh,Long,2,E3,chinh,co,PL,"[R-P3RIOD-06] Cabin/thung tren cam05/06 va LiDAR vuot noc cu +0.014m toi +0.32m; h 1.4104->2.020m (tang 30.2% so voi h moi), giu day -1.70m."
+1,L2,s03f16,9287,Cyclist,Anh,Long,2,E2,chinh,co,T,"[R-P3RIOD-04] Cyclist o vach qua duong cam03/01, banh/duong nam duoi day; ha mep noc .033m de h=1.99m; day -0.772m vs nen cuc bo -1.14m (lech +0.368m); mo rong day ->-1.13m va giu noc ~0.86m."
+1,L2,s04f54,9279,Car,Anh,Long,2,E2,chinh,co,PL,[R-P3RIOD-04] SUV xam cam03/01 bi sedan do che phan than duoi; diem nen cung lan o -1.82m; day -1.382m vs nen cuc bo -1.82m (lech +0.438m); mo rong day ->-1.80m va giu noc ~0.01m.
+1,L2,s02f18,9219,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] sedan xanh cam09/05 bi rao trang cat ngang phan banh va than duoi; occluded 0->1.
+1,L2,s02f18,9222,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] sedan xanh dam cam09/05 bi rao trang che phan duoi; occluded 0->1.
+1,L2,s02f18,9223,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV den cam05/06 bi rao trang che banh va than duoi; occluded 0->1.
+1,L2,s02f18,9224,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV trang cam03/01 bi rao trang che mep duoi va banh; occluded 0->1.
+1,L2,s02f18,9227,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] xe trang xa cam03/01 bi rao trang che phan duoi; occluded 0->1.
+1,L2,s04f54,9279,Car,Anh,Long,2,E8,chinh,co,PL,[R-P3RIOD-01] SUV xam cam03/01 bi sedan do tien canh che nua than duoi; occluded 0->1.
+1,L3,s01f25,7537,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Hop lo lung bot=-1.58m so voi ground=-2.00m (dg=+0.42m), noc -0.18m; ha day -1.92m (z=-1.02, h=1.80), dat occ=1 do Peugeot trang che tren cam01; khop co R_DAY"
+1,L3,s01f25,7543,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Hop lo lung bot=-1.65m so voi ground=-2.25m (dg=+0.60m), noc -0.41m; ha day -2.10m (z=-1.23, h=1.74), dat occ=1 do minivan trang che tren cam06; khop co R_DAY"
+1,L3,s01f25,7545,Car,Long,Chung,2,E6,chinh,co,PL,"[R-P3RIOD-07] Hop ma dat tren dai phan cach be tong vang-den va tru bien bao tren cam06 (khong co o to, chi co lat diem day 0.43m tai u=[-1.83,-1.40]); da xoa hop"
+1,L3,s01f25,7546,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] SUV trang cach 7.6m lo lung bot=-1.25m so voi ground=-1.70m (dg=+0.45m, cat ngang truc 2 banh tren cam08, bo sot 223 diem than/banh duoi day); ha day -1.66m (z=-0.79, h=1.74); khop co R_DAY"
+1,L3,s01f25,7547,Car,Long,Chung,2,E6,chinh,co,PL,"[R-P3RIOD-07] Hop ma dat tren nha cho xe buyt/via he tren cam08 (khong co o to, cum diem mai che len toi z=+2.44m); da xoa hop"
+1,L3,s01f28,7561,Truck,Long,Chung,2,E2,chinh,co,T,"[R-P3RIOD-04] Xe tai da chinh o luot T con day -1.69m cao hon ground=-2.02m (dg=+0.33m, top=+0.50m du 0.19m tren noc cabin +0.31m); ha day -1.92m, top=+0.35m (z=-0.785, h=2.27); khop co R_DAY"
+1,L3,s02f48,7566,Car,Long,Chung,2,E1,nang,co,PL,[R-P3RIOD-03] Nguoc dau 180 deg: cam05 cho thay mat truoc +x (yaw=269.1 deg) dat o duoi xe/den hau/bien so sedan trang; xoay yaw 269.1->89.1 deg
+1,L3,s02f48,7566,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Sedan trang cach 7.7m lo lung bot=-1.66m so voi ground=-2.14m (dg=+0.48m, mat duong phang -1.95m); ha day -1.92m, top=-0.34m (z=-1.13, h=1.58), dat occ=1 do rao trang che banh; khop co R_DAY"
+1,L3,s04f20,7589,Car,Long,Chung,2,E8,nhe,co,PL,"[R-P3RIOD-01] Taxi xanh-trang tren cam06 bi xe xanh dam phia truoc che ~40% dau xe (u=[+0.24,+2.20] khuat) nhung occluded=0; sua occluded 0->1, giu nguyen hinh hoc"
+1,L3,s04f20,7594,Car,Long,Chung,2,E1,nang,co,PL,[R-P3RIOD-03] Nguoc dau 180 deg: cam09 cho thay mat +x (yaw=268.3 deg) dat o duoi xe/den hau/bien so sedan trang di sang trai (nguoc 180 deg voi #7596 cung lan); xoay yaw 268.3->88.3 deg
+1,L3,s04f20,7594,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Sedan trang lo lung bot=-0.92m so voi ground=-1.23m (dg=+0.32m, top=+0.52m du 0.34m tren noc +0.18m); ha hop bot=-1.20m, top=+0.24m (z=-0.48, h=1.44), dat occ=1 sau rao chan; khop co R_DAY"
+1,L3,s04f20,7596,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Minivan den tren cam05 lo lung bot=-1.22m so voi ground=-1.57m (dg=+0.35m, 6 diem duoi day, mat duong -1.55m); ha day -1.52m, top=+0.44m (z=-0.54, h=1.96), dat occ=1 sau rao; khop co R_DAY"
+1,L3,s04f20,7598,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe cach 16.4m lo lung bot=-1.24m so voi ground=-1.72m (dg=+0.48m, bo sot 26 diem than/banh duoi day, noc +0.08m); ha day -1.65m, top=+0.15m (z=-0.75, h=1.80), dat occ=1; khop co R_DAY"
+1,L3,s04f20,7600,Car,Long,Chung,2,E2,chinh,co,PL,"[R-P3RIOD-04] Xe khuat sau xe xanh dam (d=39.1m) lo lung bot=-1.53m so voi ground=-1.99m (dg=+0.46m, noc -0.28m); ha day -1.92m, top=-0.22m (z=-1.07, h=1.70), dat occ=1; khop co R_DAY"
+1,L3,s04f20,7608,Truck,Long,Chung,2,E2,chinh,co,T,"[R-P3RIOD-04] Van cho hang trang them o luot T con day -1.69m cao hon ground=-2.09m (dg=+0.40m, giu noc +0.59m sat tran +0.53m); keo day xuong -2.02m (z=-0.715, h=2.61); khop co R_DAY"
+1,L3,s04f43,7610,Cyclist,Long,Chung,2,E2,chinh,co,T,"[R-P3RIOD-04] Cyclist them o luot T lo lung bot=-1.44m so voi ground=-1.90m (dg=+0.47m, 9 diem banh duoi day, h=1.32m thap hon dai 1.4-2.0m); ha day -1.85m, top=-0.20m (z=-1.025, h=1.65); khop co R_DAY"
+1,L4,s04f10,51986,Car,Chung,Tra,2,E1,nang,co,T,[R-P3RIOD-03] cam07/cam08 cho thay SUV xanh chay cung chieu xe ego (-y) nhung yaw=90.1 deg (nguoc dau 180 deg); xoay ve 270.1 deg
+1,L4,s04f10,51993,Car,Chung,Tra,2,E1,nang,co,T,[R-P3RIOD-03] cam09 cho thay xe den phia sau chay cung chieu xe ego (-y) nhung yaw=89.5 deg (nguoc dau 180 deg); xoay ve 269.5 deg
+1,L4,s05f46,52022,Truck,Chung,Tra,2,E1,nang,co,PL,[R-P3RIOD-03] cam08 cho thay xe tai thung xanh quay dau ve +x (cung lan 52018 13.8 deg) nhung yaw=194.1 deg (nguoc dau 180 deg); xoay ve 14.1 deg
+1,L4,s05f46,52022,Truck,Chung,Tra,2,E4,chinh,co,PL,"[R-P3RIOD-05] cam08 la xe tai thung xanh (cung chiec 52014/7648), dang gan nhan Car 4.26x1.85x1.83m; doi sang Truck 6.60x2.20x2.65m"
+1,L4,s05f43,52014,Truck,Chung,Tra,2,E4,chinh,co,T,"[R-P3RIOD-05] cam07 la xe tai thung xanh, hop da keo len 7.61x2.16x2.71m (bi co R_SIZE) nhung quen doi lop tu Car sang Truck"
+1,L4,s05f46,52037,Truck,Chung,Tra,2,E4,chinh,co,T,[R-P3RIOD-05] cam01 la van cho hang xanh cua sau kin (cung chiec 52035 Truck) nhung gan nhan Car; doi sang Truck
+1,L4,s05f46,52037,Truck,Chung,Tra,2,E3,chinh,co,T,"[R-P3RIOD-06] Hop van xanh rong 2.52m, dai 5.32m vuot cum diem (bi co R_SIZE); siet ve 4.85x2.02x2.25m"
+1,L4,s04f10,52031,Truck,Chung,Tra,2,E4,chinh,co,T,[R-P3RIOD-05] cam01 la xe van cho hang trang nhung gan nhan Car; doi sang Truck
+1,L4,s04f10,52031,Truck,Chung,Tra,2,E3,chinh,co,T,[R-P3RIOD-06] Hop 6.19x2.77m vuot cum diem van trang (bi co R_SIZE va R_CENTER_OFFSET); thu gon ve 4.70x2.05m
+1,L4,s05f43,52015,Cyclist,Chung,Tra,2,E4,chinh,co,T,"[R-P3RIOD-05] cam08 la nguoi lai xe tay ga hong (Cyclist), dang gan nhan Car 3.48x1.63m; doi sang Cyclist"
+1,L4,s05f43,52015,Cyclist,Chung,Tra,2,E1,chinh,co,T,[R-P3RIOD-03] Hop xe tay ga 52015 quay ngang yaw=132.8 deg (bi co R_HEADING_PCA); xoay ve 225.0 deg va can khit 1.80x0.78m
+1,L4,s04f10,51996,Car,Chung,Tra,2,E2,chinh,co,T,"[R-P3RIOD-04] Day hop -1.52m lo lung +0.48m so voi nen -2.00m (khop co R_DAY); ha z -0.82->-1.18m, h 1.40->1.55m (day -1.955m)"
+1,L4,s05f43,52036,Truck,Chung,Tra,2,E3,chinh,co,T,"[R-P3RIOD-06] Hop xe tai ben xanh rong 3.77m, cao 3.78m du khoang trong (khop co R_SIZE va R_CENTER_OFFSET); siet ve 10.60x2.72x3.55m"
+1,L4,s05f43,52036,Truck,Chung,Tra,2,E7,chinh,co,T,[R-P3RIOD-06] Tam hop 52036 lech ngang sang -v ~0.5m (khop co R_CENTER_OFFSET); dich tam khop thanh xe tai
+1,L4,s05f43,52034,Truck,Chung,Tra,2,E7,chinh,co,T,[R-P3RIOD-06] Hop van trang 5.70x2.10x2.41m du chieu dai/cao phia sau (khop co R_CENTER_OFFSET); can khit 5.25x1.96x2.24m
+1,L4,s01f47,51967,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05 cho thay hop nam tren than cay/bui cay ben le x=31.76m (khop co R_DAY dg=-0.72m), khong co nguoi/xe; da xoa"
+1,L4,s01f47,51968,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05 cho thay hop ma tren than cay x=31.82m (dg=-0.39m), khong co vat that; da xoa"
+1,L4,s01f47,51969,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam06 cho thay hop ma tren bui/than cay x=31.55m (dg=-0.35m), khong co vat that; da xoa"
+1,L4,s01f47,51970,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05 cho thay hop ma tren coc go chong cay x=31.72m (dg=-0.30m), khong co vat that; da xoa"
+1,L4,s01f47,51971,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05/cam06 cho thay hop ma tren than cay x=31.82m, khong co Cyclist; da xoa"
+1,L4,s01f56,51983,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05 cho thay hop ma tren hang cay x=31.74m, khong co vat that; da xoa"
+1,L4,s01f56,51984,Cyclist,Chung,Tra,2,E6,chinh,co,PL,[R-P3RIOD-07] cam07 la cum xe dap cong cong do khong nguoi; theo guideline v0 xe hai banh khong nguoi khong ve; da xoa
+1,L4,s01f56,51985,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam05/cam09 cho thay hop ma tren cay x=31.79m, khong co Cyclist; da xoa"
+1,L4,s05f46,52021,Cyclist,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam07/cam08 cho thay hop ma lo lung (+0.68m, khop co R_DAY) tren bui hoa dai phan cach; da xoa"
+1,L4,s05f46,52023,Car,Chung,Tra,2,E6,chinh,co,PL,"[R-P3RIOD-07] cam08 la cot den va mep vach ke duong, khong co o to (khop co R_HEADING_PCA); da xoa"
+1,L4,s01f44,,Cyclist,Chung,Tra,2,E5,nang,co,T,"[R-P3RIOD-07] cam07 & BEV tai (-9.15,-1.93) r=9.4m<=30m co nguoi dap xe xanh ao den sau hang rao cay chua co hop; da them ID 52038"
+1,L4,s01f44,,Cyclist,Chung,Tra,2,E5,nang,co,T,"[R-P3RIOD-07] cam07 & BEV tai (-9.82,-5.06) r=11.0m<=30m co nguoi lai xe tay ga do sau hang rao cay chua co hop; da them ID 52039"
+1,L4,s01f44,,Car,Chung,Tra,2,E5,nang,co,T,"[R-P3RIOD-07] BEV & cam03 tai (0.06,-20.5) r=20.5m<=30m co xe bi che phia truoc 51936 (cung chiec 52028/52029) chua co hop; da them ID 52040"
+1,L4,s05f46,,Truck,Chung,Tra,2,E5,nang,co,T,"[R-P3RIOD-07] cam05/cam06 & BEV tai (17.3,4.8) r=17.9m<=30m co xe tai ben xanh lon (3701 diem) chua co hop; da them ID 52041"
+1,L4,s05f46,,Truck,Chung,Tra,2,E5,chinh,co,T,"[R-P3RIOD-07] cam08 & BEV tai (-33.2,26.8) r=42.7m (30-50m) co xe tai ben xanh lon (305 diem) sau 52018 chua co hop; da them ID 52042"
+1,L4,s01f44,51940,Car,Chung,Tra,2,E8,nhe,co,PL,[R-P3RIOD-01] cam01 cho thay xe bi 51938 che khuat phan lon duoi/than nhung occluded=0; dat occluded=1
+1,L4,s01f44,51948,Cyclist,Chung,Tra,2,E8,nhe,co,PL,[R-P3RIOD-01] cam08 cho thay phan banh/duoi bi hang rao cay che khuat nhung occluded=0; dat occluded=1
+1,L4,s05f43,52003,Car,Chung,Tra,2,E8,nhe,co,T,[R-P3RIOD-01] cam05 cho thay xe xanh bi xe do 52002 che khuat phan truoc nhung occluded=0; dat occluded=1
+1,L4,s05f43,52012,Car,Chung,Tra,2,E8,nhe,co,T,[R-P3RIOD-01] cam07 cho thay xe den bi 2 xe tai xanh hai ben che khuat mot phan nhung occluded=0; dat occluded=1
+1,L4,s05f46,52019,Car,Chung,Tra,2,E8,nhe,co,PL,[R-P3RIOD-01] cam06 cho thay xe den bi bang da dai phan cach che phan duoi nhung occluded=0; dat occluded=1 (co R_DAY la co nham do bac hoa cao)
+1,L4,s01f44,52038,Cyclist,Chung,Anh,3,E2,chinh,co,K1,[R-P3RIOD-04] Hop K1 moi them o 9.4m co day -1.585m chim duoi nen -1.45m va 18 diem dau nguoi lai nho tren noc +0.165m len +0.32m; nang ca hop z -0.71->-0.55m (giu h=1.75m)
+1,L4,s01f56,51981,Car,Chung,Anh,3,E7,chinh,co,T,"[R-P3RIOD-06] BEV cho thay toan bo 27 diem nam o nua truoc hop (-17.2..-19.0m), doan -15.6..-17.2m trong rong; doi tam y -17.6636->-19.01m om sat cum diem"
+1,L4,s05f46,52018,Car,Chung,Anh,3,E2,chinh,co,PL,[R-P3RIOD-04] Xe o 37.2m co day -0.91m lo lung +0.28m so voi nen -1.19m va 10 diem duoi day toi -0.96m; ha ca hop z -0.1716->-0.41m (day -1.15m)
