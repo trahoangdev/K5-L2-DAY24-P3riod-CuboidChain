@@ -78,6 +78,27 @@ python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snaps
 
 ## 4. Nhận xét & vận hành Cổng QC ở Vòng 2
 
-- **Điểm mạnh của script:** `R_DAY` (`88,5%` recall, `52,3%` precision) và `R_SIZE` (`57,1%` recall, `66,7%` precision) là bộ lọc tiền kiểm rất hiệu quả để tác giả xử lý lỗi đáy/kích thước trước khi chuyền cho K1.
+- **Điểm mạnh của script (V1):** `R_DAY` (`82,8%` recall `24/29`, `54,5%` precision tối thiểu `24/44`) và `R_SIZE` (`57,1%` recall `4/7`, `66,7%` precision tối thiểu `4/6`) là bộ lọc tiền kiểm rất hiệu quả để tác giả xử lý lỗi đáy/kích thước trước khi chuyền cho K1.
 - **Hạn chế cần người kiểm bổ trợ:** Script không thay được mắt người ở lỗi **ngược đầu `180°` (`E1`)**, **sai lớp (`E4`)**, **thiếu vật (`E5`)**, **hộp ma trên cột/cây (`E6`)**, và **`occluded` (`E8`)**.
-- **Quy trình Cổng QC Vòng 2:** Trước khi chuyền máy sau mỗi lượt (`T`, `K1`, `K2`), chạy `python ket-qua/checks.py <snapshot> --data-vf "<DATA_VF>"`; xử lý toàn bộ cờ thật (`E2`/`E3`/`E7`) và ghi lý do giữ lại với các cờ nhầm đã xác minh vào `ket-qua/audit_log_r2.csv` (cột `co_bi_script_co = co/khong`).
+- **Quy trình Cổng QC Vòng 2:** Trước khi chuyền máy sau mỗi lượt (`T`, `K1`, `K2`), chạy `python ket-qua/checks.py <snapshot> --data-vf "<DATA_VF>"`; xử lý toàn bộ cờ thật (`E2`/`E3`/`E7`) và ghi lý do giữ lại với các cờ nhầm đã xác minh vào biên bản QC (`*_r2_qc_gate.md`) và `ket-qua/audit_log_r2.csv` (cột `co_bi_script_co = co/khong`).
+
+---
+
+## 5. Kết quả đo `script_eval.py` trên Vòng 2 (`ket-qua/script_eval_r2.json`)
+
+Lệnh chạy:
+```sh
+python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r2.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule_r2.csv --data-vf "<DATA_VF>" --round 2 --flags-out ket-qua/flags_eval_r2.csv --out ket-qua/script_eval_r2.json
+```
+
+- **Phạm vi đo:** Đủ 8 snapshot trước lượt kiểm Vòng 2 (`r2_L1_T/K1`, `r2_L2_T/K1`, `r2_L3_T/K1`, `r2_L4_T/K1`), đối chiếu với đủ 8/8 log Vòng 2 (`7` dòng lỗi trong `ket-qua/audit_log_r2.csv`, `0` dòng ngoài mẫu).
+- **Tổng hợp Vòng 2:** `audit_so_duoc = 7`, tổng số cờ = **`86`** (giảm từ `130` ở V1 xuống `86`, tương ứng chỉ còn cờ giả che khuất/1 mặt cố định trên 8 snapshot), `khop = 0`, `recall = 0/7 (0,0%)`, `precision_toi_thieu = 0/86 (0,0%)`.
+
+| Mã lỗi | Audit V2 | Số cờ V2 | Khớp | Recall (tử/mẫu) | Precision tối thiểu (tử/mẫu) | Giải thích kết quả V2 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `E1` (`R_HEADING_PCA`) | 0 | 32 | 0 | **`null`** (`0/0`) | `0/32` (`0,0%`) | 0 lỗi hướng ở V2; 32 cờ đều là xe chỉ thấy 1 mặt đầu/đuôi phẳng đã xác minh |
+| `E2` (`R_DAY`) | 1 | 8 | 0 | `0/1` (`0,0%`) | `0/8` (`0,0%`) | Ca duy nhất (`s04f20/#7595`) lệch đáy `+0,22 m` (nhỏ hơn ngưỡng cờ `0,30 m`); 8 cờ `R_DAY` là cờ giả do bồn hoa/xe trước che (`#52019`, `#7587`, `#7590`, `#9212`) |
+| `E3` (`R_SIZE`) | 6 | 0 | 0 | `0/6` (`0,0%`) | **`null`** (`0/0`) | Cả 6 ca cắt/dư nóc vẫn nằm trong dải Bảng 4.3 `±15%` nên `R_SIZE` không nổ; được bắt bằng quy tắc `CR-02` kiểm `top` vs `z98` trên Side/Front |
+| `E7` (`R_CENTER_OFFSET`) | 0 | 46 | 0 | **`null`** (`0/0`) | `0/46` (`0,0%`) | 0 lỗi lệch tâm ở V2; 46 cờ là hộp `occluded=1` hoặc chỉ quét 1 mặt gần |
+
+- **Kết luận V1 → V2:** Nhờ đã làm sạch hầu hết lỗi vượt ngưỡng thô (`E2 > 0,30 m`, `E3` ngoài ±15%, `E6` hộp ma) từ V1 và cổng QC trước lượt T V2, lỗi còn lại ở V2 chỉ còn các tinh chỉnh biên nóc/đáy dưới ngưỡng script (`co_bi_script_co = khong` ở `7/7` dòng). Điều này khẳng định vai trò bổ trợ hai chiều: `checks.py` chặn lỗi thô nhanh ở đầu chuỗi, còn mắt người + `CR-02` chốt độ chính xác tinh ở cuối chuỗi.

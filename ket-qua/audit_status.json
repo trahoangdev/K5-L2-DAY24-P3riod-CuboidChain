@@ -2,12 +2,9 @@
   "scope": "local_checkout_only",
   "note": "Cấu trúc hợp lệ không xác nhận đã kiểm bằng mắt; file thiếu/rỗng không phải 0 lỗi. Frame không có dòng hộp cần đối chiếu task/meta và quét E5.",
   "expected_snapshots": 28,
-  "present_snapshots": 26,
-  "valid_nonempty_snapshots": 26,
-  "missing_snapshots": [
-    "r2_L1_K2.csv",
-    "r2_L3_K2.csv"
-  ],
+  "present_snapshots": 28,
+  "valid_nonempty_snapshots": 28,
+  "missing_snapshots": [],
   "audit_round_1": {
     "file": "audit_log_r1.csv",
     "rows": 104,

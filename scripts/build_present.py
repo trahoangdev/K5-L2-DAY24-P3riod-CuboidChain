@@ -429,15 +429,16 @@ def build_slide4(out_dir, meta):
     ax_ch.grid(axis="y", alpha=0.3)
 
     # Bottom takeaway + V2 QC Gate summary
-    ax_bg.add_patch(FancyBboxPatch((0.03, 0.075), 0.94, 0.135, boxstyle="round,pad=0.008",
+    ax_bg.add_patch(FancyBboxPatch((0.03, 0.068), 0.94, 0.148, boxstyle="round,pad=0.008",
                                    fc="#eef4fc", ec=VIN_BLUE, lw=1.0))
     rec_s = f"{100 * tot_rec:.1f}% ({tot_khop}/{eval_r1.get('audit_so_duoc', '?')})" if isinstance(tot_rec, (int, float)) else "chờ script_eval_r1.json"
     v2_gate = meta.get("v2_qc_gate_note", "Cổng QC V2: mọi phần việc chạy checks.py trước khi chuyền, xử lý hoặc ghi rõ lý do cờ giả (bồn hoa/che khuất).")
-    ax_bg.text(0.045, 0.178, "Nhận xét luật tốt nhất & nguyên nhân cờ nhầm / bỏ sót:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
-    ax_bg.text(0.045, 0.145,
-               f"• Tổng R1: Recall = {rec_s}. Luật R_DAY (E2) bắt tốt nhất; R_CENTER_OFFSET view-aware giảm cờ nhầm một mặt từ 67→5 trên r0_L4.\n"
-               f"• Bỏ sót đặc trưng: R_HEADING_PCA bất biến 180° nên không tự bắt ngược đầu E1 (cần camera). {v2_gate}",
-               color=TEXT, fontsize=8.6, va="top", linespacing=1.45)
+    ax_bg.text(0.045, 0.193, "Nhận xét luật tốt nhất & nguyên nhân cờ nhầm / bỏ sót:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
+    ax_bg.text(0.045, 0.167,
+               f"• Tổng R1: Recall = {rec_s}. Luật R_DAY (E2) bắt tốt nhất (82,8% recall); R_CENTER_OFFSET view-aware giảm cờ nhầm một mặt từ 67→5 trên r0_L4.\n"
+               f"• Bỏ sót đặc trưng: R_HEADING_PCA bất biến 180° nên không tự bắt ngược đầu E1 (cần camera); 7/7 lỗi V2 nằm dưới ngưỡng script (6 E3 trong ±15%).\n"
+               f"• {v2_gate}",
+               color=TEXT, fontsize=8.4, va="top", linespacing=1.42)
     return fig
 
 

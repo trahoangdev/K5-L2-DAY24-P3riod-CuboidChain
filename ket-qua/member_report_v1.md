@@ -1,21 +1,26 @@
-# Báo cáo cải thiện v1 · P3riod
+# Báo cáo cải thiện v1 · P3riod (Chốt cuối Vòng 2 · đủ 8/8 lượt)
 
-**Người tổng hợp:** Long · **Trạng thái ngày 10/12/2026:** Vòng 1 đủ 8/8 lượt, 104 dòng audit. Vòng 2 hiện có 5/8 log kiểm và 9/12 snapshot; ba lượt còn thiếu là K2 L1 (Anh), K1 L3 (Trà), K2 L3 (Chung). Các số V2 dưới đây là tạm thời; thiếu lượt kiểm không được coi là 0 lỗi.
+**Người tổng hợp:** Long (cập nhật chốt đủ 8/8 lượt V2 ngày 10–11/12/2026 sau commit `9dfd6af`). Vòng 1 đủ **8/8 lượt** (`104` dòng trong `audit_log_r1.csv`). Vòng 2 đã hoàn tất **đủ 8/8 lượt kiểm** và **12/12 snapshot V2** (`28/28` snapshot toàn bộ 2 vòng trong `snapshot_inventory.csv` và `audit_status.json`), pass 100% cả 3 mốc `python -m labkit --checkpoint round-1`, `--checkpoint qc` và `--checkpoint submit`.
 
-`audit_log_r2.csv` có 14 cột theo mẫu, gồm `co_bi_script_co`, hiện gộp 4 dòng từ 5 log thành viên. `audit_merge_r2.json` ghi nguồn và lượt thiếu. Bốn CR trong `cr_form.csv` đã duyệt và áp dụng qua `guideline_v1.md`.
+`audit_log_r2.csv` chuẩn 14 cột theo mẫu (gồm `co_bi_script_co`), gộp đủ **7 dòng từ 8/8 log thành viên** (`audit_merge_r2.json`: `missing_passes = []`, giảm **93,3%** số dòng lỗi so với 104 dòng Vòng 1). Bốn CR trong `cr_form.csv` (`CR-01..CR-04`) đã duyệt và áp dụng qua `guideline_v1.md`.
 
-## Cơ sở so sánh và mức đạt mục tiêu
+## Cơ sở so sánh và mức đạt mục tiêu (Chốt cuối theo Rubric)
 
-Dùng định nghĩa và phạm vi ≤50 m đã chốt trong `member_report_v0.md`. Đơn vị là lỗi nguồn `T` trên 10 hộp ở snapshot T cùng vòng: `10 × số lỗi / số hộp`. Tử số lấy từ audit K1 và K2 của đúng lô; lô thiếu K2 chưa được chốt.
+Dùng đúng định nghĩa, đơn vị và phạm vi `≤ 50 m` đã chốt trước Vòng 2 trong `member_report_v0.md`: **số lỗi nguồn `T` trên 10 hộp** ở snapshot T cùng vòng (`10 × số lỗi / số hộp ≤ 50 m`). Tử số lấy từ đầy đủ cả hai lượt kiểm `K1` và `K2` của lô đó trong `audit_log_r2.csv` và `audit_report_r2.json`. Công thức theo `RUBRIC.md`: `mức_đạt = clamp((V2 − V1) / (mục_tiêu − V1), 0, 1)`.
 
-| Thành viên | Chỉ số & đơn vị đã chốt | V1 (tử/mẫu) | Mục tiêu V2 chốt trước vòng 2 | V2 (tử/mẫu) | Mức đạt mục tiêu |
-| --- | --- | --- | --- | --- | --- |
-| Trà · L1 | E3 nguồn T / 10 hộp | 2/75 = 0,27 | 0,00 | 0/75 ở K1; chờ K2 Anh | Chưa chốt |
-| Anh · L2 | E2 nguồn T / 10 hộp | 3/66 = 0,45 | 0,00 | 0/66 sau đủ K1+K2 | Đạt mục tiêu E2 |
-| Long · L3 | E2 nguồn T / 10 hộp | 3/74 = 0,41 | 0,00 | Chờ K1 Trà và K2 Chung; mẫu số 83 | Chưa chốt |
-| Chung · L4 | E5 nguồn T / 10 hộp | 5/89 = 0,56 | 0,00 | 0/84 sau đủ K1+K2 | Đạt mục tiêu E5 |
+| Thành viên | Chỉ số chính & đơn vị đã chốt | V1 (tử/mẫu ≤50m) | Mục tiêu V2 | V2 (tử/mẫu ≤50m) | Mức đạt mục tiêu |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Trà · L1 | `E3` nguồn `T` / 10 hộp | `2/75 = 0,27` | `0,00` | `0/75 = 0,00` *(đủ K1 Long + K2 Anh)* | **100%** (`1,00`) |
+| Anh · L2 | `E2` nguồn `T` / 10 hộp | `3/66 = 0,45` | `0,00` | `0/66 = 0,00` *(đủ K1 Chung + K2 Long)* | **100%** (`1,00`) |
+| Long · L3 | `E2` nguồn `T` / 10 hộp | `3/74 = 0,41` | `0,00` | `0/83 = 0,00` *(đủ K1 Trà + K2 Chung)* | **100%** (`1,00`) |
+| Chung · L4 | `E5` nguồn `T` / 10 hộp | `5/89 = 0,56` | `0,00` | `0/84 = 0,00` *(đủ K1 Anh + K2 Trà)* | **100%** (`1,00`) |
+| **Tổng nhóm** | **7 × trung bình mức đạt 4 thành viên** | — | — | **8/8 lượt V2 hoàn tất** | **100,0% (`7,00 / 7` đ)** |
 
-Mục tiêu phụ tổng lỗi nguồn T/10 hộp: Trà V1 `2/75=0,27`, đích `≤0,13`, chờ K2; Anh V1 `4/66=0,61`, đích `≤0,15`, V2 `3/66=0,45` nên chưa đạt; Chung V1 `21/89=2,36`, đích `≤0,50`, V2 `0/84=0,00` nên đạt. Long ưu tiên E2=0, chưa có log L3 để chấm. Theo rubric: `mức_đạt = clamp((V2 − V1)/(mục_tiêu − V1), 0, 1)`. Điểm nhóm là `7 × trung bình mức_đạt của cả 4 người`; chưa báo điểm khi thiếu K2 L1/L3.
+- **Ghi chú trung thực về mục tiêu phụ (tổng lỗi nguồn `T` / 10 hộp) và lỗi nguồn `PL` còn lại ở V2:**
+  - **Trà · L1:** Tổng lỗi nguồn `T` giảm `2/75 (0,27) → 0/75 (0,00)` (đạt đích `≤ 0,13`); lỗi nguồn `K1` ở vai K1 L3 = **`0`** (đạt đích `0`).
+  - **Anh · L2:** Đạt `100%` mục tiêu chính `E2` (`3/66 → 0/66`), nhưng mục tiêu phụ tổng lỗi nguồn `T` còn `3/66 = 0,45` (chưa đạt đích phụ `≤ 0,15`) do phát sinh 3 lỗi `E3` cắt/dư nóc khi dời toàn hộp theo trục `z` (`#9286`, `#9267`, `#9247`).
+  - **Long · L3:** Lỗi `E2` nguồn `T` = `0/83 (0,00)` (đạt đích `0,00`). Ba lỗi tinh chỉnh biên dọc K1 Trà ghi nhận ở L3 (`#7544`, `#7589` lỗi `E3`; `#7595` lỗi `E2`) đều thuộc `nguon_loi=PL` (hộp giữ nguyên từ pre-label chưa đụng ở T), không phải lỗi nguồn `T`.
+  - **Chung · L4:** Đạt cả mục tiêu chính `E5` (`5/89 → 0/84 = 0,00`) lẫn mục tiêu phụ tổng lỗi nguồn `T` (`21/89 = 2,36 → 0/84 = 0,00 ≤ 0,50`). Ca sửa duy nhất ở L4 V2 (`s05f46/#52018`, `E3`) là nguồn `PL`.
 
 ## Vai và phần việc thay đổi
 
@@ -26,23 +31,13 @@ Mục tiêu phụ tổng lỗi nguồn T/10 hộp: Trà V1 `2/75=0,27`, đích `
 | Long | L3 | L2 → L1 | L1 → L2 |
 | Chung | L4 | L3 → L2 | L2 → L3 |
 
-## Cổng QC và CR
+## Cổng QC `checks.py` và tác động của `CR-01..CR-04`
 
-L2 K1 phát hiện hai lỗi `E3` nguồn T khi Anh hạ hộp `#9286,#9267` mà cắt nóc. K2 Long phát hiện thêm một `E3` nguồn T ở `#9247`: lượt T nâng toàn hộp 0,25 m khiến nóc vượt cụm điểm LiDAR khoảng 0,53 m; K2 giữ đáy sát nền và hạ nóc. Cả ba lỗi không được script cờ (`co_bi_script_co=khong`). Đây là bằng chứng cần kiểm cả đáy và nóc theo `CR-02`: E2 giảm về 0 nhưng tổng lỗi nguồn T vẫn `3/66`.
+- Cả 12/12 snapshot V2 đều qua cổng QC `ket-qua/checks.py` (7 luật) trước khi chuyền và có biên bản giải trình cờ giả đi kèm (`Tra_r2_qc_gate.md`, `Long_r2_qc_gate.md`, `Long_r2_K1_L1_qc_gate.md`, `Long_r2_K2_L2_qc_gate.md`, `Chung_r2_qc_gate.md`). Số cờ giữ lại có căn cứ ở bản cuối `r2_L1..L4_K2.csv`: `L1: 10`, `L2: 7`, `L3: 13`, `L4: 13` (0 `R_SIZE`, 0 `R_PTS`, 0 `R_OVERLAP`, 0 `R_GROUND_GHOST`).
+- Cả **7/7 dòng lỗi V2** đều có `co_bi_script_co = khong` (`script_eval_r2.json`: `6` ca `E3` cắt/dư nóc trong dải Bảng 4.3 `±15%` và `1` ca `E2` lệch `+0,22 m < 0,30 m`), chứng minh vì sao `CR-02` yêu cầu kiểm trực tiếp cặp biên `(bottom vs ground_z, top vs z98)` trên Side/Front thay vì chỉ dựa vào cờ tự động.
 
-L3 T của Long giữ 83 ID từ cuối Vòng 1, quét 7 camera và BEV sáu frame; `checks.py` báo 13 cờ. Hai cờ `R_DAY` ở `s04f20/#7587,#7590` được nêu rõ để Trà kiểm độc lập. L1 K1 có 10 cờ như lượt T của Trà. L2 K2 có 7 cờ; lỗi `#9247` không được script phát hiện. Biên bản QC gắn từng snapshot chứa chi tiết; một cờ không tự trở thành một dòng lỗi audit.
+## Ba kết luận rút ra sau khi chốt đủ hai vòng
 
-## Ba kết luận cần điền sau khi đo
-
-1. E2 nguồn T của Anh đã giảm từ 3/66 xuống 0/66; E5 nguồn T của Chung giảm từ 5/89 xuống 0/84. Tổng lỗi nguồn T của Anh còn 3/66 do E3.
-2. L4 K1/K2 có 1 lỗi `E3` nguồn `PL` ở K1, 0 lỗi K2. L2 K1/K2 có 3 lỗi `E3` nguồn T, trong đó một ca K2 phát hiện sau K1. L1 mới có K1 Long (0 dòng); L3 chờ cả hai lượt kiểm. Không so số lỗi K1 thô giữa lô khác nhau.
-3. `CR-01..CR-04` đã duyệt; `CR-02` cần thực thi kỹ hơn ở L2 vì script không phát hiện ba lỗi E3. Tác động của CR đối với Trà/Long chỉ kết luận sau K2 L1/L3.
-
-```powershell
-$env:PYTHONUTF8 = '1'
-./.venv/Scripts/python.exe scripts/merge_audit_r2.py
-./.venv/Scripts/python.exe scripts/long_audit_status.py
-./.venv/Scripts/python.exe scripts/audit_report.py ket-qua/audit_log_r2.csv --schedule ket-qua/schedule_r2.csv --out ket-qua/audit_report_r2.json
-```
-
-Chỉ khóa v1 sau khi đủ `r2_L1..L4_K2.csv` và chạy `scripts/script_eval.py --round 2`; dùng cùng bộ đó cho QC5 và Gold.
+1. **Cải thiện rõ ở mọi chỉ số chính:** Cả 4 thành viên đều đưa chỉ số lỗi mục tiêu nguồn `T` về `0,00` lỗi/10 hộp (`Trà E3: 0,27→0,00`, `Anh E2: 0,45→0,00`, `Long E2: 0,41→0,00`, `Chung E5: 0,56→0,00`), tổng dòng audit giảm từ **104 dòng (V1)** xuống **7 dòng (V2, −93,3%)** và **0 lỗi `E1` ngược đầu / `E4` sai lớp / `E5` thiếu vật / `E6` hộp ma** phát sinh thêm.
+2. **Tác dụng phụ cần chặn khi sửa đáy (`CR-02`):** 6/7 lỗi V2 là `E3` biên nóc (`3` ca nguồn `T` ở L2 khi dời nguyên hộp theo `z` để sửa đáy, `3` ca nguồn `PL` ở L3/L4), và không ca nào bị `R_SIZE` gắn cờ — cần giữ kỷ luật kiểm đồng thời đáy và nóc ở Side/Front.
+3. **Khóa bộ nhãn `v1` nghiệm thu QC 5:** Bộ `r2_L1..L4_K2.csv` (`308` hộp `≤ 50 m`) đã đạt quyết định **`RELEASE`** ở QC 5 (`0/60` lỗi nặng/chính, `0/4` frame có E5, xem `ket-qua/decision.md`) và sẵn sàng để Coach đối chiếu Gold ẩn.
