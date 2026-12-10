@@ -7,9 +7,14 @@
       "sha256": "f566fe619a3e10ab180bdbad84f6cc3fb38714d77e59f368000d4c6cbbb9f6ae"
     },
     {
+      "file": "audit_log_r2_L1_K2_Anh.csv",
+      "rows": 0,
+      "sha256": "2775ff6c687fb680cbb1cf961c8d8522b51926d423846c2d2d671f90d5de16d9"
+    },
+    {
       "file": "audit_log_r2_L2_K1_Chung.csv",
       "rows": 2,
-      "sha256": "e9784bc6edc821657c1c59fbb04df4e5ce429baaae59361c92c6c873c41cef3b"
+      "sha256": "915f5e821c8fb616431541b694288a3b1261404802a29ab786fd1ccc7d6f6d8a"
     },
     {
       "file": "audit_log_r2_L2_K2_Long.csv",
@@ -19,7 +24,12 @@
     {
       "file": "audit_log_r2_L3_K1_Tra.csv",
       "rows": 3,
-      "sha256": "8e15ec21b8cacb45c009fdbaf6337d2d7ebcddeebf9fb3a416fa937755e80732"
+      "sha256": "068c2f6064f92f2a6f29b5093c7fcbd3a2823bce739011467db1e477c848d931"
+    },
+    {
+      "file": "audit_log_r2_L3_K2_Chung.csv",
+      "rows": 0,
+      "sha256": "f566fe619a3e10ab180bdbad84f6cc3fb38714d77e59f368000d4c6cbbb9f6ae"
     },
     {
       "file": "audit_log_r2_L4_K1_Anh.csv",
@@ -29,12 +39,9 @@
     {
       "file": "audit_log_r2_L4_K2_Tra.csv",
       "rows": 0,
-      "sha256": "42858996515a54953120294c553323523afdcb0ec0e8c95ac2cb24f512af8ef4"
+      "sha256": "f566fe619a3e10ab180bdbad84f6cc3fb38714d77e59f368000d4c6cbbb9f6ae"
     }
   ],
-  "missing_passes": [
-    "L1_K2",
-    "L3_K2"
-  ],
+  "missing_passes": [],
   "note": "Log nguồn giữ nguyên; dòng audit chưa tự xác thực chất lượng nhãn."
 }

@@ -1,0 +1,5 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s03f44,F-01,da_quet_khong_e5,,,,,R-P3RIOD-07,Da quet 7 anh camera va BEV vung <=50m theo CR-03; khong phat hien vat thieu E5,Chung,Chung,frame thưa (7 hộp ≤50m trong v1)
+L2,s02f00,F-02,da_quet_khong_e5,,,,,R-P3RIOD-07,Da quet 7 anh camera va BEV vung <=50m theo CR-03; khong phat hien vat thieu E5,Chung,Chung,frame thưa (7 hộp ≤50m trong v1)
+L3,s03f36,F-03,da_quet_khong_e5,,,,,R-P3RIOD-07,Da quet 7 anh camera va BEV vung <=50m theo CR-03; khong phat hien vat thieu E5,Chung,Chung,frame thưa (4 hộp ≤50m trong v1)
+L4,s05f46,F-04,da_quet_khong_e5,,,,,R-P3RIOD-07,Da quet 7 anh camera va BEV vung <=50m theo CR-03; khong phat hien vat thieu E5,Chung,Chung,frame thưa (8 hộp ≤50m trong v1)
