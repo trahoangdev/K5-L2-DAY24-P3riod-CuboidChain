@@ -21,6 +21,7 @@ Các sửa dưới đây là hỗ trợ **lượt tác giả**, không phải au
 - s05f12: xóa ID 7623 (cột), 7629 (dải phân cách/bollard), 7630, 7632, 7633 (bồn cây/dải phân cách), theo R-P3RIOD-07. Không xóa chỉ dựa cờ script.
 - s05f12: ID 7620, 7625, 7634 có phần dưới bị hàng cây dải phân cách che; ID 7626 bị sedan trước che; ID 7621 bị xe tải cạnh trước che: đặt `occluded=1` theo R-P3RIOD-01.
 - s05f12/7617: van chở người giữ Car; h 1,44→1,70 m, z −0,65→−0,79486 m; đáy −1,37→−1,64486 m. So nền cục bộ quan sát khoảng −1,70 m, khoảng hở còn khoảng 0,06 m; giữ hướng/l/w.
+- s05f12/7626: xe phía sau bị sedan che; giữ `occluded=1`, h 1,49→1,80 m, z −0,21→−0,81125 m, đáy −0,955→−1,71125 m. So nền cục bộ khoảng −1,89 m, khoảng hở còn khoảng 0,18 m. Đã đọc lại số từ CVAT sau Save.
 
 Tổng theo ID: **7 xóa, 7 hộp chỉnh, 0 thêm; 82 còn lại**. Đây là chênh lệch r0→bản đang làm, không phải chi phí ghép hình học hay kết quả cuối vòng 1.
 
@@ -30,7 +31,7 @@ Tổng theo ID: **7 xóa, 7 hộp chỉnh, 0 thêm; 82 còn lại**. Đây là c
 2. Thực hiện K1 L4 trên máy Chung, bàn giao bản K1 cho Anh K2. Chưa có quyền truy cập task trên máy Chung trong chat này.
 3. Khi Chung có bản K1 L3, Trà kiểm K2 trên máy Long.
 
-Ca đang chờ kiểm tiếp: s02f39/7581 (đáy/nóc); s05f12/7622,7628,7631 (Car nằm ở người/xe hai bánh, cần tách và căn hình học); 7626 (đáy nổi khoảng 0,93 m trước chỉnh), 7627 (đáy và van chở hàng/chở người); quét vật chưa có hộp, gồm xe tải lớn phía sau trong s05f12 và người đi bộ có thể thiếu. Chưa gọi các vị trí chưa xác minh là lỗi đã sửa hoặc tự thêm ID.
+Ca đang chờ kiểm tiếp: s02f39/7581 (đáy/nóc); s05f12/7622,7628,7631 (Car nằm ở người/xe hai bánh, cần tách và căn hình học); 7627 (đáy và van chở hàng/chở người); quét vật chưa có hộp, gồm xe tải lớn phía sau trong s05f12 và người đi bộ có thể thiếu. Chưa gọi các vị trí chưa xác minh là lỗi đã sửa hoặc tự thêm ID.
 
 ## Đồng bộ và kiểm tra
 
