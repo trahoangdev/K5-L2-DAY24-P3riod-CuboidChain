@@ -20,8 +20,8 @@
 ## Lịch chuyền Vòng 1 (`ket-qua/schedule.csv`)
 | Phần việc | 6 frame | T | K1 (V1) | K2 (V1) | CVAT Task ID |
 | --- | --- | --- | --- | --- | --- |
-| `L1` | `s02f39 s05f12 s05f44 s03f44 s03f50 s02f02` | `Tra` | `Anh` | `Long` | *(điền sau T2)* |
-| `L2` | `s02f18 s04f54 s03f16 s03f10 s02f00 s04f45` | `Anh` | `Long` | `Chung` | *(điền sau T2)* |
+| `L1` | `s02f39 s05f12 s05f44 s03f44 s03f50 s02f02` | `Tra` | `Anh` | `Long` | [47 · job 55](http://localhost:8080/tasks/47/jobs/55) |
+| `L2` | `s02f18 s04f54 s03f16 s03f10 s02f00 s04f45` | `Anh` | `Long` | `Chung` | `53` |
 | `L3` | `s04f43 s04f20 s03f36 s01f25 s02f48 s01f28` | `Long` | `Chung` | `Tra` | `9` — CVAT local máy Long |
 | `L4` | `s05f43 s01f56 s01f47 s01f44 s05f46 s04f10` | `Chung` | `Tra` | `Anh` | *(điền sau T2)* |
 
@@ -37,9 +37,13 @@
 - `scripts/select_frames.py` là công cụ chọn bộ thử trước đó, không phải thuật toán Quốc Anh dùng để sinh danh sách hiện tại. Không chạy lại để thay bộ đã chốt.
 - Đã cập nhật `frame_manifest.csv`: 24 BIN của bộ hiện tại khớp tên, dung lượng và CRC32 với ZIP BTC. Chưa kiểm chất lượng nhãn.
 - `schedule_r2.csv` chỉ là lịch chuẩn bị sinh từ cùng bộ frame và bí danh, đảo K1/K2; chưa ghi nhận thực hiện vòng 2.
-- Task ID, snapshot r0, thử guideline trên hai frame và audit: chưa thực hiện/xác nhận. Frame khó/bẫy QC5 cần xác nhận riêng; không tự coi frame ngẫu nhiên là frame bẫy.
-- Tiến độ L1 của Trà: đã tạo `frames_L1.txt` trong repo Day14, kiểm PointPillars báo TẤT CẢ OK, lấy đúng cấu hình Quốc Anh (Git blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`) và sinh 89 hộp trên sáu frame. JSON/CSV tạm giữ trong `local/`, chưa nạp CVAT và chưa coi là r0. Chi tiết: `L1_prelabel_report.md`.
-- CVAT local API hiện báo 2.74.1, dưới mức từ 2.83 của lab Day24; SDK chưa cài. Cần xử lý tương thích trước khi tạo/nạp task chính thức, bảo toàn task cũ khi nâng cấp.
+- L1 đã tạo task #47, job #55 bằng Browser, đúng 6 frame, 5 lớp cuboid và 7 ảnh camera/frame. Đã nạp pre-label theo định dạng Datumaro 3D vào job trống, CVAT báo import hoàn tất; bảng Info xác nhận 89 cuboid Shape, không Track: 73 Car và 16 Cyclist.
+- Đã xuất `snapshots/r0_L1.csv` từ annotation CVAT với ID thật 7561–7649. Đối chiếu một-một đủ 89 hộp với pre-label: cùng frame, lớp và occluded; các tọa độ/kích thước/yaw trong CVAT được làm tròn đến hai chữ số thập phân (độ lệch từng giá trị ≤0,005 m hoặc rad). Giữ r0 nguyên trạng. Chi tiết nguồn và hash trong `L1_prelabel_report.md`.
+- Thứ tự nội bộ CVAT là s02f02, s02f39, s03f44, s03f50, s05f12, s05f44; lịch giữ nguyên thứ tự Quốc Anh giao. Khi nối audit dùng mã frame và ID từ snapshot, không suy từ chỉ số frame hoặc số thứ tự trên sidebar.
+- Thử guideline trên hai frame trong CVAT, xác nhận guideline của nhóm, lượt T/K1/K2 và audit thật: chưa hoàn tất. Task L1 thuộc CVAT local máy Tra; các task trên máy thành viên khác xem bảng lịch và cập nhật riêng bên dưới. Frame khó/bẫy QC5 cần xác nhận riêng.
+- PointPillars đã báo TẤT CẢ OK; dùng cấu hình Quốc Anh (Git blob `7f5db9b6ae54e794ec11ec5ca4fecc8bc64ea5df`). JSON, ZIP nhập và ảnh xem trước giữ trong `local/`, không commit.
+- Browser/About và API xác nhận CVAT Server/UI vẫn là **2.74.1**, dưới mức từ 2.83 của lab. Đã cài SDK 2.83.0 nhưng **chưa xác nhận tương thích**, không dùng nó ghi nhãn vào server cũ. Việc nâng cấp chưa hoàn tất; task L1 được tạo/import qua Browser và r0 được đọc bằng dịch vụ annotation nội bộ CVAT. Cần ghi nhận khác biệt môi trường với nhóm/coach; không tuyên bố setup đạt yêu cầu.
+- Đã sao lưu đầy đủ volume CVAT trước lần thử nâng cấp, archive nằm trong `local/` và kiểm đọc được. Không chạy migration. Sau khi thêm L1, tổng tăng đúng 1 task, 1 job, 89 shape so với số đo trước đó (44/52/5423 → 45/53/5512); đây là kiểm số lượng, không phải đối chiếu toàn bộ nội dung task cũ.
 
 ## Tiến độ máy Long · 2026-12-10
 
