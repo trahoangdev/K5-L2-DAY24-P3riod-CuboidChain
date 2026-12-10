@@ -115,6 +115,62 @@ def rule_overlap(box, ctx):
     return []
 
 
+def _above_ground_points(box, ctx, margin=0.25):
+    pts = ctx.points_in_box(box)
+    if len(pts) == 0:
+        return pts
+    ground = ctx.ground_z(box)
+    if ground is None:
+        return pts
+    return pts[pts[:, 2] > ground + margin]
+
+
+def rule_heading_pca(box, ctx):
+    """R_HEADING_PCA / E1: 2D PCA principal axis deviates > 30 deg from box yaw."""
+    if box["l"] / box["w"] < 1.6:
+        return []
+    pts = _above_ground_points(box, ctx)
+    if len(pts) < 15:
+        return []
+    xy = pts[:, :2]
+    centered = xy - xy.mean(axis=0)
+    cov = (centered.T @ centered) / len(xy)
+    eigvals, eigvecs = np.linalg.eigh(cov)
+    if eigvals[1] <= 1e-6 or eigvals[0] > 0 and (eigvals[1] / eigvals[0]) < 2.0:
+        return []
+    vx, vy = eigvecs[:, 1]
+    pca_angle = math.atan2(float(vy), float(vx))
+    diff = abs((box["yaw"] - pca_angle + math.pi / 2) % math.pi - math.pi / 2)
+    return ["E1"] if diff > math.radians(30.0) else []
+
+
+def rule_center_offset(box, ctx):
+    """R_CENTER_OFFSET / E7: point cloud midpoint in box-local XY is strongly off-center."""
+    pts = _above_ground_points(box, ctx)
+    if len(pts) < 12:
+        return []
+    dx = pts[:, 0] - box["x"]
+    dy = pts[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+    mid_u = 0.5 * (float(np.percentile(u, 5)) + float(np.percentile(u, 95)))
+    mid_v = 0.5 * (float(np.percentile(v, 5)) + float(np.percentile(v, 95)))
+    if abs(mid_u) > max(0.35, 0.30 * box["l"]) or abs(mid_v) > max(0.35, 0.30 * box["w"]):
+        return ["E7"]
+    return []
+
+
+def rule_ground_ghost(box, ctx):
+    """R_GROUND_GHOST / E6: fewer than 3 LiDAR points above local ground + 0.25 m."""
+    ground = ctx.ground_z(box)
+    if ground is None:
+        return []
+    pts = ctx.points_in_box(box)
+    above = int(np.count_nonzero(pts[:, 2] > ground + 0.25))
+    return ["E6"] if above < 3 else []
+
+
 def load_snapshot(path):
     boxes = {}
     seen = set()
