@@ -1,0 +1,4 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L4,s01f44,52038,Cyclist,Chung,Anh,3,E2,chinh,co,K1,[R-P3RIOD-04] Hop K1 moi them o 9.4m co day -1.585m chim duoi nen -1.45m va 18 diem dau nguoi lai nho tren noc +0.165m len +0.32m; nang ca hop z -0.71->-0.55m (giu h=1.75m)
+1,L4,s01f56,51981,Car,Chung,Anh,3,E7,chinh,co,T,"[R-P3RIOD-06] BEV cho thay toan bo 27 diem nam o nua truoc hop (-17.2..-19.0m), doan -15.6..-17.2m trong rong; doi tam y -17.6636->-19.01m om sat cum diem"
+1,L4,s05f46,52018,Car,Chung,Anh,3,E2,chinh,co,PL,[R-P3RIOD-04] Xe o 37.2m co day -0.91m lo lung +0.28m so voi nen -1.19m va 10 diem duoi day toi -0.96m; ha ca hop z -0.1716->-0.41m (day -1.15m)
