@@ -58,6 +58,31 @@
   ],
   "loi_con_ton_sau_k1": [
     {
+      "k1": "Chung",
+      "ma_loi": "E1",
+      "so_loi": 4
+    },
+    {
+      "k1": "Chung",
+      "ma_loi": "E2",
+      "so_loi": 3
+    },
+    {
+      "k1": "Chung",
+      "ma_loi": "E4",
+      "so_loi": 1
+    },
+    {
+      "k1": "Chung",
+      "ma_loi": "E5",
+      "so_loi": 11
+    },
+    {
+      "k1": "Chung",
+      "ma_loi": "E8",
+      "so_loi": 3
+    },
+    {
       "k1": "Long",
       "ma_loi": "E1",
       "so_loi": 3

@@ -1,6 +1,6 @@
-# Báo cáo điểm yếu v0 · P3riod · tạm tính Vòng 1
+# Báo cáo điểm yếu v0 · P3riod · Vòng 1 (đủ 8/8 lượt)
 
-**Người tổng hợp:** Long · **Ngày:** 10/12/2026. Đã gộp 82 dòng từ 7 lượt K1/K2 vào `audit_log_r1.csv`; 82/82 dòng có mã, mức và ghi chú. Còn thiếu K2 L3 (Trà), nên đây là số đã ghi nhận, **chưa phải kết quả vòng 1 cuối**. `audit_merge_r1.json` ghi hash từng log nguồn; không sửa lịch sử đồng đội. Các lượt kiểm Long được hỗ trợ phân tích camera/LiDAR từ CSV ở máy Long, không được xuất từ task CVAT máy thành viên khác.
+**Người tổng hợp:** Long (cập nhật bổ sung K2 L3 & mục tiêu V2 Trà ngày 10/12/2026). Đã gộp đủ **104 dòng** từ **8/8 lượt K1/K2** vào `audit_log_r1.csv` (`pass 100% labkit --checkpoint round-1`); 104/104 dòng có mã, mức và ghi chú. `audit_merge_r1.json` ghi hash từng log nguồn; không sửa lịch sử đồng đội. Các lượt kiểm từ xa được hỗ trợ phân tích camera/LiDAR từ CSV trên `Data-VF`.
 
 ## Bảng 1 · Lỗi theo tác giả, chỉ tính `nguon_loi=T`
 
@@ -20,7 +20,7 @@ Số 0 nghĩa là **chưa có dòng tương ứng** trong các lượt đã nh�
 | Trà | L4 | 2: E2 ×1, E7 ×1 | 1: E2 ×1, ID 52038 | Đã có K2 Anh |
 | Anh | L1 | 0 dòng mới | 0 dòng mới | Đã có K2 Long, 75 hộp giữ nguyên |
 | Long | L2 | 11: E1 ×3, E2 ×5, E3 ×1, E4 ×2 | 0 dòng nguồn K1 | Đã có K2 Chung, 67 ID giữ nguyên |
-| Chung | L3 | Chưa đo | Chưa đo | Chờ K2 Trà |
+| Chung | L3 | 22: E1 ×4, E2 ×3, E4 ×1, E5 ×11, E8 ×3 | 0 dòng nguồn K1 | Đã có K2 Trà, 83 hộp (72 ID gốc + 11 E5) |
 
 ## Điểm yếu và hành động V2
 
@@ -30,7 +30,7 @@ Lượt T của Long đã ghi nhận **3 E2 nguồn T** trong log K1 L3 của Ch
 
 **Anh đã chốt mục tiêu V2:** Điểm yếu là sai đáy `E2` nguồn `T`: **3/4 lỗi nguồn `T`** (cộng 1 `E3`), tương đương `10 × 3 / 66 = 0,45` lỗi `E2` trên 10 hộp (tổng lỗi nguồn `T`: `10 × 4 / 66 = 0,61` lỗi/10 hộp trong 66 hộp ≤50 m của `r1_L2_T.csv`; `s04f54/9291` ở 54,331 m ngoài phạm vi). Ở V2, Anh chạy bắt buộc cổng QC `ket-qua/checks.py` trước khi lưu `r2_L2_T.csv`, đối chiếu trực tiếp `bottom = z − h/2` với hàng điểm nền cục bộ ở view Side cho toàn bộ hộp bị cờ `R_DAY`/`R_SIZE` (ưu tiên Cyclist và xe xa/che khuất). Mục tiêu: giảm `E2` nguồn `T` từ `0,45` xuống **`0,00` lỗi `E2`/10 hộp** (tổng lỗi nguồn `T` từ `0,61` xuống **`≤0,15` lỗi/10 hộp**; mẫu số V2 dùng số hộp ≤50 m thực tế của `r2_L2_T.csv`).
 
-Trà cần tự chốt hành động cùng mục tiêu theo lỗi V1 của mình. Không tự chọn thay người khác; bảng trên cung cấp số làm cơ sở thảo luận. Chưa có CR được duyệt; giữ nguyên guideline v0.
+**Trà đã chốt mục tiêu V2:** Điểm yếu ở lượt T là lỗi kích thước chiều cao/cắt nóc `E3` trên xe lớn (`Truck`/`Bus`) nguồn `T`: **2/2 lỗi nguồn `T`** (`s05f44/#7648` thiếu `+0,40 m` nóc thùng xe tải và `s02f02/#7573` thiếu `+0,15 m` nóc xe buýt), tương đương `10 × 2 / 75 = 0,27` lỗi `E3`/10 hộp (tổng lỗi nguồn `T`: `0,27` lỗi/10 hộp trên 75 hộp `≤ 50 m` của `r1_L1_T.csv`); đồng thời ở vai K1 L4 phát sinh `1` lỗi `E2` nguồn `K1` trên hộp mới thêm (`s01f44/#52038` chìm đáy `-0,135 m` và cắt đỉnh đầu). Ở V2, Trà áp dụng `CR-02` và `CR-03`: chạy bắt buộc cổng QC `ket-qua/checks.py` trước khi lưu `r2_L1_T.csv` (và mọi lượt K1 L3 / K2 L4), đồng thời đo đồng thời cặp biên `(bottom vs ground_z, top vs z98)` trên Side/Front cho 100% hộp `Truck`/`Bus`/`Cyclist` và hộp mới thêm. Mục tiêu: giảm `E3` nguồn `T` từ `0,27` xuống **`0,00` lỗi `E3`/10 hộp** (tổng lỗi nguồn `T` từ `0,27` xuống **`≤ 0,13` lỗi/10 hộp**, mẫu số dùng số hộp `≤ 50 m` thực tế của `r2_L1_T.csv`) và **`0` lỗi nguồn `K1`** ở lượt K1 V2 cho L3. Đã lập `ket-qua/cr_form.csv` (4 CR `CR-01..CR-04`) và `ket-qua/guideline_v1.md` cho toàn đội chạy V2.
 
 ## Ca cần xác minh trước khi dùng bảng làm kết luận chất lượng
 
