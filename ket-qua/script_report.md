@@ -1,7 +1,7 @@
 # Báo cáo Sprint Script & Đánh giá Cổng QC · P3riod · Day 24
 
 **Script Lead:** Dương Quốc Anh (`Anh`) · **Đồng đóng góp luật:** Hoàng Trọng Trà (`Tra` — `R_OVERLAP`), Đỗ Tuấn Long (`Long` — `R_HEADING_PCA`), Hoàng Quốc Chung (`Chung` — `R_CENTER_OFFSET`).
-**Tệp nguồn:** `ket-qua/checks.py` (7 luật), `ket-qua/audit_log_r1.csv` (82 dòng Vòng 1 đã gộp từ 7 lượt K1/K2), `ket-qua/script_eval_r1.json`, `ket-qua/flags_eval_r1.csv`.
+**Tệp nguồn:** `ket-qua/checks.py` (7 luật), `ket-qua/audit_log_r1.csv` (104 dòng Vòng 1 đủ cả 8 lượt K1/K2), `ket-qua/script_eval_r1.json`, `ket-qua/flags_eval_r1.csv`.
 
 ---
 
@@ -29,31 +29,31 @@ python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snaps
 ```
 
 - **Phạm vi đo:** Đủ 8 snapshot trước lượt kiểm (`r1_L1_T`, `r1_L1_K1`, `r1_L2_T`, `r1_L2_K1`, `r1_L3_T`, `r1_L3_K1`, `r1_L4_T`, `r1_L4_K1`); không đo trên `_K2` vì lỗi đã sửa.
-- **Tổng hợp Vòng 1:**
-  - Số lỗi audit đối chiếu được: **`77`** (`5` dòng `E5` ngoài mẫu do vật thiếu chưa có `box_id` ở snapshot trước lượt kiểm).
-  - Tổng số cờ duy nhất theo `(snapshot, frame, box_id, ma_loi)`: **`130`** · Số cờ khớp audit: **`31`**.
-  - **Recall tổng:** `31 / 77` = **`40,3%`** (`0,403`).
-  - **Precision tối thiểu tổng:** `31 / 130` = **`23,8%`** (`0,238`) *(cận dưới vì người kiểm có thể bỏ sót hoặc chỉ ghi ca đã sửa)*.
+- **Tổng hợp Vòng 1 (đủ 8/8 lượt kiểm):**
+  - Số lỗi audit đối chiếu được: **`88`** (`16` dòng `E5` ngoài mẫu do vật thiếu chưa có `box_id` ở snapshot trước lượt kiểm).
+  - Tổng số cờ duy nhất theo `(snapshot, frame, box_id, ma_loi)`: **`130`** · Số cờ khớp audit: **`32`**.
+  - **Recall tổng:** `32 / 88` = **`36,4%`** (`0,364`).
+  - **Precision tối thiểu tổng:** `32 / 130` = **`24,6%`** (`0,246`) *(cận dưới vì người kiểm có thể bỏ sót hoặc chỉ ghi ca đã sửa)*.
 
 ### 2.1. Theo mã lỗi
 
 | Mã lỗi | Audit đối chiếu được | Số cờ | Khớp | Recall (tử/mẫu) | Precision tối thiểu (tử/mẫu) | Giải thích |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `E1` | 9 | 34 | 1 | `1/9` (**11,1%**) | `1/34` (**2,9%**) | PCA 2D bất biến theo góc `180°` nên không bắt lỗi quay ngược đầu hoàn toàn; dễ báo nhầm khi chỉ thấy mặt đầu/đuôi phẳng |
-| `E2` | 26 | 44 | 23 | `23/26` (**88,5%**) | `23/44` (**52,3%**) | **Luật bắt tốt nhất về Recall**: bắt gần hết hộp lơ lửng/chìm nền |
+| `E1` | 13 | 34 | 1 | `1/13` (**7,7%**) | `1/34` (**2,9%**) | PCA 2D bất biến theo góc `180°` nên không bắt lỗi quay ngược đầu hoàn toàn; dễ báo nhầm khi chỉ thấy mặt đầu/đuôi phẳng |
+| `E2` | 29 | 44 | 24 | `24/29` (**82,8%**) | `24/44` (**54,5%**) | **Luật bắt tốt nhất về Recall**: bắt gần hết hộp lơ lửng/chìm nền |
 | `E3` | 7 | 6 | 4 | `4/7` (**57,1%**) | `4/6` (**66,7%**) | **Precision cao nhất**; chỉ bỏ sót các ca sai kích thước nằm trong dải Bảng 4.3 `±15%` |
-| `E4` | 7 | 0 | 0 | `0/7` (**0,0%**) | **`null`** (`0/0`) | Không có luật script cho sai lớp (cần ảnh camera/ngữ nghĩa), mẫu số cờ = 0 |
+| `E4` | 8 | 0 | 0 | `0/8` (**0,0%**) | **`null`** (`0/0`) | Không có luật script cho sai lớp (cần ảnh camera/ngữ nghĩa), mẫu số cờ = 0 |
 | `E6` | 12 | 0 | 0 | `0/12` (**0,0%**) | **`null`** (`0/0`) | Hộp ma thực tế rơi vào cột đèn/cây/bụi có `≥ 5` điểm trên nền nên `R_PTS`/`R_GROUND_GHOST` không nổ; mẫu số cờ = 0 |
 | `E7` | 4 | 46 | 3 | `3/4` (**75,0%**) | `3/46` (**6,5%**) | Recall cao (`75%`) nhưng nhiều cờ nhầm ở xe bị che 1 mặt (`occluded=1`) |
-| `E8` | 12 | 0 | 0 | `0/12` (**0,0%**) | **`null`** (`0/0`) | Không có luật script cho thuộc tính `occluded`, mẫu số cờ = 0 |
-| `E5` | *(5 ngoài mẫu)* | — | — | — | — | Vật thiếu chưa có `box_id` trong snapshot đầu vào nên không đối chiếu được bằng luật trên hộp |
+| `E8` | 15 | 0 | 0 | `0/15` (**0,0%**) | **`null`** (`0/0`) | Không có luật script cho thuộc tính `occluded`, mẫu số cờ = 0 |
+| `E5` | *(16 ngoài mẫu)* | — | — | — | — | Vật thiếu chưa có `box_id` trong snapshot đầu vào nên không đối chiếu được bằng luật trên hộp |
 
 ### 2.2. Theo từng luật
 
 | Luật | Mã lỗi | Số cờ | Khớp audit | Precision tối thiểu (tử/mẫu) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | --- |
 | `R_SIZE` | `E3` | 6 | 4 | `4/6` (**66,7%**) | Tín hiệu sạch nhất, ít gây nhiễu |
-| `R_DAY` | `E2` | 44 | 23 | `23/44` (**52,3%**) | Chủ lực bắt lỗi đáy, hiệu quả cao nhất toàn bộ script |
+| `R_DAY` | `E2` | 44 | 24 | `24/44` (**54,5%**) | Chủ lực bắt lỗi đáy, hiệu quả cao nhất toàn bộ script |
 | `R_CENTER_OFFSET` | `E7` | 46 | 3 | `3/46` (**6,5%**) | Bắt được 3/4 ca E7 thật nhưng cần lọc thêm các ca che khuất 1 mặt |
 | `R_HEADING_PCA` | `E1` | 34 | 1 | `1/34` (**2,9%**) | Dễ cờ nhầm khi chỉ thấy 1 mặt phẳng (đầu/đuôi xe tải hoặc xe xa) |
 | `R_PTS` | `E6` | 0 | 0 | **`null`** (`0/0`) | Không có hộp `< 5` điểm trong 8 snapshot Vòng 1 |
