@@ -68,3 +68,5 @@ Toàn bộ chỉnh sửa đã được lưu vào CVAT Task #47 / Job #55 qua ser
 2. **Chung (QA Lead & K2 L2):** Hoàn tất **K2 L2** (`r1_L2_K2.csv`) ngay sau khi Long xong `r1_L2_K1.csv`.
 3. **Trà (Guideline Lead):** Chờ đủ `r1_L1_K2.csv` và `audit_log_r1.csv` để chốt số Slide 1 (`slide1_Tra.md`), viết `cr_form.csv` (≥3 CR có số liệu từ `script_eval`/`audit_report`), và chuẩn bị sang Vòng 2 (`schedule_r2.csv`).
 4. Dọn file nháp `ket-qua/snapshots/L1_T_in_progress.csv` trước khi chốt commit nộp bài nếu không cần lưu lại.
+
+> Tái kiểm trước hạn: snapshot nháp L1_T_in_progress.csv đã chuyển sang local/, không còn trong hồ sơ Public.

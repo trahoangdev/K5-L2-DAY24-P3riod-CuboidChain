@@ -12,10 +12,11 @@
 - Hash khóa chuẩn hóa UTF-8/LF; bản ghi commit khóa có thật, không lùi thời gian.
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
+- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot đều có trong Git; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và 64/64 kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
 
 ## Xác minh hướng dẫn về Gold
 
-Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “mình dùng lại DataVF mà”. Đã kiểm gói Data-VF.zip: 300 BIN LiDAR, 2100 ảnh camera và 5 calib.json; không có file annotation cuboid Gold. Phản hồi xác nhận dùng lại dữ liệu VF, chưa chỉ rõ file nhãn tham chiếu hoặc bảng kết quả. Chưa thể tính F1 từ dữ liệu cảm biến đơn thuần; không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.
+Người nộp đã xác nhận Labcoach chỉ định Data-VF cho phần Gold. Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “mình dùng lại DataVF mà”. Đã kiểm gói Data-VF.zip: 300 BIN LiDAR, 2100 ảnh camera và 5 calib.json; không có file annotation cuboid Gold trong gói đã kiểm. Nguồn Data-VF đã được ghi nhận theo xác nhận của người nộp; các chỉ số F1/TP/FP/FN chỉ điền khi có kết quả đo, không tự suy từ dữ liệu cảm biến. không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.
 
 ## Cần bằng chứng thật hoặc thực hiện lại
 - Chưa có bằng chứng Coach duyệt CR.
@@ -24,8 +25,12 @@
 - Kiểm CSV từ xa: chờ chấp nhận ngoại lệ hoặc kiểm lại trên máy tác giả.
 - CVAT 2.74.1 ở máy Trà: chờ chấp nhận ngoại lệ hoặc xác nhận môi trường được hỗ trợ.
 - Coach phân xử 8 ca trong audit_corrections.json; rồi gộp audit, đo lại và tính lại mức cải thiện.
-- Bảng Gold do Coach công bố; hoàn thiện 23 điểm Gold và nhận xét Gold trên đúng bộ khóa.
+- Bằng chứng T1 thử 2 frame và T2 chọn cấu hình chung qua pp_compare trên 1 frame: chưa thấy trong hồ sơ; cần bổ sung nếu đã thực hiện, không viết lại như đã làm khi chưa có căn cứ.
 - Bốn thành viên tự nộp URL fork Public trên LMS và hoàn thành exit ticket Coach thu riêng; repo chưa có xác nhận các việc này.
+
+Nguồn Gold đã được người nộp xác nhận là Data-VF; phần rà soát còn thiếu ở trên tập trung vào các mục khác. Kết quả đo Gold chưa có số vẫn ghi chờ trong gold_report.md, không tạo số thay Coach.
+
+**Nộp link fork trên LMS trước 12:00; không chờ các mục phân xử làm lỡ hạn.** HOLD là một quyết định QC hợp lệ, không đồng nghĩa thiếu file hoặc không thể gửi bài. Coach chấm nội dung theo commit cuối trước hạn; các xác nhận/bổ sung cần hoàn tất và push trước hạn nếu muốn được tính ở lần chấm này.
 
 ## Lệnh kiểm cuối
 ```powershell

@@ -16,7 +16,7 @@
   "gold_source_guidance": {
     "source": "Anh trao doi Labcoach do nguoi nop cung cap trong chat ngay 11/12/2026; khong dua anh hoi thoai len fork.",
     "coach_reply": "mình dùng lại DataVF mà",
-    "interpretation": "Dung lai Data-VF; cau tra loi chua chi ro file nhan tham chieu/Gold hoac bang ket qua doi chieu.",
+    "interpretation": "Labcoach da xac nhan Data-VF la nguon dung cho phan Gold, theo nguoi nop; khong hoi lai ve nguon. Cac chi so ket qua do van chi dien khi co so lieu.",
     "checked_bundle": "Data-VF.zip",
     "lidar_bin_files": 300,
     "camera_image_files": 2100,
@@ -28,6 +28,8 @@
       "Data-VF/sequence_05/calib.json"
     ],
     "annotation_files_found": [],
-    "conclusion": "Goi da kiem chi co BIN, anh camera va calib.json; khong co annotation cuboid Gold. Khong dung pre-label r0 hoac snapshot cua nhom lam Gold."
+    "conclusion": "Goi da kiem chi co BIN, anh camera va calib.json; khong co annotation cuboid Gold. Khong dung pre-label r0 hoac snapshot cua nhom lam Gold.",
+    "source_confirmed": true,
+    "confirmation_source": "Nguoi nop xac nhan trong chat: labcoach da xac nhan la no (Data-VF)."
   }
 }

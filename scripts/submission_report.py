@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from types import SimpleNamespace
@@ -27,7 +28,11 @@ def rows(path):
 
 
 def write(path, text):
-    path.write_text(text.strip() + "\n", encoding="utf-8")
+    # Table rows must be adjacent in GFM. Keep distinct tables separated when
+    # their column counts differ (error-code table followed by per-rule table).
+    pattern = r"(?m)^(\|[^\n]*\|)\n(?:[ \t]*\n)+(?=(\|[^\n]*\|)$)"
+    text = re.sub(pattern, lambda m: m[1] + ("\n" if m[1].count("|") == m[2].count("|") else "\n\n"), text.strip())
+    path.write_text(text + "\n", encoding="utf-8")
 
 
 def main():
@@ -37,11 +42,12 @@ def main():
         raise ValueError("Gold mới cần được đối chiếu và viết báo cáo riêng trước khi refresh")
     guidance = context.get("gold_source_guidance")
     gold_guidance = ("Chưa có hướng dẫn bổ sung về nguồn nhãn Gold." if not guidance else
+                    ("Người nộp đã xác nhận Labcoach chỉ định Data-VF cho phần Gold. " if guidance.get("source_confirmed") else "") +
                     "Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “" + guidance["coach_reply"] + "”. "
                     f"Đã kiểm gói Data-VF.zip: {guidance['lidar_bin_files']} BIN LiDAR, "
                     f"{guidance['camera_image_files']} ảnh camera và {len(guidance['other_files'])} calib.json; "
-                    "không có file annotation cuboid Gold. Phản hồi xác nhận dùng lại dữ liệu VF, "
-                    "chưa chỉ rõ file nhãn tham chiếu hoặc bảng kết quả. Chưa thể tính F1 từ dữ liệu cảm biến đơn thuần; "
+                    "không có file annotation cuboid Gold trong gói đã kiểm. Nguồn Data-VF đã được ghi nhận theo xác nhận của người nộp; "
+                    "các chỉ số F1/TP/FP/FN chỉ điền khi có kết quả đo, không tự suy từ dữ liệu cảm biến. "
                     "không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.")
     logs = {r: rows(out / f"audit_log_r{r}.csv") for r in (1, 2)}
     evals = {r: json.loads((out / f"script_eval_r{r}.json").read_text(encoding="utf-8")) for r in (1, 2)}
@@ -108,7 +114,7 @@ def main():
               "Số sau đối soát bên dưới dùng mẫu audit hẹp hơn; recall thay đổi vì phân xử mẫu đo, không phải script được cải thiện. "
               "Các ca chờ có thể đổi mẫu số khi Coach kết luận.",
               "## Luật và minh họa", "`checks.py` có 7 luật: R_DAY/E2, R_SIZE/E3, R_PTS/E6, R_OVERLAP/E6, R_HEADING_PCA/E1, R_CENTER_OFFSET/E7, R_GROUND_GHOST/E6. "
-              "Bốn luật mới có minh họa trong `rule_overlap_report.md`, `rule_heading_pca_report.md`, `rule_center_offset_report.md`; R_GROUND_GHOST dùng ca nháp s02f02/7574, không đưa vào mẫu đo chính.",
+              "Bốn luật mới có minh họa trong `rule_overlap_report.md`, `rule_heading_pca_report.md`, `rule_center_offset_report.md`; R_GROUND_GHOST dùng ca nháp s02f02/7574 trong `local/L1_T_in_progress.csv`, không đưa vào mẫu đo chính hoặc hồ sơ Public.",
               "Cờ khớp: r1_L1_T s05f12/7634 (E7), r1_L2_K1 s03f10/9284 (E2/E3), r1_L2_T s03f16/9256 (E2). "
               "Ví dụ cờ không khớp đã được nhóm ghi nhận xem BEV: r1_L4_K1 s05f46/52019 (nền ven đường), r1_L1_T s05f12/7657 (PCA một mặt), s03f50/7601 (che khuất). "
               "Ảnh chỉ giữ local; AI hỗ trợ luật được kiểm bằng ca tự tạo và chạy lại dữ liệu VF."]
@@ -243,6 +249,7 @@ Khi Coach xác nhận phạm vi/guideline và frame bẫy, kiểm lại mẫu n�
 - Hash khóa chuẩn hóa UTF-8/LF; bản ghi commit khóa có thật, không lùi thời gian.
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
+- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot đều có trong Git; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và 64/64 kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
 
 ## Xác minh hướng dẫn về Gold
 
@@ -251,8 +258,12 @@ Khi Coach xác nhận phạm vi/guideline và frame bẫy, kiểm lại mẫu n�
 ## Cần bằng chứng thật hoặc thực hiện lại
 {chr(10).join('- '+b for b in blockers)}
 - Coach phân xử 8 ca trong audit_corrections.json; rồi gộp audit, đo lại và tính lại mức cải thiện.
-- Bảng Gold do Coach công bố; hoàn thiện 23 điểm Gold và nhận xét Gold trên đúng bộ khóa.
+- Bằng chứng T1 thử 2 frame và T2 chọn cấu hình chung qua pp_compare trên 1 frame: chưa thấy trong hồ sơ; cần bổ sung nếu đã thực hiện, không viết lại như đã làm khi chưa có căn cứ.
 - Bốn thành viên tự nộp URL fork Public trên LMS và hoàn thành exit ticket Coach thu riêng; repo chưa có xác nhận các việc này.
+
+Nguồn Gold đã được người nộp xác nhận là Data-VF; phần rà soát còn thiếu ở trên tập trung vào các mục khác. Kết quả đo Gold chưa có số vẫn ghi chờ trong gold_report.md, không tạo số thay Coach.
+
+**Nộp link fork trên LMS trước 12:00; không chờ các mục phân xử làm lỡ hạn.** HOLD là một quyết định QC hợp lệ, không đồng nghĩa thiếu file hoặc không thể gửi bài. Coach chấm nội dung theo commit cuối trước hạn; các xác nhận/bổ sung cần hoàn tất và push trước hạn nếu muốn được tính ở lần chấm này.
 
 ## Lệnh kiểm cuối
 ```powershell
