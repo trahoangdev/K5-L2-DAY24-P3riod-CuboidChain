@@ -15,4 +15,4 @@ Vòng 2 còn 1 E3 nguồn T: s03f10/#9247, h=2,386→1,958 m; lệch 21,86% so h
 
 Đổi vai: Tra K1 L4→L3, K2 L3→L4; Anh K1 L1→L4, K2 L4→L1; Long K1 L2→L1, K2 L1→L2; Chung K1 L3→L2, K2 L2→L3. Các khác biệt số hộp được chuẩn hóa bằng lỗi/10 hộp.
 
-QC5: **RELEASE do nhóm tự nghiệm thu**. Mẫu 60 hộp/4 frame theo biên bản hiện có; phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md và session.md. Số dòng lỗi giảm không thay cho so Gold.
+QC5: **RELEASE do nhóm tự nghiệm thu**. Mẫu 60 hộp trên 22 frame; quét E5 riêng 4 frame theo biên bản hiện có. Phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md và session.md. Số dòng lỗi giảm không thay cho so Gold.

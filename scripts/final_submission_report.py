@@ -144,7 +144,7 @@ def generate(root, context):
         f"**Tự tính {score['score_out_of_7']:.2f}/7** = 7×(0+1+1+1)/4. Tra giữ 0→0 sau phân loại nên không tạo cải thiện. Đây là phép tính của nhóm, không phải điểm Coach đã chấm. Đơn vị, ROI ≤50 m và mẫu số snapshot T cùng vòng được giữ nhất quán.",
         'Vòng 2 còn 1 E3 nguồn T: s03f10/#9247, h=2,386→1,958 m; lệch 21,86% so hộp sau sửa và script không cờ. Các ca nóc khác nằm dưới 15% theo số đo nguồn, ghi là tinh chỉnh. Vòng 1 có #7605 PL đổi sang E3 (48,61% theo số đo nền/nóc nguồn), không quy cho Long nguồn T.',
         'Đổi vai: Tra K1 L4→L3, K2 L3→L4; Anh K1 L1→L4, K2 L4→L1; Long K1 L2→L1, K2 L1→L2; Chung K1 L3→L2, K2 L2→L3. Các khác biệt số hộp được chuẩn hóa bằng lỗi/10 hộp.',
-        f"QC5: **{qc['decision'].upper()} do nhóm tự nghiệm thu**. Mẫu 60 hộp/4 frame theo biên bản hiện có; phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md, group_decisions.md và self_checks.md. Số dòng lỗi giảm không thay cho so Gold."])
+        f"QC5: **{qc['decision'].upper()} do nhóm tự nghiệm thu**. Mẫu {len(read(out/'qc5.csv'))} hộp trên {len({r['frame'] for r in read(out/'qc5.csv')})} frame; quét E5 riêng {len(read(out/'qc5-frames.csv'))} frame theo biên bản hiện có. Phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md, group_decisions.md và self_checks.md. Số dòng lỗi giảm không thay cho so Gold."])
     save(out/'member_report_v1.md',v1)
     decisions='\n\n'.join(['# Quyết định nhóm · tự làm theo hướng dẫn Labcoach',
         'Nguồn thẩm quyền: người nộp truyền đạt ngày 11/12/2026 “lab coach nói là hãy tự làm đi”. Đây là quyết định P3riod tự chốt theo hướng dẫn đó, không phải giả chữ ký hay văn bản Coach phê duyệt từng mục.',
