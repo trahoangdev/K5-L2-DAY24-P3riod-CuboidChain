@@ -34,7 +34,7 @@ Không còn tính #52038 là K1 gây E2: độ lệch đáy 0,135 m chưa vượ
 
 | Thành viên | Điểm yếu/mục tiêu đã ghi trước V2 | Trạng thái hậu kiểm |
 | --- | --- | --- |
-| Tra | 2 E3/75 hộp; đích 0 E3/10 hộp | 2 ca E3 chờ phân xử ngưỡng, chưa chốt baseline |
+| Tra | 2 E3/75 hộp; đích 0 E3/10 hộp | 2 ca E3 chờ phân xử; tạm tính đóng góp 0 theo mục thiếu số liệu của rubric |
 | Anh | 3 E2/66 hộp; đích 0 E2/10 hộp | Baseline 0,4545 lỗi/10 hộp |
 | Long | 3 E2/74 hộp; đích 0 E2/10 hộp | Baseline 0,4054 lỗi/10 hộp |
 | Chung | 5 E5/89 hộp; đích 0 E5/10 hộp | Baseline 0,5618 lỗi/10 hộp |

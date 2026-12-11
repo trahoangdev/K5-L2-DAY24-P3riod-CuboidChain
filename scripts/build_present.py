@@ -151,6 +151,11 @@ def build_slide1(out_dir, prelabel_mod):
     total_add = sum(costs[p]["added"] for p in parts)
     total_cost = round(sum(costs[p]["cost"] for p in parts), 1)
     total_sav = round(100 * (1 - total_cost / total_fin), 1) if total_fin else 0.0
+    prelabel_classes = Counter()
+    for part in parts:
+        with (out_dir / "snapshots" / f"r0_{part}.csv").open(encoding="utf-8-sig", newline="") as handle:
+            prelabel_classes.update(row["class"] for row in csv.DictReader(handle))
+    class_summary = ", ".join(f"{prelabel_classes[name]} {name}" for name in ("Car", "Cyclist", "Pedestrian"))
 
     # KPI cards at top
     kpis = [
@@ -208,7 +213,7 @@ def build_slide1(out_dir, prelabel_mod):
     ax_bg.text(0.045, 0.138, "Kết luận có số liệu:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
     ax_bg.text(0.045, 0.112,
                f"• Pre-label PointPillars tiết kiệm {total_sav:.1f}% công vẽ toàn nhóm (chi phí {total_cost} so với {total_fin} vẽ tay). {l1_txt}\n"
-               "• Toàn bộ 3 lớp Truck, Bus và Pedestrian đều cần người bổ sung hoặc đổi lớp vì r0 chỉ sinh Car & Cyclist.",
+               f"• r0 thực có {class_summary}; chưa có Truck/Bus. Phân bố này được đếm trực tiếp từ cả 4 snapshot r0.",
                color=TEXT, fontsize=8.8, va="top", linespacing=1.45)
     return fig
 
@@ -332,8 +337,8 @@ def build_slide3(out_dir, meta):
     avg_rate = (sum(rates) / len(members)) if len(rates) == len(members) else None
     score_7 = round(7 * avg_rate, 2) if avg_rate is not None else None
     rows.append(["Tổng nhóm", f"Audit R1: {total_r1_rows} dòng · CR: {cr_approved}/{cr_total} duyệt",
-                 "Công thức: 7 × TB mức đạt 4 thành viên", "—", "—",
-                 f"{score_7:.2f}/7 đ" if score_7 is not None else "Chờ phân xử",
+                 "Tự đánh giá: 7 × TB cả 4 thành viên", "—", "—",
+                 f"{score_7:.2f}/7 (tạm)" if score_7 is not None else "Chờ phân xử",
                  f"{100 * avg_rate:.1f}%" if avg_rate is not None else "—"])
     draw_table(ax_tbl, headers, rows, col_widths=[0.11, 0.24, 0.29, 0.09, 0.09, 0.10, 0.08], font_size=8.6, row_height=2.0)
 

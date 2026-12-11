@@ -2,12 +2,12 @@
   "members_improvement": [
     {
       "name": "Tra (L1)",
-      "weak": "2 E3/75: chờ phân xử ngưỡng",
+      "weak": "2 E3/75: chờ phân xử",
       "action": "Kiểm bottom & top/z98; CR-02 chờ duyệt",
       "v1": null,
       "target": 0.0,
       "v2": 0.0,
-      "rate": null
+      "rate": 0.0
     },
     {
       "name": "Anh (L2)",
@@ -41,8 +41,8 @@
     "• CR: 4 đề xuất, 0 có bằng chứng Coach duyệt",
     "• CR-01: camera +X; CR-02: kiểm đáy và nóc",
     "• CR-03: quét ngoài hộp; CR-04: occluded/cờ giả",
-    "• Tất cả đang chờ; đơn A/B chưa xác nhận",
-    "• 8 ca audit chờ phân xử; chưa chốt điểm nhóm"
+    "• 8 ca đã có bảng số đo; chờ Coach phân loại",
+    "• Tự đánh giá 5.25/7; baseline thiếu đóng góp 0"
   ],
   "v2_qc_gate_note": "R1 log thô: 32/88 (36,4%). Recall đổi do mẫu audit, không do sửa script. Ngoại lệ quy trình chờ Coach.",
   "qc5": {

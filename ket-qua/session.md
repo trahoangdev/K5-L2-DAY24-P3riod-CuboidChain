@@ -10,6 +10,16 @@
 - **Khóa đối soát:** `snapshot_lock.json` ghi commit nguồn có thật và hash chuẩn LF. Đây là khóa khi sửa hồ sơ, không lùi thời gian khóa về QC ban đầu.
 - **Gold/LMS/exit ticket:** chưa có bảng Gold hoặc xác nhận từng người đã nộp/làm exit ticket; xem `submission_status.md`.
 
+## Hoàn thiện tự xử lý trước nộp · 11/12/2026
+
+- Đã kiểm bổ sung hai frame s02f39 và s05f12 bằng 7 camera + Top; đây là hậu kiểm do AI hỗ trợ, không ký thay thành viên hoặc ghi hồi tố T1.
+- Đã chạy thật CLI pp_compare trên s02f39 với nhãn nhóm làm reference (không phải Gold). Cả bốn cấu hình có chi phí sửa 2,1; cấu hình chung hiện dùng đồng hạng nhỏ nhất trên frame này. Không sửa cấu hình/r0 đã dùng trong buổi.
+- Đã đo đủ tám ca audit còn chờ và gom thành bảng audit_review_measurements.csv; nguồn nền/nóc là ghi chú người kiểm, không phải Gold độc lập. Xin Coach quyết định tiêu chí áp dụng qua coach_confirmations.md.
+- Điểm cải thiện tự đánh giá thận trọng là 5,25/7: baseline Tra chưa xác nhận đóng góp 0 theo rubric, vẫn giữ đủ bốn người trong mẫu số. Điểm chính thức do Coach chấm.
+- Số hộp ≤30 m: r0=210, cuối vòng 1=206, cuối vòng 2=206. Không suy thành số vật bỏ lọt. Chưa có tổng phút hoạt động thực nên năng suất hộp/giờ để N/A.
+- r0 thực có 275 Car, 51 Cyclist và 2 Pedestrian; đã sửa kết luận sai trên slide. Dữ liệu, ảnh camera/BEV và reference so cấu hình chỉ giữ local/.
+- Danh sách phần đã tự hoàn thiện: self_checks.md. Danh sách riêng cần Coach: coach_confirmations.md. LMS và exit ticket vẫn là việc của từng thành viên.
+
 ## Nhật ký lịch sử trong buổi (giữ để truy vết)
 
 Các đoạn dưới phản ánh thời điểm ghi; câu “chưa có K2/chưa thực hiện vòng 2” là trạng thái cũ. Các số audit cũ chưa qua hiệu chỉnh, không dùng thay số hiện hành phía trên.

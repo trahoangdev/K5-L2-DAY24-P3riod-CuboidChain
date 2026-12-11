@@ -20,6 +20,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.qc5_helper import cmd_decide, bundle_sha256
+from scripts.improvement_score import group_score
 
 
 def rows(path):
@@ -35,9 +36,72 @@ def write(path, text):
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def write_supplemental_reports(out, supplemental, measurements, score):
+    comparison = supplemental['config_comparison']
+    frame_table = ['| Frame | r0 | K2 vòng 2 | Camera có sẵn | Cờ trên bản cuối |',
+                   '| --- | ---: | ---: | ---: | --- |']
+    for item in supplemental['two_frame_recheck']:
+        frame_table.append(f"| {item['frame']} | {item['r0_boxes']} | {item['r2_final_boxes']} | {item['cameras_available']} | {item['flags_on_final'] or '0'} |")
+    scope_table = ['| Mốc | Tổng hộp | ≤30 m | ≤50 m |', '| --- | ---: | ---: | ---: |']
+    for item in supplemental['snapshot_scope_counts']:
+        scope_table.append(f"| {item['stage']} | {item['all_boxes']} | {item['boxes_le30m']} | {item['boxes_le50m']} |")
+    config_table = ['| Thành viên | Chi phí sửa trên frame cố định |', '| --- | ---: |']
+    for member, cost in comparison['cost_by_member'].items():
+        config_table.append(f'| {member} | {cost:.1f} |')
+    sources = [f"- {item['member']}: [{item['path']}](https://github.com/{item['repo']}/blob/main/{item['path']}), blob `{item['git_blob']}`."
+               for item in comparison['config_sources']]
+    self_text = '\n\n'.join([
+        '# Các phần đã tự kiểm và hoàn thiện trước nộp',
+        f"Lần kiểm bổ sung: `{supplemental['checked_at']}`. Đây là hậu kiểm từ dữ liệu VF và snapshot đã khóa; không sửa nhãn gốc, không ghi hồi tố T1/T2 trước khi gán nhãn, không ký thay thành viên hay Coach.",
+        '## Kiểm bổ sung hai frame', '\n'.join(frame_table),
+        'Đã mở tổng quan 7 camera + Top của từng frame, đối chiếu vị trí hộp với vật và rà cờ. s02f39 còn 8 hộp, không cờ script; s05f12 còn 24 hộp, 2 cờ PCA và 2 cờ tâm. Các cờ này thuộc nhóm một mặt/che khuất đã có biên bản, không tự đổi hướng theo PCA. Đây là kiểm bổ sung, không chứng minh mọi nhãn đúng hoặc lịch sử thử guideline cùng cả nhóm ở T1. Ảnh camera và các góc nhìn chỉ giữ trong local/.',
+        '## So cấu hình thực bằng pp_compare',
+        f"Dùng frame **{comparison['frame']}**, lấy theo frame đầu L1 trong schedule trước khi xem điểm. Tham chiếu là **8 hộp của r2_L1_K2.csv**, nhãn nhóm, không phải Coach Gold. Đã chạy thật CLI Day14 `scripts/pp_compare.py`; kết quả:",
+        '\n'.join(config_table),
+        'Tra/Anh/Chung có cấu hình JSON tương đương; Long chỉ khác min_points=10 thay cho 0. Hai cấu hình duy nhất đã được chạy qua cùng CLI và cùng frame; cấu hình chung hiện dùng đồng hạng chi phí nhỏ nhất 2,1. Không suy ra nó tốt nhất trên cả 24 frame, không sửa cấu hình hay r0 đã dùng trong buổi. Chi phí ở đây theo định nghĩa Day14 (pp_compare), tách khỏi bảng chi phí Day24 trên slide 1.',
+        '\n'.join(sources),
+        '## Đã tính số có thể xác minh', '\n'.join(scope_table),
+        'r0 có **275 Car + 51 Cyclist + 2 Pedestrian**, 0 Truck/Bus; đã sửa câu cũ trên slide nói r0 chỉ có Car/Cyclist. Số hộp trong 30 m giảm 210→206 là thay đổi số hộp, không được gọi là 4 vật bỏ lọt khi chưa so Gold.',
+        f"Điểm cải thiện tự đánh giá thận trọng: **{score['score_out_of_7']:.2f}/7**. Có đủ 4 thành viên trong mẫu số; baseline Tra thiếu căn cứ phân loại thì đóng góp 0 theo rubric, không lấy trung bình riêng ba người còn lại. Xem member_improvement.json và member_report_v1.md. Điểm chính thức vẫn do Coach chấm.",
+        'Đã đo đủ 8 ca audit: h trước/sau, chênh lệch mỗi chiều, số điểm trong hộp, z98 footprint, số đo nền/nóc trích từ ghi chú nguồn và hash snapshot. Các phép tính đã hoàn thành; việc chọn tiêu chí E3 cũ hay tiêu chí CR-02 chưa duyệt được đưa riêng cho Coach. Bảng chi tiết: audit_review_measurements.csv.',
+        'Năng suất gán/kiểm toàn buổi: **N/A** vì không có tổng phút làm việc thực tế của cả hai vòng. Công thức sẵn sàng là số hộp v1 × 60 / tổng phút gán và kiểm hai vòng. Không dùng khoảng cách giữa commit làm số phút hoạt động.',
+        '## Tái lập bằng chứng bổ sung',
+        'Dữ liệu VF, cấu hình tải từ các nguồn trên, reference một frame từ CSV khóa và ảnh so sánh nằm trong local/. Chạy `python scripts/supplemental_checks.py --data-vf "DATA_VF" --day14 "REPO_DAY14" --pp-python "PYTHON_CO_TORCH" --config-dir "local/final_completion"`, rồi `python scripts/submission_report.py`. Tệp config_<bí danh>.json và config_sources.json ở config-dir ghi đúng blob nguồn; stdout/ảnh pp_compare không được đưa vào fork.',
+        'Các việc không thể tự xác nhận được tách ở coach_confirmations.md. Việc cá nhân còn lại: mỗi người nộp URL fork trên LMS trước 12:00 và làm exit ticket theo Coach; nếu có bảng thời lượng thực, người trong nhóm bổ sung số phút.'])
+    write(out/'self_checks.md',self_text)
+
+    audit_table = ['| Mã | Vòng / phần | Frame / ID | h trước → sau (m) | Chênh h so hộp sau | Sai h so số đo nguồn | Đề nghị để Coach quyết định |',
+                   '| --- | --- | --- | --- | ---: | ---: | --- |']
+    for item in measurements:
+        proposal = 'E3 thay E2? Đáy lệch 0,287 m, chưa vượt 0,30 m' if item['correction_id']=='FIX-05' else 'Tinh chỉnh theo v0, hay E3 theo tiêu chí cắt nóc CR-02?'
+        audit_table.append(f"| {item['correction_id']} | {item['round']} / {item['lat']} | {item['frame']} / {item['box_id']} | {float(item['h_before_m']):.4f} → {float(item['h_after_m']):.4f} | {float(item['max_dimension_change_pct']):.2f}% | {float(item['height_error_vs_source_pct']):.2f}% | {proposal} |")
+    coach_text = '\n\n'.join([
+        '# Những mục cần Coach xác nhận · P3riod',
+        '**Chưa gửi tin cho Coach thay nhóm.** Tài liệu này gom đúng các quyết định cần người có thẩm quyền; số đo, so cấu hình và điểm tự đánh giá đã được tự hoàn thành trong self_checks.md. Nguồn Data-VF cho phần Gold đã được người nộp xác nhận, không hỏi lại nguồn.',
+        '## Ba xác nhận được repo yêu cầu rõ',
+        '1. **CR:** Coach duyệt ít nhất một trong CR-01..CR-04; ghi mã, người duyệt và thời điểm/phạm vi áp dụng. Hiện cả bốn đang cho_duyet trong cr_form.csv. CR-01: kiểm đầu +X; CR-02: kiểm đáy và nóc; CR-03: quét ngoài hộp; CR-04: occluded và giải trình cờ.',
+        '2. **Đơn đổi yêu cầu:** xác nhận Đơn A, Đơn B hoặc miễn áp dụng. Hiện nhóm giữ 50 m và một hộp Cyclist. Nếu Đơn A áp dụng thì phạm vi 30 m và dung sai mới phải được áp dụng thật khi đo lại; nếu Đơn B thì cấu trúc Cyclist cần xử lý theo Coach, không chỉ sửa câu chữ báo cáo.',
+        '3. **Frame bẫy QC5:** Coach chấp nhận bốn frame s01f25,s04f20,s05f12,s05f44 mà nhóm đã chọn hay cấp danh sách khác? Mẫu hiện có 14 hộp thuộc bốn frame này nhưng chưa tính vào hạn ngạch ≥6 khi chưa có xác nhận. Nếu đổi danh sách, lấy/kiểm bổ sung đúng mẫu rồi tính lại QC5.',
+        '## Các trường hợp cần phân xử hoặc quyết định cách khắc phục',
+        '**Quy trình:** lịch sử ghi kiểm CSV + VF từ xa và CVAT 2.74.1 trên máy Trà, khác RULES/README. Coach cần quyết định chấp nhận hồ sơ có khai báo ngoại lệ hay yêu cầu kiểm lại trên máy tác giả/môi trường được hỗ trợ. Việc nâng cấp sau buổi không chứng minh đã dùng đúng phiên bản trong lịch sử.',
+        '**Tiêu chí audit:** theo v0, E2 phải >0,30 m, E3 phải sai chiều >15% hoặc ngoài dải lớp. Ghi chú cắt nóc có số đo nhưng CR-02 nghiêm hơn chưa có xác nhận duyệt. Xin quyết định dùng tiêu chí nào cho tám ca dưới đây; phép tính đã làm, không cần Coach tính lại.',
+        '\n'.join(audit_table),
+        'Cột “sai h so số đo nguồn” dùng chiều cao = top−ground từ ghi chú người kiểm; không coi đó là Gold độc lập. Chênh h giữa hai snapshot cũng không tự chứng minh sai số với vật thật. File audit_review_measurements.csv có đầy đủ nguồn và hash để mở lại đúng bản. FIX-05 có dấu hiệu đủ E3 (32,54% chênh h, 48,61% theo số đo nguồn) nhưng mã ghi ban đầu là E2; đề nghị phân xử mã thay vì tự ghi thành phê duyệt.',
+        f"**Ảnh hưởng điểm:** hiện tự đánh giá **{score['score_out_of_7']:.2f}/7**, coi baseline Tra chưa đủ bằng chứng là đóng góp 0. Nếu Coach xác nhận hai E3 vòng 1 của Tra và định nghĩa so sánh phù hợp, cập nhật lại từ quyết định đó. Không tự chuyển thành 7/7.",
+        '**Thời điểm T1/T2:** đã hoàn thành hậu kiểm hai frame và so bốn cấu hình bằng pp_compare trước nộp, không chứng minh đã làm ở đầu buổi. Nếu Coach chấm bắt buộc theo trình tự lịch sử, xin quyết định cách chấp nhận hoặc khắc phục phần bằng chứng bổ sung này.',
+        '## Nội dung ngắn để nhóm tự gửi',
+        '> Nhóm P3riod đã đủ hồ sơ và kiểm thử, đang giữ QC5 HOLD. Xin Coach xác nhận: CR nào được duyệt; đơn A/B hay miễn; bốn frame bẫy tự chọn có được tính không; cách xử lý kiểm CSV từ xa/CVAT cũ; tiêu chí E3 cho 8 ca đã có bảng số đo. Nhóm đã bổ sung kiểm hai frame và pp_compare trước nộp, không ghi hồi tố. Điểm cải thiện tự tính thận trọng là 5,25/7. Nguồn Gold Data-VF đã được xác nhận.',
+        '## Sau khi có trả lời',
+        'Ghi nguyên nội dung xác nhận có nguồn/thời điểm, cập nhật cr_form.csv và submission_context.json; nếu thay phạm vi/nhãn phải thực hiện thay đổi thật rồi chạy lại audit/eval/QC/PDF. Khi chưa có trả lời vẫn nộp link trước 12:00 với HOLD và ghi rõ điều còn chờ. Mỗi thành viên tự nộp LMS; exit ticket do Coach thu/chấm riêng.'])
+    write(out/'coach_confirmations.md',coach_text)
+
+
 def main():
     out = ROOT / "ket-qua"
     context = json.loads((out / "submission_context.json").read_text(encoding="utf-8"))
+    supplemental = json.loads((out / "supplemental_checks.json").read_text(encoding="utf-8"))
+    measurements = rows(out / "audit_review_measurements.csv")
+    verified_tests = context.get("verification", {}).get("tests_run", 64)
     if context["gold_results"] is not None:
         raise ValueError("Gold mới cần được đối chiếu và viết báo cáo riêng trước khi refresh")
     guidance = context.get("gold_source_guidance")
@@ -101,6 +165,28 @@ def main():
     n1, n2 = len(logs[1]), len(logs[2])
     reduction = 100 * (1 - n2 / n1)
     author = {r: Counter((row["tac_gia"], row["ma_loi"]) for row in logs[r] if row["nguon_loi"] == "T") for r in (1, 2)}
+    specs = [("Tra", "L1", "E3", "Kiểm bottom & top/z98; CR-02 chờ duyệt"),
+             ("Anh", "L2", "E2", "Đo nền cục bộ + cổng QC"),
+             ("Long", "L3", "E2", "Kiểm đáy từng vật trên Side/Front"),
+             ("Chung", "L4", "E5", "Quét 7 camera/frame + cổng QC")]
+    improvement = []
+    for name, part, code, action in specs:
+        denominators = {r: sum(float(b["x"])**2+float(b["y"])**2<=2500 for b in rows(out/f"snapshots/r{r}_{part}_T.csv")) for r in (1,2)}
+        pending = [entry['correction_id'] for entry in corrections if entry['classification']=='pending_classification'
+                   and all(entry['original_row'][k]==v for k,v in {'round':'1','tac_gia':name,'ma_loi':code,'nguon_loi':'T'}.items())]
+        before = None if pending else 10*author[1][name,code]/denominators[1]
+        after = 10*author[2][name,code]/denominators[2]
+        improvement.append({'member':name,'part':part,'metric':code,'unit':'confirmed T-source errors per 10 boxes <=50m',
+                            'before':before,'target':0.0,'after':after,'before_boxes':denominators[1],'after_boxes':denominators[2],
+                            'before_confirmed_errors':author[1][name,code],'after_confirmed_errors':author[2][name,code],
+                            'pending_baseline_cases':pending,'action':action})
+    score = group_score(improvement)
+    for member, rate in zip(improvement,score['rates']):
+        member['rate'] = rate
+    score['members_detail'] = improvement
+    score['status'] = 'conservative self-assessment; Coach awards official points'
+    score['missing_baseline_policy'] = '0 contribution, retain all four members in denominator, per RUBRIC.md'
+    (out/'member_improvement.json').write_text(json.dumps(score,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     e1, e2 = evals[1], evals[2]
     intro = (f"Hậu kiểm ngày 11/12/2026: log nguồn giữ nguyên {raw_counts[1]} dòng vòng 1 và {raw_counts[2]} dòng vòng 2. "
              f"Sau đối soát: **{n1} / {n2} dòng** dùng đo; **{correction_counts['refinement']} tinh chỉnh** và "
@@ -146,7 +232,7 @@ def main():
         table.append("| " + " | ".join([name] + [str(v) for v in vals] + [str(sum(vals))]) + " |")
     # Keep original pre-round goals as dated history, not a fabricated new baseline.
     goals = ("| Thành viên | Điểm yếu/mục tiêu đã ghi trước V2 | Trạng thái hậu kiểm |\n"
-             "| --- | --- | --- |\n| Tra | 2 E3/75 hộp; đích 0 E3/10 hộp | 2 ca E3 chờ phân xử ngưỡng, chưa chốt baseline |\n"
+             "| --- | --- | --- |\n| Tra | 2 E3/75 hộp; đích 0 E3/10 hộp | 2 ca E3 chờ phân xử; tạm tính đóng góp 0 theo mục thiếu số liệu của rubric |\n"
              "| Anh | 3 E2/66 hộp; đích 0 E2/10 hộp | Baseline 0,4545 lỗi/10 hộp |\n"
              "| Long | 3 E2/74 hộp; đích 0 E2/10 hộp | Baseline 0,4054 lỗi/10 hộp |\n"
              "| Chung | 5 E5/89 hộp; đích 0 E5/10 hộp | Baseline 0,5618 lỗi/10 hộp |")
@@ -161,23 +247,20 @@ def main():
           "Đây là mục tiêu nhóm ghi trong lịch sử Git trước V2; số của Tra còn chờ phân xử, không tạo lại mục tiêu để tăng điểm.",
           "## Ca cần xác minh", "Xem `audit_corrections.json` và `submission_status.md`. Các ca chờ không bị xóa khỏi log gốc, không tính như lỗi đã xác nhận."]))
 
-    members = [
-        {"name": "Tra (L1)", "weak": "2 E3/75: chờ phân xử ngưỡng", "action": "Kiểm bottom & top/z98; CR-02 chờ duyệt", "v1": None, "target": 0.0, "v2": 0.0, "rate": None},
-        {"name": "Anh (L2)", "weak": "E2 nguồn T: 3/66 hộp", "action": "Đo nền cục bộ + cổng QC", "v1": 30/66, "target": 0.0, "v2": 0.0, "rate": 1.0},
-        {"name": "Long (L3)", "weak": "E2 nguồn T: 3/74 hộp", "action": "Kiểm đáy từng vật trên Side/Front", "v1": 30/74, "target": 0.0, "v2": 0.0, "rate": 1.0},
-        {"name": "Chung (L4)", "weak": "E5 nguồn T: 5/89 hộp", "action": "Quét 7 camera/frame + cổng QC", "v1": 50/89, "target": 0.0, "v2": 0.0, "rate": 1.0},
-    ]
-    comparison = ["| Thành viên | Chỉ số | V1 (lỗi/10 hộp) | V2 (lỗi/10 hộp) | Mức đạt nội bộ |", "| --- | --- | --- | --- | --- |",
-                  "| Tra | E3 nguồn T | Chờ phân xử 2/75 | 0/75 = 0,00 | Chưa tính |",
-                  "| Anh | E2 nguồn T | 3/66 × 10 = 0,4545 | 0/66 = 0,00 | 100% |",
-                  "| Long | E2 nguồn T | 3/74 × 10 = 0,4054 | 0/83 = 0,00 | 100% |",
-                  "| Chung | E5 nguồn T | 5/89 × 10 = 0,5618 | 0/84 = 0,00 | 100% |"]
+    members = []
+    comparison = ["| Thành viên | Chỉ số | V1 (lỗi/10 hộp) | V2 (lỗi/10 hộp) | Đóng góp tự đánh giá |", "| --- | --- | --- | --- | --- |"]
+    for m in improvement:
+        weak = f"{len(m['pending_baseline_cases'])} E3/75: chờ phân xử" if m['pending_baseline_cases'] else f"{m['metric']} nguồn T: {m['before_confirmed_errors']}/{m['before_boxes']} hộp"
+        members.append({'name':f"{m['member']} ({m['part']})",'weak':weak,'action':m['action'],'v1':m['before'],'target':m['target'],'v2':m['after'],'rate':m['rate']})
+        before_text = 'Chờ phân xử; tạm tính 0 đóng góp' if m['before'] is None else f"{m['before_confirmed_errors']}/{m['before_boxes']} × 10 = {m['before']:.4f}"
+        comparison.append(f"| {m['member']} | {m['metric']} nguồn T | {before_text} | {m['after_confirmed_errors']}/{m['after_boxes']} = {m['after']:.2f} | {100*m['rate']:.0f}% |")
     v1text = "\n\n".join(["# Cải thiện v1 · sau đối soát", intro,
               f"Đủ 8/8 log mỗi vòng và 28/28 snapshot. Audit dùng đo giảm {n1}→{n2} dòng ({reduction:.1f}%). "
               "Đây là số dòng ghi nhận sau đối soát, không phải tỷ lệ lỗi toàn lô hoặc kết quả Gold.",
               "\n".join(comparison), "Cùng định nghĩa: lỗi nguồn T / 10 hộp ≤50 m ở snapshot T cùng vòng. Mức đạt = clamp((V2−V1)/(mục tiêu−V1),0,1). "
-              "Không chốt 7 điểm cải thiện của nhóm khi baseline Tra chưa phân xử; Coach quyết định kết quả chính thức. "
-              "Nếu hai ca E3 của Tra không được tính, baseline=0 và mục tiêu=0 không tạo thành cải thiện, thành viên đó được 0 theo rubric.",
+              f"**Điểm tự đánh giá thận trọng: {score['score_out_of_7']:.2f}/7** = 7 × (0 + 1 + 1 + 1) / 4. "
+              "Baseline Tra chưa xác nhận nên tạm tính đóng góp 0 theo rubric thiếu số liệu, không loại người đó khỏi mẫu số. "
+              "Đây không phải điểm Coach đã chấm. Nếu Coach công nhận hai E3 baseline thì tính lại theo kết luận đó; không tạo mục tiêu mới hồi tố.",
               f"Vòng 2 còn {n2} lỗi dùng đo: s03f10/#9247, E3 nguồn T, lượt K2 Long. "
               "Hộp cao 2,386→1,958 m (chênh 21,86% so với hộp sau sửa), script không cờ; đây là ca cần kiểm nóc khi dời đáy. "
               "Hai ca E3 khác nguồn T ở L2 đang chờ phân xử; mục tiêu phụ tổng lỗi của Anh chưa thể chốt từ riêng một dòng đã xác nhận.",
@@ -245,21 +328,23 @@ Khi Coach xác nhận phạm vi/guideline và frame bẫy, kiểm lại mẫu n�
 ## Đã sửa và kiểm lại
 - 28/28 snapshot; không thay hình học, ID, lớp hoặc occluded trong bất kỳ snapshot nào.
 - Log nguồn {raw_counts[1]} / {raw_counts[2]} dòng giữ nguyên. Audit dùng đo: {n1} / {n2}; tách {correction_counts['refinement']} tinh chỉnh và {correction_counts['pending_classification']} ca chờ theo sổ hiệu chỉnh từng dòng.
-- Chạy lại script_eval hai vòng trên VF; báo cáo và PDF dùng số mới. Không tiếp tục kết luận 7/7 điểm cải thiện khi baseline Tra chưa phân xử.
+- Chạy lại script_eval hai vòng trên VF; tự tính thận trọng {score['score_out_of_7']:.2f}/7 điểm cải thiện, baseline thiếu đóng góp 0. Điểm chính thức do Coach chấm.
 - Hash khóa chuẩn hóa UTF-8/LF; bản ghi commit khóa có thật, không lùi thời gian.
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
-- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot đều có trong Git; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và 64/64 kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
+- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và {verified_tests}/{verified_tests} kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
+- Đã kiểm bổ sung 2 frame với đủ 7 camera; chạy thật pp_compare trên frame cố định, cả 4 cấu hình có chi phí 2,1. Đây là hậu kiểm, không ghi thành T1/T2 đã hoàn tất từ đầu buổi; xem self_checks.md.
+- Đã đo đủ 8 ca chờ: bảng h trước/sau, sai số với số đo nguồn và hash snapshot nằm trong audit_review_measurements.csv. Yêu cầu phân xử đã gom riêng ở coach_confirmations.md.
 
 ## Xác minh hướng dẫn về Gold
 
 {gold_guidance}
 
-## Cần bằng chứng thật hoặc thực hiện lại
-{chr(10).join('- '+b for b in blockers)}
-- Coach phân xử 8 ca trong audit_corrections.json; rồi gộp audit, đo lại và tính lại mức cải thiện.
-- Bằng chứng T1 thử 2 frame và T2 chọn cấu hình chung qua pp_compare trên 1 frame: chưa thấy trong hồ sơ; cần bổ sung nếu đã thực hiện, không viết lại như đã làm khi chưa có căn cứ.
-- Bốn thành viên tự nộp URL fork Public trên LMS và hoàn thành exit ticket Coach thu riêng; repo chưa có xác nhận các việc này.
+## Những quyết định cần Coach
+Xem **coach_confirmations.md**: duyệt CR, đơn A/B/miễn áp dụng, frame bẫy, xử lý ngoại lệ kiểm CSV/CVAT và tiêu chí phân loại 8 ca đã có số đo. Không gộp các việc này với các phép tính đã tự hoàn thành.
+
+## Việc từng thành viên cần tự làm
+Bốn thành viên nộp URL fork Public trên LMS trước 12:00 và hoàn thành exit ticket Coach thu riêng. Nếu có số phút gán/kiểm thực tế của cả hai vòng, bổ sung để tính năng suất; hiện để N/A, không suy thời gian làm việc từ commit.
 
 Nguồn Gold đã được người nộp xác nhận là Data-VF; phần rà soát còn thiếu ở trên tập trung vào các mục khác. Kết quả đo Gold chưa có số vẫn ghi chờ trong gold_report.md, không tạo số thay Coach.
 
@@ -279,8 +364,9 @@ Labkit chỉ kiểm hình thức. Bài vẫn có thể được bàn giao với 
 Các ghi chú handoff và báo cáo riêng cũ phản ánh thời điểm làm bài; số hiện hành lấy từ audit gộp sau hiệu chỉnh, script_report.md, member_report_v1.md, decision.md và tệp này.
 """
     write(out / "submission_status.md", status_text)
+    write_supplemental_reports(out, supplemental, measurements, score)
     meta = {"members_improvement": members,
-            "cr_summary_lines": ["• CR: 4 đề xuất, 0 có bằng chứng Coach duyệt", "• CR-01: camera +X; CR-02: kiểm đáy và nóc", "• CR-03: quét ngoài hộp; CR-04: occluded/cờ giả", "• Tất cả đang chờ; đơn A/B chưa xác nhận", "• 8 ca audit chờ phân xử; chưa chốt điểm nhóm"],
+            "cr_summary_lines": ["• CR: 4 đề xuất, 0 có bằng chứng Coach duyệt", "• CR-01: camera +X; CR-02: kiểm đáy và nóc", "• CR-03: quét ngoài hộp; CR-04: occluded/cờ giả", "• 8 ca đã có bảng số đo; chờ Coach phân loại", f"• Tự đánh giá {score['score_out_of_7']:.2f}/7; baseline thiếu đóng góp 0"],
             "v2_qc_gate_note": "R1 log thô: 32/88 (36,4%). Recall đổi do mẫu audit, không do sửa script. Ngoại lệ quy trình chờ Coach.",
             "qc5": {"decision": qc["decision"], "boxes": 60, "minPart": 12, "traps": qc["qc5_html_inputs"]["traps"],
                     "severeBoxes": 0, "pendingBoxes": 0, "major_text": "0/60; Wilson 95%: 0–6,0% (theo CSV)", "e5_frames_text": "0/4 frame theo nhật ký", "severeE5": 0,

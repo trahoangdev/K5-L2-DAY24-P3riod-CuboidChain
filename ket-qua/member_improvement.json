@@ -1,0 +1,82 @@
+{
+  "rates": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "members": 4,
+  "mean_rate": 0.75,
+  "score_out_of_7": 5.25,
+  "members_detail": [
+    {
+      "member": "Tra",
+      "part": "L1",
+      "metric": "E3",
+      "unit": "confirmed T-source errors per 10 boxes <=50m",
+      "before": null,
+      "target": 0.0,
+      "after": 0.0,
+      "before_boxes": 75,
+      "after_boxes": 75,
+      "before_confirmed_errors": 0,
+      "after_confirmed_errors": 0,
+      "pending_baseline_cases": [
+        "FIX-01",
+        "FIX-03"
+      ],
+      "action": "Kiểm bottom & top/z98; CR-02 chờ duyệt",
+      "rate": 0.0
+    },
+    {
+      "member": "Anh",
+      "part": "L2",
+      "metric": "E2",
+      "unit": "confirmed T-source errors per 10 boxes <=50m",
+      "before": 0.45454545454545453,
+      "target": 0.0,
+      "after": 0.0,
+      "before_boxes": 66,
+      "after_boxes": 66,
+      "before_confirmed_errors": 3,
+      "after_confirmed_errors": 0,
+      "pending_baseline_cases": [],
+      "action": "Đo nền cục bộ + cổng QC",
+      "rate": 1.0
+    },
+    {
+      "member": "Long",
+      "part": "L3",
+      "metric": "E2",
+      "unit": "confirmed T-source errors per 10 boxes <=50m",
+      "before": 0.40540540540540543,
+      "target": 0.0,
+      "after": 0.0,
+      "before_boxes": 74,
+      "after_boxes": 83,
+      "before_confirmed_errors": 3,
+      "after_confirmed_errors": 0,
+      "pending_baseline_cases": [],
+      "action": "Kiểm đáy từng vật trên Side/Front",
+      "rate": 1.0
+    },
+    {
+      "member": "Chung",
+      "part": "L4",
+      "metric": "E5",
+      "unit": "confirmed T-source errors per 10 boxes <=50m",
+      "before": 0.5617977528089888,
+      "target": 0.0,
+      "after": 0.0,
+      "before_boxes": 89,
+      "after_boxes": 84,
+      "before_confirmed_errors": 5,
+      "after_confirmed_errors": 0,
+      "pending_baseline_cases": [],
+      "action": "Quét 7 camera/frame + cổng QC",
+      "rate": 1.0
+    }
+  ],
+  "status": "conservative self-assessment; Coach awards official points",
+  "missing_baseline_policy": "0 contribution, retain all four members in denominator, per RUBRIC.md"
+}

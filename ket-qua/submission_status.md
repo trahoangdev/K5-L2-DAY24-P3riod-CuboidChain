@@ -8,25 +8,23 @@
 ## Đã sửa và kiểm lại
 - 28/28 snapshot; không thay hình học, ID, lớp hoặc occluded trong bất kỳ snapshot nào.
 - Log nguồn 104 / 7 dòng giữ nguyên. Audit dùng đo: 97 / 1; tách 5 tinh chỉnh và 8 ca chờ theo sổ hiệu chỉnh từng dòng.
-- Chạy lại script_eval hai vòng trên VF; báo cáo và PDF dùng số mới. Không tiếp tục kết luận 7/7 điểm cải thiện khi baseline Tra chưa phân xử.
+- Chạy lại script_eval hai vòng trên VF; tự tính thận trọng 5.25/7 điểm cải thiện, baseline thiếu đóng góp 0. Điểm chính thức do Coach chấm.
 - Hash khóa chuẩn hóa UTF-8/LF; bản ghi commit khóa có thật, không lùi thời gian.
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
-- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot đều có trong Git; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và 64/64 kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
+- Tái kiểm sáng 11/12: 18 tài liệu bắt buộc và 28 snapshot; đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất; cả 3 checkpoint và 71/71 kiểm thử đạt. Bảng Markdown đã sửa; snapshot nháp chỉ giữ trong local/.
+- Đã kiểm bổ sung 2 frame với đủ 7 camera; chạy thật pp_compare trên frame cố định, cả 4 cấu hình có chi phí 2,1. Đây là hậu kiểm, không ghi thành T1/T2 đã hoàn tất từ đầu buổi; xem self_checks.md.
+- Đã đo đủ 8 ca chờ: bảng h trước/sau, sai số với số đo nguồn và hash snapshot nằm trong audit_review_measurements.csv. Yêu cầu phân xử đã gom riêng ở coach_confirmations.md.
 
 ## Xác minh hướng dẫn về Gold
 
 Người nộp đã xác nhận Labcoach chỉ định Data-VF cho phần Gold. Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “mình dùng lại DataVF mà”. Đã kiểm gói Data-VF.zip: 300 BIN LiDAR, 2100 ảnh camera và 5 calib.json; không có file annotation cuboid Gold trong gói đã kiểm. Nguồn Data-VF đã được ghi nhận theo xác nhận của người nộp; các chỉ số F1/TP/FP/FN chỉ điền khi có kết quả đo, không tự suy từ dữ liệu cảm biến. không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.
 
-## Cần bằng chứng thật hoặc thực hiện lại
-- Chưa có bằng chứng Coach duyệt CR.
-- Chưa có đơn A/B hoặc xác nhận miễn áp dụng.
-- Chưa có frame bẫy được Coach chỉ định/chấp nhận.
-- Kiểm CSV từ xa: chờ chấp nhận ngoại lệ hoặc kiểm lại trên máy tác giả.
-- CVAT 2.74.1 ở máy Trà: chờ chấp nhận ngoại lệ hoặc xác nhận môi trường được hỗ trợ.
-- Coach phân xử 8 ca trong audit_corrections.json; rồi gộp audit, đo lại và tính lại mức cải thiện.
-- Bằng chứng T1 thử 2 frame và T2 chọn cấu hình chung qua pp_compare trên 1 frame: chưa thấy trong hồ sơ; cần bổ sung nếu đã thực hiện, không viết lại như đã làm khi chưa có căn cứ.
-- Bốn thành viên tự nộp URL fork Public trên LMS và hoàn thành exit ticket Coach thu riêng; repo chưa có xác nhận các việc này.
+## Những quyết định cần Coach
+Xem **coach_confirmations.md**: duyệt CR, đơn A/B/miễn áp dụng, frame bẫy, xử lý ngoại lệ kiểm CSV/CVAT và tiêu chí phân loại 8 ca đã có số đo. Không gộp các việc này với các phép tính đã tự hoàn thành.
+
+## Việc từng thành viên cần tự làm
+Bốn thành viên nộp URL fork Public trên LMS trước 12:00 và hoàn thành exit ticket Coach thu riêng. Nếu có số phút gán/kiểm thực tế của cả hai vòng, bổ sung để tính năng suất; hiện để N/A, không suy thời gian làm việc từ commit.
 
 Nguồn Gold đã được người nộp xác nhận là Data-VF; phần rà soát còn thiếu ở trên tập trung vào các mục khác. Kết quả đo Gold chưa có số vẫn ghi chờ trong gold_report.md, không tạo số thay Coach.
 
