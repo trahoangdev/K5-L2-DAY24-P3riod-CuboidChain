@@ -35,6 +35,14 @@ def main():
     context = json.loads((out / "submission_context.json").read_text(encoding="utf-8"))
     if context["gold_results"] is not None:
         raise ValueError("Gold mới cần được đối chiếu và viết báo cáo riêng trước khi refresh")
+    guidance = context.get("gold_source_guidance")
+    gold_guidance = ("Chưa có hướng dẫn bổ sung về nguồn nhãn Gold." if not guidance else
+                    "Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “" + guidance["coach_reply"] + "”. "
+                    f"Đã kiểm gói Data-VF.zip: {guidance['lidar_bin_files']} BIN LiDAR, "
+                    f"{guidance['camera_image_files']} ảnh camera và {len(guidance['other_files'])} calib.json; "
+                    "không có file annotation cuboid Gold. Phản hồi xác nhận dùng lại dữ liệu VF, "
+                    "chưa chỉ rõ file nhãn tham chiếu hoặc bảng kết quả. Chưa thể tính F1 từ dữ liệu cảm biến đơn thuần; "
+                    "không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.")
     logs = {r: rows(out / f"audit_log_r{r}.csv") for r in (1, 2)}
     evals = {r: json.loads((out / f"script_eval_r{r}.json").read_text(encoding="utf-8")) for r in (1, 2)}
     corrections = json.loads((out / "audit_corrections.json").read_text(encoding="utf-8"))["entries"]
@@ -211,7 +219,8 @@ Khi Coach xác nhận phạm vi/guideline và frame bẫy, kiểm lại mẫu n�
     write(out / "decision.md", decision)
     classes = Counter(row["class"] for p in paths for row in rows(p) if float(row["x"])**2 + float(row["y"])**2 <= 2500)
     gold_table = ["| Lớp | Hộp v1 ≤50 m | Gold / TP / FP / FN / F1 |", "| --- | ---: | --- |"] + [f"| {k} | {classes[k]} | Chờ bảng Coach |" for k in ["Car", "Truck", "Bus", "Pedestrian", "Cyclist"]]
-    write(out / "gold_report.md", "\n\n".join(["# Gold report · chưa có kết quả Coach", "**Trạng thái: chờ Coach mở Gold.** Chưa hoàn thành phần 23 điểm đối chiếu Gold. Không lấy audit nội bộ thay Gold; không sử dụng Gold ngoài buổi.",
+    write(out / "gold_report.md", "\n\n".join(["# Gold report · chờ nhãn tham chiếu hoặc kết quả Coach", "**Trạng thái: chưa nhận được annotation Gold hoặc bảng kết quả đối chiếu.** Chưa hoàn thành phần 23 điểm Gold. Không lấy audit nội bộ thay Gold; không sử dụng Gold ngoài buổi.",
+          "## Hướng dẫn nguồn dữ liệu đã nhận", gold_guidance,
           f"Bộ khóa: snapshot_lock.json, commit `{lock['snapshot_source_commit']}`, 308 hộp trong 50 m.", "\n".join(gold_table),
           "Chờ điền từ bảng Coach: F1 từng lớp và trọng số theo số hộp Gold; số ca yaw >90°; sai số đáy TB; sai số tương đối kích thước TB; chuyển tiếp bắt thật/gây thêm/bỏ lọt. Không điền 0 cho giá trị chưa biết.",
           "## Ba nhận xét nội bộ để chuẩn bị đối chiếu (chưa phải nhận xét Gold)",
@@ -234,6 +243,10 @@ Khi Coach xác nhận phạm vi/guideline và frame bẫy, kiểm lại mẫu n�
 - Hash khóa chuẩn hóa UTF-8/LF; bản ghi commit khóa có thật, không lùi thời gian.
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
+
+## Xác minh hướng dẫn về Gold
+
+{gold_guidance}
 
 ## Cần bằng chứng thật hoặc thực hiện lại
 {chr(10).join('- '+b for b in blockers)}

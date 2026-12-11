@@ -1,6 +1,10 @@
-# Gold report · chưa có kết quả Coach
+# Gold report · chờ nhãn tham chiếu hoặc kết quả Coach
 
-**Trạng thái: chờ Coach mở Gold.** Chưa hoàn thành phần 23 điểm đối chiếu Gold. Không lấy audit nội bộ thay Gold; không sử dụng Gold ngoài buổi.
+**Trạng thái: chưa nhận được annotation Gold hoặc bảng kết quả đối chiếu.** Chưa hoàn thành phần 23 điểm Gold. Không lấy audit nội bộ thay Gold; không sử dụng Gold ngoài buổi.
+
+## Hướng dẫn nguồn dữ liệu đã nhận
+
+Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “mình dùng lại DataVF mà”. Đã kiểm gói Data-VF.zip: 300 BIN LiDAR, 2100 ảnh camera và 5 calib.json; không có file annotation cuboid Gold. Phản hồi xác nhận dùng lại dữ liệu VF, chưa chỉ rõ file nhãn tham chiếu hoặc bảng kết quả. Chưa thể tính F1 từ dữ liệu cảm biến đơn thuần; không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.
 
 Bộ khóa: snapshot_lock.json, commit `9dfd6af1e69069e2e72ffd19a88befef82b9c894`, 308 hộp trong 50 m.
 

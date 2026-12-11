@@ -13,6 +13,10 @@
 - Mẫu 60 hộp duy nhất và 4 frame quét giữ nguyên; 14 hộp ở frame tự chọn chưa tính vào hạn ngạch Coach.
 - PDF đủ 5 slide, bảng Gold chỉ ghi giá trị chưa biết; năng suất hộp/giờ chưa tính do thiếu tổng phút thực tế hai vòng.
 
+## Xác minh hướng dẫn về Gold
+
+Ảnh trao đổi Labcoach do người nộp cung cấp ghi: “mình dùng lại DataVF mà”. Đã kiểm gói Data-VF.zip: 300 BIN LiDAR, 2100 ảnh camera và 5 calib.json; không có file annotation cuboid Gold. Phản hồi xác nhận dùng lại dữ liệu VF, chưa chỉ rõ file nhãn tham chiếu hoặc bảng kết quả. Chưa thể tính F1 từ dữ liệu cảm biến đơn thuần; không coi pre-label r0 hoặc nhãn của nhóm là Gold. Không đưa ảnh hội thoại lên fork.
+
 ## Cần bằng chứng thật hoặc thực hiện lại
 - Chưa có bằng chứng Coach duyệt CR.
 - Chưa có đơn A/B hoặc xác nhận miễn áp dụng.

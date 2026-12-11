@@ -12,5 +12,22 @@
   "cvat_274_exception_accepted": null,
   "gold_results": null,
   "lms_submitted_members": [],
-  "exit_ticket_confirmed_members": []
+  "exit_ticket_confirmed_members": [],
+  "gold_source_guidance": {
+    "source": "Anh trao doi Labcoach do nguoi nop cung cap trong chat ngay 11/12/2026; khong dua anh hoi thoai len fork.",
+    "coach_reply": "mình dùng lại DataVF mà",
+    "interpretation": "Dung lai Data-VF; cau tra loi chua chi ro file nhan tham chieu/Gold hoac bang ket qua doi chieu.",
+    "checked_bundle": "Data-VF.zip",
+    "lidar_bin_files": 300,
+    "camera_image_files": 2100,
+    "other_files": [
+      "Data-VF/sequence_01/calib.json",
+      "Data-VF/sequence_04/calib.json",
+      "Data-VF/sequence_03/calib.json",
+      "Data-VF/sequence_02/calib.json",
+      "Data-VF/sequence_05/calib.json"
+    ],
+    "annotation_files_found": [],
+    "conclusion": "Goi da kiem chi co BIN, anh camera va calib.json; khong co annotation cuboid Gold. Khong dung pre-label r0 hoac snapshot cua nhom lam Gold."
+  }
 }
