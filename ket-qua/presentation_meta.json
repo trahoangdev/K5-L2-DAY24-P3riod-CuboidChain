@@ -2,68 +2,69 @@
   "members_improvement": [
     {
       "name": "Tra (L1)",
-      "weak": "2 E3/75: chờ phân xử",
-      "action": "Kiểm bottom & top/z98; CR-02 chờ duyệt",
-      "v1": null,
-      "target": 0.0,
+      "weak": "E3 nguồn T: 0/75",
+      "action": "Kiểm đáy và nóc, giữ ngưỡng lỗi",
+      "v1": 0.0,
+      "target": 0,
       "v2": 0.0,
       "rate": 0.0
     },
     {
       "name": "Anh (L2)",
-      "weak": "E2 nguồn T: 3/66 hộp",
+      "weak": "E2 nguồn T: 3/66",
       "action": "Đo nền cục bộ + cổng QC",
       "v1": 0.45454545454545453,
-      "target": 0.0,
+      "target": 0,
       "v2": 0.0,
       "rate": 1.0
     },
     {
       "name": "Long (L3)",
-      "weak": "E2 nguồn T: 3/74 hộp",
-      "action": "Kiểm đáy từng vật trên Side/Front",
+      "weak": "E2 nguồn T: 3/74",
+      "action": "Kiểm đáy Side/Front",
       "v1": 0.40540540540540543,
-      "target": 0.0,
+      "target": 0,
       "v2": 0.0,
       "rate": 1.0
     },
     {
       "name": "Chung (L4)",
-      "weak": "E5 nguồn T: 5/89 hộp",
-      "action": "Quét 7 camera/frame + cổng QC",
+      "weak": "E5 nguồn T: 5/89",
+      "action": "Quét 7 camera/frame + QC",
       "v1": 0.5617977528089888,
-      "target": 0.0,
+      "target": 0,
       "v2": 0.0,
       "rate": 1.0
     }
   ],
+  "improvement_chart_title": "Lỗi nguồn T / 10 hộp; Tra 0→0 không tạo cải thiện",
   "cr_summary_lines": [
-    "• CR: 4 đề xuất, 0 có bằng chứng Coach duyệt",
-    "• CR-01: camera +X; CR-02: kiểm đáy và nóc",
-    "• CR-03: quét ngoài hộp; CR-04: occluded/cờ giả",
-    "• 8 ca đã có bảng số đo; chờ Coach phân loại",
-    "• Tự đánh giá 5.25/7; baseline thiếu đóng góp 0"
+    "• P3riod tự chốt theo hướng dẫn Labcoach",
+    "• 4/4 CR do nhóm duyệt, không ký thay Coach",
+    "• Giữ ngưỡng mã lỗi gốc; 8 ca đã phân xử",
+    "• Giữ ROI 50 m, một hộp Cyclist",
+    "• Tự đánh giá 5.25/7; điểm lớp chấm riêng"
   ],
-  "v2_qc_gate_note": "R1 log thô: 32/88 (36,4%). Recall đổi do mẫu audit, không do sửa script. Ngoại lệ quy trình chờ Coach.",
+  "v2_qc_gate_note": "Nhóm tự chốt audit 98/1; 12 tinh chỉnh và 1 đổi mã. Log thô riêng; không coi recall đổi là code tốt hơn.",
   "qc5": {
-    "decision": "Hold",
+    "decision": "Release",
     "boxes": 60,
     "minPart": 12,
-    "traps": 0,
+    "traps": 14,
     "severeBoxes": 0,
     "pendingBoxes": 0,
-    "major_text": "0/60; Wilson 95%: 0–6,0% (theo CSV)",
+    "major_text": "0/60; Wilson 95% 0–6,0%",
     "e5_frames_text": "0/4 frame theo nhật ký",
     "severeE5": 0,
-    "reason": "Chờ xác nhận phạm vi/CR và frame bẫy."
+    "reason": "Đủ hạn ngạch; nhóm tự nghiệm thu."
   },
   "gold": {
-    "weighted_f1": "Chờ bảng Coach",
-    "class_f1_range": "Chờ F1 từng lớp",
-    "flipped_count": "Chờ bảng Coach",
-    "geom_err": "Chờ bảng Coach",
-    "transitions": "Chờ so với Gold",
-    "lesson_overedit": "• V2: s03f10/#9247 (E3 nguồn T) giữ h=2,386 m khi nâng đáy.\n• K2 sửa h=1,958 m (chênh 21,86%); script không cờ.\n• Đây là số audit nội bộ; cần Gold để xác nhận chuyển tiếp.\n• Kiểm cả bottom và top/z98 khi dời hộp.",
-    "lesson_consensus": "• 11 vật E5 ở L3 được thêm tại K2 vòng 1.\n• PCA không phân biệt hướng 180°; cần camera độc lập.\n• Chưa có bằng chứng Gold cho ca cả chuỗi giữ nguyên mà sai.\n• Phần nhận xét Gold sẽ bổ sung sau bảng Coach."
+    "weighted_f1": "N/A: thiếu nhãn tham chiếu",
+    "class_f1_range": "N/A",
+    "flipped_count": "N/A so Gold",
+    "geom_err": "N/A so Gold",
+    "transitions": "N/A so Gold",
+    "lesson_overedit": "• V2: #9247 h=2,386→1,958 m (21,86%).\n• Script không cờ; cần kiểm đáy lẫn nóc khi dời z.\n• Audit không thay cho phép ghép cặp với Gold.",
+    "lesson_consensus": "• L3 có 11 E5 được thêm ở K2 vòng 1.\n• PCA không phân biệt 180°; cần quét độc lập.\n• Nguồn Data-VF đã được xác nhận; không tạo F1 giả."
   }
 }

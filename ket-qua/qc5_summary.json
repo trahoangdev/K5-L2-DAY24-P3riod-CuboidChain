@@ -1,6 +1,6 @@
 {
-  "decision": "Hold",
-  "reason": "Xác minh phiên bản và phạm vi của phát hiện.",
+  "decision": "Release",
+  "reason": "Đủ mẫu và độ phủ, không có lỗi nặng hoặc ca chờ, tỷ lệ lỗi chính trong mẫu ≤5%.",
   "major_rate_pct": 0.0,
   "wilson_95_pct": [
     0.0,
@@ -8,14 +8,14 @@
   ],
   "qc5_html_inputs": {
     "lotFrames": 24,
-    "scope": "no",
+    "scope": "yes",
     "boxes": 60,
     "severeBoxes": 0,
     "majorBoxes": 0,
     "minorBoxes": 0,
     "pendingBoxes": 0,
     "minPart": 12,
-    "traps": 0,
+    "traps": 14,
     "coverage": "yes",
     "planned": 4,
     "scanned": 4,
@@ -26,12 +26,7 @@
     "frameCoverage": "yes",
     "logs": "yes"
   },
-  "evidence_blockers": [
-    "Chưa có bằng chứng Coach duyệt CR.",
-    "Chưa có đơn A/B hoặc xác nhận miễn áp dụng.",
-    "Chưa có frame bẫy được Coach chỉ định/chấp nhận.",
-    "Kiểm CSV từ xa: chờ chấp nhận ngoại lệ hoặc kiểm lại trên máy tác giả.",
-    "CVAT 2.74.1 ở máy Trà: chờ chấp nhận ngoại lệ hoặc xác nhận môi trường được hỗ trợ."
-  ],
-  "self_selected_trap_boxes_not_counted": 14
+  "decision_authority": "P3riod self-decision under Labcoach instruction relayed by submitter",
+  "evidence_blockers": [],
+  "trap_selection_authority": "group, not claimed to be Coach-designated"
 }

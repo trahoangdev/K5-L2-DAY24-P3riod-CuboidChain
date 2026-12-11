@@ -1,5 +1,17 @@
 # Session · Day 24 · Nhóm P3riod
 
+## Trạng thái hiện hành · nhóm tự chốt 11/12/2026
+
+- Người nộp truyền đạt Labcoach yêu cầu “hãy tự làm”. Nhóm tự chốt CR, ROI 50 m, frame khó và phân xử audit theo ngưỡng repo; không giả chữ ký Coach, không tạo đơn A/B chưa được giao.
+- QC5 được tính lại sau các quyết định nhóm; xem decision.md và group_decisions.md. Các trạng thái HOLD/chờ Coach trong nhật ký dưới là mốc lịch sử, không phải trạng thái hiện hành.
+- Hạn nộp đã gia hạn: 12:00 trưa 11/12/2026 (UTC+7). Bốn thành viên tự nộp URL fork trên LMS và làm exit ticket theo lớp.
+- Hồ sơ có 28 snapshot và 8/8 log mỗi vòng. Log gốc 104/7 giữ nguyên; audit hiện hành 98/1 dòng lỗi, 12 tinh chỉnh tách riêng, 1 ca đổi E2→E3 có nguồn, 0 ca treo. Điểm tự tính cải thiện 5,25/7, không phải điểm Coach đã chấm.
+- T1/T2 đã có hậu kiểm bổ sung: hai frame/7 camera, pp_compare bốn cấu hình cùng chi phí 2,1 trên frame cố định. Không ghi hồi tố đã thử cùng nhóm từ đầu buổi.
+- Lịch sử kiểm CSV từ xa/CVAT 2.74.1 được giữ đúng; không nói đã dùng môi trường khác. Phần Gold thiếu annotation tham chiếu và thời lượng hoạt động chưa có đều ghi N/A, không tự tạo số.
+
+## Nhật ký lịch sử trước khi nhóm tự chốt
+
+
 ## Trạng thái hiện hành · đối soát 11/12/2026
 
 - **Hạn đã gia hạn:** 12:00 trưa 11/12/2026 (UTC+7), theo người nộp xác nhận trong chat. Không tiếp tục áp hạn mặc định 23:59 ngày 10/12 cho phiên này.

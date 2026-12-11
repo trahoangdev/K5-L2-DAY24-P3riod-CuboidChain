@@ -1,5 +1,5 @@
 {
-  "rows": 97,
+  "rows": 98,
   "source_rows": 104,
   "sources": [
     {
@@ -49,9 +49,11 @@
     "FIX-02",
     "FIX-03",
     "FIX-04",
-    "FIX-05",
     "FIX-06",
     "FIX-07"
+  ],
+  "reclassified_corrections": [
+    "FIX-05"
   ],
   "missing_passes": [],
   "note": "Log nguồn giữ nguyên. Hiệu chỉnh từng dòng nằm trong audit_corrections.json; chỉ audit đã đối soát được dùng tính số đo."

@@ -52,6 +52,7 @@
     "FIX-12",
     "FIX-13"
   ],
+  "reclassified_corrections": [],
   "missing_passes": [],
   "note": "Log nguồn giữ nguyên. Hiệu chỉnh từng dòng nằm trong audit_corrections.json; chỉ audit đã đối soát được dùng tính số đo."
 }

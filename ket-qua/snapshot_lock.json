@@ -22,6 +22,7 @@
       "canonical_sha256": "658229b6a7c0cdca3de0e4daa018432343d20e4caf3fc5e7e30053a58185603a"
     }
   ],
-  "guideline_sha256": "7cc23c91793f808ee5f8297d419df04fae499f64877f0c160dd41a91f97508da",
-  "status": "HOLD pending Coach scope/guideline/trap-frame confirmation"
+  "guideline_sha256": "bae376acfa5cd6c7cdfcc9f58c4110aa019769f6cf4f2ae796440057ea843d6c",
+  "status": "RELEASE — group self-assessment, no Coach signature implied",
+  "decision_authority_source": "Nguoi nop truyen dat trong chat ngay 11/12/2026: lab coach noi la hay tu lam di."
 }

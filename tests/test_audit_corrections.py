@@ -49,6 +49,25 @@ class AuditCorrectionsTest(unittest.TestCase):
         self.assertEqual(kept, [self.row])
         self.assertEqual(excluded, [])
 
+    def test_reclassification_keeps_original_identity_and_explicit_replacement(self):
+        original = dict(self.row, muc='chinh', ghi_chu='original measurement')
+        replacement = dict(original, ma_loi='E3', ghi_chu='height error exceeds 15%')
+        entry = dict(self.entry, original_row=original, original_row_sha256=row_digest(original),
+                     classification='reclassified', replacement_row=replacement)
+        self.write([entry])
+        kept, applied = apply_corrections([original], self.path, 1)
+        self.assertEqual(kept, [replacement])
+        self.assertEqual(original['ma_loi'], 'E2')
+        self.assertEqual(applied[0]['original_row']['ma_loi'], 'E2')
+
+    def test_reclassification_cannot_reassign_object_or_author(self):
+        original = dict(self.row, muc='chinh', ghi_chu='original')
+        entry = dict(self.entry, original_row=original, original_row_sha256=row_digest(original),
+                     classification='reclassified', replacement_row=dict(original, id='another-object'))
+        self.write([entry])
+        with self.assertRaises(ValueError):
+            apply_corrections([original], self.path, 1)
+
     def test_bundle_hash_matches_across_bom_crlf_and_lf(self):
         a = Path(self.temp.name) / "windows" / "r2_L1_K2.csv"
         b = Path(self.temp.name) / "git" / a.name

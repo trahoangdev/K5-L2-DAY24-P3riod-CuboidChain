@@ -14,6 +14,6 @@ Bản rút gọn khi đối soát 11/12/2026; giữ ngưỡng gốc, không thay
 
 Mã/mức: E1 theo Rule 03; E2 sai đáy >0,30 m (chính); E3 theo Rule 06 (chính); E4 sai lớp (Pedestrian↔Cyclist nặng, còn lại chính); E5 theo Rule 07; E6 hộp ma (chính); E7 lệch tâm (chính; khi so Gold, cặp ghép có BEV-IoU [0,50;0,70)); E8 sai occluded (nhẹ). CSV dùng nang/chinh/nhe; chưa thêm E9/E10.
 
-Audit: mỗi lỗi một dòng, frame+ID, Rule ID, số đo, mức, đã sửa co/khong và nguồn T/K1/PL. K1 luot=2, K2 luot=3; E5 chưa có hộp được để trống ID và ghi vị trí. Xuất ngay T/K1/K2; giữ r0. K2 soi lại ≥3 hộp, gồm hộp K1 sửa. Ca chưa rõ chuyển phân xử. Chỉ đổi guideline sau CR có Coach duyệt; phiên này chưa có bằng chứng đơn A/B hoặc miễn áp dụng.
+Audit: mỗi lỗi một dòng, frame+ID, Rule ID, số đo, mức, đã sửa co/khong và nguồn T/K1/PL. K1 luot=2, K2 luot=3; E5 chưa có hộp được để trống ID và ghi vị trí. Xuất ngay T/K1/K2; giữ r0. K2 soi lại ≥3 hộp, gồm hộp K1 sửa. Ca chưa rõ chuyển phân xử. Mọi thay đổi qua CR. Khi hoàn thiện hồ sơ, nhóm tự chốt CR theo hướng dẫn Labcoach do người nộp truyền đạt; giữ ngưỡng gốc và ROI 50 m khi chưa có đơn A/B cụ thể.
 
 Nguồn: docs/lab-day24.html §4, §8; RUBRIC.md. Chưa có xác nhận lịch sử thử 2 frame/chốt T1. Đã kiểm bổ sung trước nộp ngày 11/12, ghi riêng trong self_checks.md; không ghi hồi tố. Số liệu hiện hành: submission_status.md.

@@ -99,6 +99,9 @@ def write_supplemental_reports(out, supplemental, measurements, score):
 def main():
     out = ROOT / "ket-qua"
     context = json.loads((out / "submission_context.json").read_text(encoding="utf-8"))
+    if context.get('decision_authority', {}).get('mode') == 'group_self_decision':
+        from scripts.final_submission_report import generate
+        return generate(ROOT, context)
     supplemental = json.loads((out / "supplemental_checks.json").read_text(encoding="utf-8"))
     measurements = rows(out / "audit_review_measurements.csv")
     verified_tests = context.get("verification", {}).get("tests_run", 64)

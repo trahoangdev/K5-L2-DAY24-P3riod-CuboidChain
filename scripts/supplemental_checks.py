@@ -70,7 +70,7 @@ def main():
     entries = json.loads((out / 'audit_corrections.json').read_text(encoding='utf-8'))['entries']
     measured = []
     for entry in entries:
-        if entry['classification'] != 'pending_classification':
+        if entry['correction_id'] not in SOURCE_VERTICAL:
             continue
         r = entry['original_row']
         roles = ('T', 'K1') if r['luot'] == '2' else ('K1', 'K2')
@@ -97,8 +97,8 @@ def main():
             'footprint_points': len(footprint),
             'footprint_z98_m': float(np.percentile(footprint[:,2],98)) if len(footprint) else None,
             'size_rule_on_before': ','.join(checks.rule_size(before, ctx)) or 'none',
-            'proposed_v0_disposition': 'E3 candidate; E2 below threshold' if entry['correction_id']=='FIX-05' else 'refinement candidate; source height error <=15%',
-            'limitation': 'Source ground/top are measurements quoted by original reviewer, not independently validated Gold. Raw point percentiles may include occluders/ground. Coach confirms criterion, not these arithmetic calculations.',
+            'proposed_v0_disposition': (entry['classification']+'; group self-decision recorded in audit_corrections.json') if entry['classification']!='pending_classification' else ('E3 candidate; E2 below threshold' if entry['correction_id']=='FIX-05' else 'refinement candidate; source height error <=15%'),
+            'limitation': 'Source ground/top are measurements quoted by original reviewer, not independently validated Gold. Raw point percentiles may include occluders/ground. Group classification is recorded separately; these are arithmetic checks, not independent Gold.',
         })
     path = out / 'audit_review_measurements.csv'
     with path.open('w', encoding='utf-8', newline='') as handle:
@@ -160,7 +160,7 @@ def main():
                 'limitation':'post-session 1-frame comparison only; does not prove historical T2 timing or whole-lot superiority; does not change config or r0'}
     summary={'schema_version':1,'checked_at':datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=7))).isoformat(),
              'scope':'post-session evidence; no snapshot edits and no backdated T1/T2 claim',
-             'audit_pending_cases_measured':len(measured),'two_frame_recheck':trials,'config_comparison':comparison,
+             'audit_cases_measured':len(measured),'audit_unresolved_cases':sum(e['classification']=='pending_classification' for e in entries),'two_frame_recheck':trials,'config_comparison':comparison,
              'snapshot_scope_counts':scope,'labeling_review_minutes':None,'boxes_per_hour':None,
              'throughput_note':'No reliable actual total labeling/review minutes for both rounds. Do not infer active time from commit timestamps.'}
     (out/'supplemental_checks.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

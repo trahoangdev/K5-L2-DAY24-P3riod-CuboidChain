@@ -222,7 +222,7 @@ def build_slide2(out_dir):
     fig, ax_bg = new_slide(
         2,
         "Dây chuyền 4 người × 3 lượt & Phân vai cố định",
-        "Đảo K1 ↔ K2 · Kiểm CSV từ xa: chờ Coach chấp nhận ngoại lệ",
+        "Đảo K1 ↔ K2 · Tự kiểm CSV + VF; khai báo cách làm trong hồ sơ",
         "Anh (TV2)",
     )
 
@@ -336,7 +336,7 @@ def build_slide3(out_dir, meta):
         rows.append([m["name"], m["weak"], m["action"], v1_s, f"{m['target']:.2f}", v2_s, r_s])
     avg_rate = (sum(rates) / len(members)) if len(rates) == len(members) else None
     score_7 = round(7 * avg_rate, 2) if avg_rate is not None else None
-    rows.append(["Tổng nhóm", f"Audit R1: {total_r1_rows} dòng · CR: {cr_approved}/{cr_total} duyệt",
+    rows.append(["Tổng nhóm", f"Audit R1: {total_r1_rows} dòng · CR: {cr_approved}/{cr_total} nhóm chốt",
                  "Tự đánh giá: 7 × TB cả 4 thành viên", "—", "—",
                  f"{score_7:.2f}/7 (tạm)" if score_7 is not None else "Chờ phân xử",
                  f"{100 * avg_rate:.1f}%" if avg_rate is not None else "—"])
@@ -355,7 +355,7 @@ def build_slide3(out_dir, meta):
     finite_vals = [v for v in v1_vals + v2_vals if np.isfinite(v)]
     ax_ch.set_ylim(0, max(max(finite_vals, default=1.0) * 1.35, 0.2))
     ax_ch.set_ylabel("Lỗi / 10 hộp", fontsize=8.5)
-    ax_ch.set_title("Lỗi đã đối soát / 10 hộp (Trà: chờ phân xử E3)", fontsize=9.5, fontweight="bold", color=VIN_DARK)
+    ax_ch.set_title(meta.get('improvement_chart_title', "Lỗi đã đối soát / 10 hộp (Trà: chờ phân xử E3)"), fontsize=9.5, fontweight="bold", color=VIN_DARK)
     ax_ch.legend(fontsize=8, loc="upper right")
     ax_ch.grid(axis="y", alpha=0.3)
 
@@ -454,15 +454,15 @@ def build_slide4(out_dir, meta):
 
 
 def build_slide5(out_dir, meta):
+    qc_info = meta.get("qc5", {})
+    status = qc_info.get("decision", "CHỜ T7 (QC 5)")
     fig, ax_bg = new_slide(
         5,
-        "QC 5: Chờ xác nhận & Chuẩn bị đối chiếu Gold",
-        "Khóa bộ v1 · Chưa có Gold; bài học dưới đây chỉ lấy từ audit nội bộ",
+        "QC 5: Nhóm tự nghiệm thu & Đối chiếu dữ liệu",
+        "Theo hướng dẫn Labcoach: tự làm · Số Gold chưa đo ghi N/A",
         "Chung (TV4 · QA Lead)",
     )
 
-    qc_info = meta.get("qc5", {})
-    status = qc_info.get("decision", "CHỜ T7 (QC 5)")
     status_color = OK_GREEN if status == "Release" else (VIN_RED if status == "Rework" else AMBER)
 
     # Top-left: QC 5 Decision Box

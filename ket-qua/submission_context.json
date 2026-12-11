@@ -33,14 +33,14 @@
     "confirmation_source": "Nguoi nop xac nhan trong chat: labcoach da xac nhan la no (Data-VF)."
   },
   "verification": {
-    "tests_run": 71,
-    "tests_passed": 71,
+    "tests_run": 78,
+    "tests_passed": 78,
     "checkpoints": [
       "round-1",
       "qc",
       "submit"
     ],
-    "result": "all passed; PYTHONUTF8=1",
+    "result": "all passed; PYTHONUTF8=1; includes reclassification and QC-identity validation",
     "date": "2026-12-11"
   },
   "supplemental_visual_review": {
@@ -54,5 +54,25 @@
     "raw_images_kept_local": true,
     "snapshots_changed": false,
     "timing": "post-session before submission; not historical T1 completion"
+  },
+  "decision_authority": {
+    "mode": "group_self_decision",
+    "source": "Nguoi nop truyen dat trong chat ngay 11/12/2026: lab coach noi la hay tu lam di.",
+    "scope": "Nhom tu chot quy tac, lay mau va phan xu tu bang chung hien co; khong gia chu ky Coach, khong hoi to lich su.",
+    "group_approved_cr_ids": [
+      "CR-01",
+      "CR-02",
+      "CR-03",
+      "CR-04"
+    ],
+    "scope_decision": "Giu pham vi goc <=50m, mot hop Cyclist; khong tu tao don A/B chua duoc giao.",
+    "trap_frames": [
+      "s01f25",
+      "s04f20",
+      "s05f12",
+      "s05f44"
+    ],
+    "trap_rationale": "Nhom tu chi dinh cac frame mat do cao/che khuat de thu thach, theo huong dan tu lam; khong ghi la Coach da chi dinh.",
+    "review_protocol": "Tu danh gia chat luong tu CSV + VF; giu cong khai lich su CVAT 2.74.1 va kiem tu xa, khong xac nhan hoi to da dung CVAT >=2.83."
   }
 }

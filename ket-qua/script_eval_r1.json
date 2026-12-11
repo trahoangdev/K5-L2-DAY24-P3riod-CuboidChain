@@ -9,13 +9,13 @@
     "r1_L4_K1.csv",
     "r1_L4_T.csv"
   ],
-  "audit_so_duoc": 81,
+  "audit_so_duoc": 82,
   "audit_ngoai_mau": {
     "E5": 16
   },
   "co": 130,
   "khop": 32,
-  "recall": 0.395,
+  "recall": 0.39,
   "precision_toi_thieu": 0.246,
   "theo_ma_loi": {
     "E1": {
@@ -33,10 +33,10 @@
       "precision_toi_thieu": 0.545
     },
     "E3": {
-      "audit": 5,
+      "audit": 6,
       "co": 6,
       "khop": 4,
-      "recall": 0.8,
+      "recall": 0.667,
       "precision_toi_thieu": 0.667
     },
     "E4": {

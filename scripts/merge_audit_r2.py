@@ -58,10 +58,11 @@ def main():
         collected.extend(rows)
     target = OUT / 'audit_log_r2.csv'
     old = read(target) if target.exists() else []
-    if any(row not in collected for row in old):
-        raise ValueError('audit_log_r2.csv có dòng riêng chưa nằm trong log thành viên; dừng để tránh mất dữ liệu')
     source_rows = len(collected)
-    collected, excluded = apply_corrections(collected, OUT / 'audit_corrections.json', 2)
+    raw_collected = list(collected)
+    collected, applied = apply_corrections(collected, OUT / 'audit_corrections.json', 2)
+    if any(row not in raw_collected and row not in collected for row in old):
+        raise ValueError('audit_log_r2.csv có dòng riêng chưa nằm trong nguồn hoặc sổ hiệu chỉnh; dừng để tránh mất dữ liệu')
     with target.open('w', encoding='utf-8', newline='') as handle:
         writer = csv.DictWriter(handle, FIELDS, lineterminator='\n')
         writer.writeheader()
@@ -69,7 +70,8 @@ def main():
     (OUT / 'audit_merge_r2.json').write_text(json.dumps(dict(
         rows=len(collected), source_rows=source_rows, sources=manifest,
         sha256_scheme='utf8-lf',
-        excluded_corrections=[entry['correction_id'] for entry in excluded],
+        excluded_corrections=[entry['correction_id'] for entry in applied if entry['classification']!='reclassified'],
+        reclassified_corrections=[entry['correction_id'] for entry in applied if entry['classification']=='reclassified'],
         missing_passes=[f'{lat}_{role}' for lat in sorted(schedule) for role in ('K1', 'K2')
                         if (lat, role) not in seen_passes],
         note='Log nguồn giữ nguyên. Hiệu chỉnh từng dòng nằm trong audit_corrections.json; chỉ audit đã đối soát được dùng tính số đo.'

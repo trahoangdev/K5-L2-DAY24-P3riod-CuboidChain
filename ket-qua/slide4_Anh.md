@@ -1,5 +1,3 @@
-# Slide 4 · số đối soát
+# Slide 4 · số hiện hành
 
-R1: recall 32/81; precision tối thiểu 32/130. R2: recall 0/1; precision tối thiểu 0/86.
-
-Bảng mã lỗi/luật, null và ví dụ nằm trong script_report.md. PDF được tái tạo từ presentation_meta.json và các JSON đo, không dùng số hardcode cũ.
+R1: recall 32/82, precision 32/130. R2: 0/1 và 0/86. Bảng theo luật/mã và ví dụ trong script_report.md; số được tái tạo từ JSON.
