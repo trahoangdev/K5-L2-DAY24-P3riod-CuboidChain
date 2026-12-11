@@ -49,12 +49,14 @@ def main():
     parser.add_argument('--config-dir', type=Path, default=ROOT / 'local/final_completion')
     args = parser.parse_args()
     out = ROOT / 'ket-qua'
+    support = ROOT / 'local/submission_support'
+    support.mkdir(parents=True, exist_ok=True)
     local = ROOT / 'local/final_completion'
     local.mkdir(exist_ok=True)
     spec = importlib.util.spec_from_file_location('supplemental_checks_rules', out / 'checks.py')
     checks = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(checks)
-    manifest = {r['frame']: r for r in read_rows(out / 'frame_manifest.csv')}
+    manifest = {r['frame']: r for r in read_rows(support / 'frame_manifest.csv')}
     cloud_cache = {}
 
     def cloud(frame):
@@ -67,7 +69,7 @@ def main():
             cloud_cache[frame] = checks.load_points(args.data_vf, frame)
         return cloud_cache[frame]
 
-    entries = json.loads((out / 'audit_corrections.json').read_text(encoding='utf-8'))['entries']
+    entries = json.loads((support / 'audit_corrections.json').read_text(encoding='utf-8'))['entries']
     measured = []
     for entry in entries:
         if entry['correction_id'] not in SOURCE_VERTICAL:
@@ -100,7 +102,7 @@ def main():
             'proposed_v0_disposition': (entry['classification']+'; group self-decision recorded in audit_corrections.json') if entry['classification']!='pending_classification' else ('E3 candidate; E2 below threshold' if entry['correction_id']=='FIX-05' else 'refinement candidate; source height error <=15%'),
             'limitation': 'Source ground/top are measurements quoted by original reviewer, not independently validated Gold. Raw point percentiles may include occluders/ground. Group classification is recorded separately; these are arithmetic checks, not independent Gold.',
         })
-    path = out / 'audit_review_measurements.csv'
+    path = support / 'audit_review_measurements.csv'
     with path.open('w', encoding='utf-8', newline='') as handle:
         writer = csv.DictWriter(handle, measured[0].keys(), lineterminator='\n')
         writer.writeheader(); writer.writerows(measured)
@@ -163,7 +165,7 @@ def main():
              'audit_cases_measured':len(measured),'audit_unresolved_cases':sum(e['classification']=='pending_classification' for e in entries),'two_frame_recheck':trials,'config_comparison':comparison,
              'snapshot_scope_counts':scope,'labeling_review_minutes':None,'boxes_per_hour':None,
              'throughput_note':'No reliable actual total labeling/review minutes for both rounds. Do not infer active time from commit timestamps.'}
-    (out/'supplemental_checks.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (support/'supplemental_checks.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'pending_measured':len(measured),'pp_compare_costs':comparison['cost_by_member'],'scopes':scope},ensure_ascii=False))
 
 

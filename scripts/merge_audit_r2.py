@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.audit_corrections import apply_corrections, canonical_bytes
 OUT = ROOT / 'ket-qua'
+SUPPORT = ROOT / 'local/submission_support'
 FIELDS = 'round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co'.split(',')
 PATTERN = re.compile(r'audit_log_r2_(L[1-4])_(K[12])_(Tra|Anh|Long|Chung)\.csv$')
 
@@ -26,7 +27,7 @@ def main():
     with (OUT / 'schedule_r2.csv').open(encoding='utf-8-sig', newline='') as handle:
         schedule = {row['lat']: row for row in csv.DictReader(handle)}
     collected, manifest, seen_passes, seen_errors = [], [], set(), set()
-    sources = sorted(p for p in OUT.glob('audit_log_r2_L*.csv') if PATTERN.fullmatch(p.name))
+    sources = sorted(p for p in SUPPORT.glob('audit_log_r2_L*.csv') if PATTERN.fullmatch(p.name))
     if not sources:
         raise ValueError('Không có log thành viên Vòng 2')
     for path in sources:
@@ -60,14 +61,14 @@ def main():
     old = read(target) if target.exists() else []
     source_rows = len(collected)
     raw_collected = list(collected)
-    collected, applied = apply_corrections(collected, OUT / 'audit_corrections.json', 2)
+    collected, applied = apply_corrections(collected, SUPPORT / 'audit_corrections.json', 2)
     if any(row not in raw_collected and row not in collected for row in old):
         raise ValueError('audit_log_r2.csv có dòng riêng chưa nằm trong nguồn hoặc sổ hiệu chỉnh; dừng để tránh mất dữ liệu')
     with target.open('w', encoding='utf-8', newline='') as handle:
         writer = csv.DictWriter(handle, FIELDS, lineterminator='\n')
         writer.writeheader()
         writer.writerows(collected)
-    (OUT / 'audit_merge_r2.json').write_text(json.dumps(dict(
+    (SUPPORT / 'audit_merge_r2.json').write_text(json.dumps(dict(
         rows=len(collected), source_rows=source_rows, sources=manifest,
         sha256_scheme='utf8-lf',
         excluded_corrections=[entry['correction_id'] for entry in applied if entry['classification']!='reclassified'],

@@ -1,6 +1,6 @@
 # Cải thiện v1 · kết quả nhóm tự tính
 
-Nhóm tự chốt ngày 11/12/2026 theo hướng dẫn Labcoach do người nộp truyền đạt: **hãy tự làm**. Log gốc 104/7 dòng giữ nguyên; sau đối soát dùng **98/1 dòng lỗi**, 12 tinh chỉnh tách riêng, 1 ca đổi E2→E3 có nguyên văn nguồn và replacement_row trong audit_corrections.json. Không còn ca treo; không giả chữ ký Coach.
+Nhóm tự chốt ngày 11/12/2026 theo hướng dẫn Labcoach do người nộp truyền đạt: **hãy tự làm**. Log gốc 104/7 dòng giữ nguyên; sau đối soát dùng **98/1 dòng lỗi**, 12 tinh chỉnh tách riêng, 1 ca đổi E2→E3 có bảng đối soát tại member_report_v0.md. Không còn ca treo; không giả chữ ký Coach.
 
 | Thành viên | Chỉ số nguồn T | V1 (lỗi/10 hộp) | Mục tiêu | V2 (lỗi/10 hộp) | Mức đạt |
 | --- | --- | --- | --- | --- | --- |
@@ -15,4 +15,4 @@ Vòng 2 còn 1 E3 nguồn T: s03f10/#9247, h=2,386→1,958 m; lệch 21,86% so h
 
 Đổi vai: Tra K1 L4→L3, K2 L3→L4; Anh K1 L1→L4, K2 L4→L1; Long K1 L2→L1, K2 L1→L2; Chung K1 L3→L2, K2 L2→L3. Các khác biệt số hộp được chuẩn hóa bằng lỗi/10 hộp.
 
-QC5: **RELEASE do nhóm tự nghiệm thu**. Mẫu 60 hộp/4 frame theo biên bản hiện có; phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md, group_decisions.md và self_checks.md. Số dòng lỗi giảm không thay cho so Gold.
+QC5: **RELEASE do nhóm tự nghiệm thu**. Mẫu 60 hộp/4 frame theo biên bản hiện có; phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md và session.md. Số dòng lỗi giảm không thay cho so Gold.

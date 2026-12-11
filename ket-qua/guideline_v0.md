@@ -16,4 +16,4 @@ Mã/mức: E1 theo Rule 03; E2 sai đáy >0,30 m (chính); E3 theo Rule 06 (chí
 
 Audit: mỗi lỗi một dòng, frame+ID, Rule ID, số đo, mức, đã sửa co/khong và nguồn T/K1/PL. K1 luot=2, K2 luot=3; E5 chưa có hộp được để trống ID và ghi vị trí. Xuất ngay T/K1/K2; giữ r0. K2 soi lại ≥3 hộp, gồm hộp K1 sửa. Ca chưa rõ chuyển phân xử. Mọi thay đổi qua CR. Khi hoàn thiện hồ sơ, nhóm tự chốt CR theo hướng dẫn Labcoach do người nộp truyền đạt; giữ ngưỡng gốc và ROI 50 m khi chưa có đơn A/B cụ thể.
 
-Nguồn: docs/lab-day24.html §4, §8; RUBRIC.md. Chưa có xác nhận lịch sử thử 2 frame/chốt T1. Đã kiểm bổ sung trước nộp ngày 11/12, ghi riêng trong self_checks.md; không ghi hồi tố. Số liệu hiện hành: submission_status.md.
+Nguồn: docs/lab-day24.html §4, §8; RUBRIC.md. Chưa có xác nhận lịch sử thử 2 frame/chốt T1. Đã kiểm bổ sung trước nộp ngày 11/12, ghi rõ tại session.md; không ghi hồi tố. Số liệu hiện hành: script_report.md, member_report_v1.md và decision.md.

@@ -381,11 +381,7 @@ def build_slide4(out_dir, meta):
         "Anh (TV2)",
     )
 
-    eval_r1 = {}
-    for cand in (out_dir / "script_eval_r1.json", Path("local/script_eval_r1.json")):
-        if cand.is_file():
-            eval_r1 = json.loads(cand.read_text(encoding="utf-8"))
-            break
+    eval_r1 = json.loads((ROOT / "local/submission_support/script_eval_r1.json").read_text(encoding="utf-8"))
 
     by_rule = eval_r1.get("theo_luat", {})
     by_code = eval_r1.get("theo_ma_loi", {})
@@ -442,7 +438,7 @@ def build_slide4(out_dir, meta):
     rec_s = f"{100 * tot_rec:.1f}% ({tot_khop}/{eval_r1.get('audit_so_duoc', '?')})" if isinstance(tot_rec, (int, float)) else "chờ script_eval_r1.json"
     day = by_code.get("E2", {})
     day_s = f"{100 * day['recall']:.1f}% ({day['khop']}/{day['audit']})" if day.get("recall") is not None else "null"
-    eval_r2 = json.loads((out_dir / "script_eval_r2.json").read_text(encoding="utf-8"))
+    eval_r2 = json.loads((ROOT / "local/submission_support/script_eval_r2.json").read_text(encoding="utf-8"))
     v2_gate = meta.get("v2_qc_gate_note", "Cổng QC V2: mọi phần việc chạy checks.py trước khi chuyền, xử lý hoặc ghi rõ lý do cờ giả (bồn hoa/che khuất).")
     ax_bg.text(0.045, 0.193, "Nhận xét luật tốt nhất & nguyên nhân cờ nhầm / bỏ sót:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
     ax_bg.text(0.045, 0.167,
@@ -530,8 +526,10 @@ def main():
 
     setup_fonts()
     prelabel_mod = load_module("day24_prelabel", ROOT / "scripts" / "prelabel.py")
-    meta_path = args.meta or args.ket_qua / "presentation_meta.json"
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+    meta_path = args.meta or ROOT / "local/submission_support/presentation_meta.json"
+    if not meta_path.is_file():
+        raise SystemExit("PDF inputs are private in local/submission_support/; obtain them before rebuilding the finalized PDF.")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
 
     builders = [
         lambda: build_slide1(args.ket_qua, prelabel_mod),

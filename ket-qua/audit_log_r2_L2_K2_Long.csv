@@ -1,2 +1,0 @@
-round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
-2,L2,s03f10,9247,Truck,Anh,Long,3,E3,chinh,co,T,"[R-P3RIOD-06] Luot T V2 nang ca hop 0.25m de sua day, giu h=2.386m nen top=+0.508m; 381 diem trong footprint cho zmax=-0.026m (z98=-0.026m), camera thay mep tren vuot noc xe. K2 giu day=-1.878m gan ground=-1.86m, ha top ve +0.080m (z=-0.899m, h=1.958m). K1 chi xac nhan day, chua so top.",khong

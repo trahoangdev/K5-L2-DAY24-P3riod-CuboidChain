@@ -1,4 +1,0 @@
-round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
-2,L3,s01f25,7544,Car,Long,Tra,2,E3,chinh,co,PL,"[R-P3RIOD-06] Minivan trang tren cam06 bi cat 32 diem noc vuot top=-0.36m len -0.32m va day -1.93m cach nen -2.08m (+0.15m); nang noc -0.26m va ha day -2.04m (z=-1.15, h=1.78, dg=+0.04m, abvTop=0)",khong
-2,L3,s04f20,7589,Car,Long,Tra,2,E3,chinh,co,PL,"[R-P3RIOD-06] Taxi xanh-trang tren cam06 bi cat 10 diem den mao noc vuot top=-0.18m len -0.12m; nang top=-0.09m va giu nguyen day -1.65m sat nen -1.73m (z=-0.87, h=1.56, abvTop=0)",khong
-2,L3,s04f20,7595,Car,Long,Tra,2,E2,chinh,co,PL,"[R-P3RIOD-04] MPV den tren cam09 co day -1.42m cao hon nen -1.65m (dg=+0.22m, bo sot 21 diem banh/gam duoi day); ha day -1.61m va giu nguyen noc +0.34m (z=-0.635, h=1.95, dg=+0.04m, blwBot=0)",khong

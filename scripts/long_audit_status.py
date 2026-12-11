@@ -132,14 +132,16 @@ def main():
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "ket-qua")
+    parser.add_argument("--report-dir", type=Path, default=ROOT / "local/submission_support")
     args = parser.parse_args()
+    args.report_dir.mkdir(parents=True, exist_ok=True)
     try:
         inventory, summary = build_status(args.out_dir)
-        with (args.out_dir / "snapshot_inventory.csv").open("w", encoding="utf-8", newline="") as out:
+        with (args.report_dir / "snapshot_inventory.csv").open("w", encoding="utf-8", newline="") as out:
             writer = csv.DictWriter(out, INVENTORY_FIELDS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(inventory)
-        (args.out_dir / "audit_status.json").write_text(
+        (args.report_dir / "audit_status.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError, csv.Error) as exc:
         parser.exit(2, f"{exc}\n")

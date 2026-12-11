@@ -2,7 +2,7 @@
 
 **Người soạn:** Hoàng Trọng Trà (`Tra`) · **Phiên bản chốt:** `v1-self-reviewed` (nhóm đã dùng thử ở Vòng 2, từ bản cuối Vòng 1 `r1_L<n>_K2.csv` theo `ket-qua/schedule_r2.csv`).
 
-> **Chốt ngày 11/12/2026:** Người nộp truyền đạt Labcoach yêu cầu “hãy tự làm”. P3riod tự duyệt CR-01..04 và tự nghiệm thu theo hướng dẫn đó; đây không phải chữ ký Coach trên từng mục. Giữ ROI 50 m, một hộp Cyclist khi không có đơn A/B cụ thể. Giữ ngưỡng E2 >0,30 m và E3 >15%; các bước kiểm nóc/camera giúp tinh chỉnh, không hạ ngưỡng mã lỗi hồi tố. Đã chốt 8 ca bằng bảng số đo: 7 tinh chỉnh, 1 đổi E2→E3. Xem group_decisions.md.
+> **Chốt ngày 11/12/2026:** Người nộp truyền đạt Labcoach yêu cầu “hãy tự làm”. P3riod tự duyệt CR-01..04 và tự nghiệm thu theo hướng dẫn đó; đây không phải chữ ký Coach trên từng mục. Giữ ROI 50 m, một hộp Cyclist khi không có đơn A/B cụ thể. Giữ ngưỡng E2 >0,30 m và E3 >15%; các bước kiểm nóc/camera giúp tinh chỉnh, không hạ ngưỡng mã lỗi hồi tố. Đã chốt 8 ca bằng bảng số đo: 7 tinh chỉnh, 1 đổi E2→E3. Xem session.md và decision.md.
 
 ## Changelog `v0 → v1` (đối chiếu `ket-qua/cr_form.csv`)
 
@@ -40,7 +40,7 @@
    ```sh
    python ket-qua/checks.py ket-qua/snapshots/r2_L<n>_<vai>.csv --data-vf "<DATA_VF>"
    ```
-3. Xử lý hết mọi cờ thật (`R_DAY`, `R_SIZE`, `R_PTS`, `R_OVERLAP`, `R_GROUND_GHOST`, `R_CENTER_OFFSET`, `R_HEADING_PCA`). Với cờ nhầm đã xác minh trên camera/Side/BEV, ghi lý do giữ lại vào biên bản QC (`ket-qua/<Ten>_r2_qc_gate.md`).
+3. Xử lý hết mọi cờ thật (`R_DAY`, `R_SIZE`, `R_PTS`, `R_OVERLAP`, `R_GROUND_GHOST`, `R_CENTER_OFFSET`, `R_HEADING_PCA`). Với cờ nhầm đã xác minh trên camera/Side/BEV, ghi lý do giữ lại vào bảng Cổng QC vòng 2 trong `ket-qua/script_report.md` (biên bản riêng từng lượt lưu local/).
 4. K1 (`luot=2`) và K2 (`luot=3`) ghi nhật ký đúng mẫu 14 cột `templates/audit_log_r2.csv` (thêm cột **`co_bi_script_co`** nhận `co`/`khong`), ghi rõ `[R-P3RIOD-0X]` + số đo trong `ghi_chu`, và K2 bắt buộc kiểm lại các hộp K1 đã sửa để phát hiện `nguon_loi=K1`.
 
-**Nguồn:** `ket-qua/guideline_v0.md`, `ket-qua/cr_form.csv`, `ket-qua/audit_log_r1.csv` (98 dòng sau phân xử), `ket-qua/script_eval_r1.json`, `ket-qua/script_report.md`.
+**Nguồn:** `ket-qua/guideline_v0.md`, `ket-qua/cr_form.csv`, `ket-qua/audit_log_r1.csv` (98 dòng sau phân xử), bảng phép đo và cổng QC trong `ket-qua/script_report.md`.
