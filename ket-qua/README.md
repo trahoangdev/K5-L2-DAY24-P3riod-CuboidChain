@@ -23,7 +23,7 @@ Có 18 tài liệu bắt buộc và 28 snapshot. PDF có 5 slide bảng/biểu �
 | Script / cổng QC | 7 luật; có tử/mẫu số và ví dụ; biên bản V2 | Precision là cận dưới theo audit; cờ không khớp audit không tự là lỗi giả |
 | Cải thiện | Tự tính 5,25/7 với cả 4 thành viên | Tra 0→0 được 0; điểm chính thức do lớp chấm |
 | QC5 | Nhóm RELEASE; 60 mẫu duy nhất; 16/16/12/16; 14 hộp frame khó; 5 Truck/Bus; 20 hộp xa; quét 4/4 | Frame khó do nhóm chọn; 0 lỗi/ca chờ theo nhật ký mẫu không chứng minh cả lô không lỗi |
-| Gold (23 điểm rubric) | Nguồn Data-VF đã xác nhận, kiểm kê gói đã thực hiện | **Thiếu annotation độc lập nên các chỉ số so Gold N/A; chưa đủ bằng chứng chấm mục này** |
+| Gold (23 điểm rubric) | Nguồn Data-VF đã xác nhận, kiểm kê gói đã thực hiện | **Thiếu annotation độc lập nên các chỉ số so Gold N/A; chưa đủ bằng chứng chấm mục này**. Đã kiểm lại toàn bộ 2.405 tệp ZIP/giải nén và 5 JSON calibration; [bằng chứng](source_inventory.json) |
 | Trình bày | present.pdf đủ 5 slide, số từ CSV/JSON | Năng suất N/A vì thiếu tổng phút thực tế |
 | Quy trình | Khai báo môi trường/cách kiểm trong session.md | CVAT 2.74.1 máy Trà, kiểm CSV từ xa và T1/T2 hậu kiểm khác trình tự/điều kiện repo; không thể sửa lịch sử bằng lời khai tuân thủ |
 | Nộp cá nhân / exit ticket | Link fork sẵn để nộp | Chưa có xác nhận 4 người đã nộp LMS/làm exit ticket |

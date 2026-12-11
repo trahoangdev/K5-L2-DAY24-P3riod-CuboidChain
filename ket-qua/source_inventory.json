@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-11T04:04:18.459902+00:00",
+  "source_archive": "Data-VF.zip",
+  "archive_sha256": "d480cecea787435bc5abd904ae653447d811ff64b68bd637f72555d52410ca6f",
+  "archive_files": 2405,
+  "file_extensions": {
+    ".bin": 300,
+    ".jpg": 2100,
+    ".json": 5
+  },
+  "extracted_size_crc_matches": 2405,
+  "extra_extracted_files": [],
+  "calibration_files": [
+    {
+      "path": "sequence_01/calib.json",
+      "sha256": "f70f549ff3e3a870e0a5b0108d54b0d5a148694d1b4195ee6d355578aed04a5c",
+      "calibration_schema_only": true,
+      "top_level_keys": [
+        "calib",
+        "meta_info",
+        "note"
+      ]
+    },
+    {
+      "path": "sequence_04/calib.json",
+      "sha256": "f70f549ff3e3a870e0a5b0108d54b0d5a148694d1b4195ee6d355578aed04a5c",
+      "calibration_schema_only": true,
+      "top_level_keys": [
+        "calib",
+        "meta_info",
+        "note"
+      ]
+    },
+    {
+      "path": "sequence_03/calib.json",
+      "sha256": "f70f549ff3e3a870e0a5b0108d54b0d5a148694d1b4195ee6d355578aed04a5c",
+      "calibration_schema_only": true,
+      "top_level_keys": [
+        "calib",
+        "meta_info",
+        "note"
+      ]
+    },
+    {
+      "path": "sequence_02/calib.json",
+      "sha256": "f70f549ff3e3a870e0a5b0108d54b0d5a148694d1b4195ee6d355578aed04a5c",
+      "calibration_schema_only": true,
+      "top_level_keys": [
+        "calib",
+        "meta_info",
+        "note"
+      ]
+    },
+    {
+      "path": "sequence_05/calib.json",
+      "sha256": "18ab33ec3dcea83c04b29e82140f93d38fa74e4ec24b84f1a5cb53650a0345f7",
+      "calibration_schema_only": true,
+      "top_level_keys": [
+        "calib",
+        "meta_info",
+        "note"
+      ]
+    }
+  ],
+  "unclassified_or_potential_annotation_files": [],
+  "reference_annotations_found": false,
+  "conclusion": "Supplied ZIP and matching extracted tree contain sensor data and calibration only; no independent cuboid reference annotations found.",
+  "scope": "Archive contents and extracted tree only; does not claim no Coach reference exists elsewhere.",
+  "gold_metrics_computable_from_this_source_alone": false,
+  "limitation": "Raw sensor observations, calibration, model predictions and team snapshots do not supply independent ground-truth cuboids. Manually creating another reference requires separate annotation and validation, and is not the Coach result table required by the submission."
+}

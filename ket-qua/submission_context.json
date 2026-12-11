@@ -30,17 +30,18 @@
     "annotation_files_found": [],
     "conclusion": "Goi da kiem chi co BIN, anh camera va calib.json; khong co annotation cuboid Gold. Khong dung pre-label r0 hoac snapshot cua nhom lam Gold.",
     "source_confirmed": true,
-    "confirmation_source": "Nguoi nop xac nhan trong chat: labcoach da xac nhan la no (Data-VF)."
+    "confirmation_source": "Nguoi nop xac nhan trong chat: labcoach da xac nhan la no (Data-VF).",
+    "recheck_evidence": "source_inventory.json; entire archive and extracted tree CRC/size checked, all calibration JSON inspected; no independent cuboid reference"
   },
   "verification": {
-    "tests_run": 78,
-    "tests_passed": 78,
+    "tests_run": 83,
+    "tests_passed": 83,
     "checkpoints": [
       "round-1",
       "qc",
       "submit"
     ],
-    "result": "all passed; PYTHONUTF8=1; includes reclassification and QC-identity validation",
+    "result": "all passed; PYTHONUTF8=1; includes Gold source inventory failure/unknown-file checks",
     "date": "2026-12-11"
   },
   "supplemental_visual_review": {
