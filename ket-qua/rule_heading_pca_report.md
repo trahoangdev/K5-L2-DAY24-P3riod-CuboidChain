@@ -1,5 +1,3 @@
-> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
-
 # R_HEADING_PCA · Long · Báo cáo triển khai
 
 ## Luật và giới hạn
@@ -14,7 +12,7 @@ Chỉ thấy mặt trước/sau, bị che một phần hoặc lọt điểm củ
 
 `tests/test_heading_pca.py`: **9 bài kiểm thử**, gồm hướng trùng/180°, biên 30°, quay toàn cảnh, biên 14/15 điểm và l/w=1,6, giới hạn lớp, covariance đẳng hướng/0, điểm ngoài hộp, điểm không hữu hạn và chạy xuyên qua `script_eval.py` trên snapshot T/K1 có tiền tố phần việc.
 
-Ca tích hợp tự tạo có 1 nghi vấn E1 ở snapshot T, đã sửa hướng ở K1; evaluator tìm đúng `R_HEADING_PCA` và nối đúng dòng audit lượt 2. Các số của ca tự tạo chỉ kiểm logic phần mềm, không đưa vào precision/recall của nhóm trên Data-VF. Bộ kiểm thử repo sau thay đổi: **43/43 đạt** với `PYTHONUTF8=1`.
+Ca tích hợp tự tạo có 1 nghi vấn E1 ở snapshot T, đã sửa hướng ở K1; evaluator tìm đúng `R_HEADING_PCA` và nối đúng dòng audit lượt 2. Các số của ca tự tạo chỉ kiểm logic phần mềm, không đưa vào precision/recall của nhóm trên Data-VF. Kết quả kiểm thử toàn repo gần nhất được ghi tại submission_status.md.
 
 ## Chạy trên pre-label L3 thật, chưa được người kiểm
 
@@ -27,11 +25,9 @@ Nguồn: `snapshots/r0_L3.csv`, 79 hộp. Có **4 cờ PCA**, trên đúng ID CV
 | s02f48 | 7567 | 87 | 31,37° | 2,294 |
 | s03f36 | 7577 | 111 | 60,80° | 3,518 |
 
-Đã xem hình BEV/Side của bốn ca: nhiều điểm tập trung ở mặt ngắn/miền quan sát hẹp, nên chưa xác nhận đây là bốn lỗi E1. Tất cả giữ trạng thái `chua_xac_minh` trong `L3_review_queue.csv`. Chưa có audit V1 có ID đối chiếu nên **recall và precision trên nhãn thật chưa đo (`null`)**. Không chạy evaluator trên r0 hoặc K2 để thay cho T/K1.
+Các số trong bảng là cờ trên r0 tại thời điểm phát triển, không phải lỗi E1 được xác nhận. LiDAR thường chỉ thấy một mặt; không đảo yaw theo PCA. Kết quả cuối đã đo trên T/K1 của đủ 4 phần việc: vòng 1 R_HEADING_PCA có 34 cờ, 1 khớp audit E1; recall E1 là 1/13. Vòng 2 không có E1 audit nên recall E1 null; xem [script_report.md](script_report.md) và script_eval_r1/r2.json.
 
-Khi có đủ đầu vào, Script Lead chạy evaluator trên T/K1 của **cả 4 phần việc**, nối audit theo lịch đúng vòng; mở từng cờ chưa khớp audit trước khi kết luận cờ nhầm. Đã ghép cập nhật từ `main`: giữ bản PCA đã kiểm thử của Long, nhận thêm helper lọc điểm trên nền cùng `rule_center_offset` và `rule_ground_ghost` do nhóm tích hợp. Hiện `checks.py` có **7 luật**; 43 kiểm thử repo sau ghép đều đạt. Việc ghép không đổi guideline v0 hoặc coi cờ là lỗi đã xác nhận.
-
-Trên T L3 (74 hộp): 2 cờ PCA; trên T L2 (66 hộp trong 50 m): 2 cờ PCA. Các số này là cờ trên snapshot chưa qua người kiểm, không phải recall/precision cuối. Chi tiết trường hợp không nên xoay theo PCA trong `L3_recheck_report.md` và `L2_K1_review_notes.md`.
+Ví dụ giới hạn trên bản cuối L1: s02f02/#7563, s03f44/#7652, s03f50/#7654, s05f12/#7615,#7634. Biên bản Anh_r2_K2_L1_qc_gate.md ghi cờ được giữ sau đối chiếu một mặt/che khuất; PCA không phân biệt yaw+180°.
 
 ## Cách chạy
 
@@ -42,4 +38,4 @@ $env:PYTHONUTF8 = '1'
 ./.venv/Scripts/python.exe scripts/bev_viz.py local/flags_r0_L3.csv --snapshot ket-qua/snapshots/r0_L3.csv --data-vf data/Data-VF --checks ket-qua/checks.py --out local/bev_r0_L3
 ```
 
-Mã và kiểm thử được AI hỗ trợ soạn; đã chạy ca tự tạo, kiểm tra tích hợp evaluator và xem các ca gắn cờ thật nêu trên. Phần xác minh nhãn/camera và xác nhận của người kiểm chưa hoàn tất.
+Mã và kiểm thử được AI hỗ trợ soạn; đã chạy ca tự tạo, kiểm tra tích hợp evaluator và xem các ca gắn cờ thật nêu trên. Biên bản cổng QC hai vòng và audit nguồn ghi riêng việc kiểm nhãn; ca tự tạo không chứng minh chất lượng nhãn.

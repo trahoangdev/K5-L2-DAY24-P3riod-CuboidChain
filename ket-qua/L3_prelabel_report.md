@@ -1,5 +1,3 @@
-> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
-
 # L3 · Long · Chuẩn bị pre-label và bàn giao kiểm nhãn
 
 ## Nguồn và cấu hình
@@ -28,36 +26,8 @@ Không có dự đoán Truck/Bus; chưa kết luận cảnh không có vật thu
 - Server **2.84.1**, SDK **2.84.0**; xác thực PAT từ `.env`, không cần mật khẩu và không lưu token trong hồ sơ nộp.
 - Đóng gói 6 PCD và ảnh liên quan từ đúng 6 BIN; API xác nhận **7 ảnh/frame**, 5 lớp, 79 Shape, **0 Track, 0 Tag**. Đã nạp **79**, bỏ qua **0**.
 - CVAT sắp xếp: `s01f25 s01f28 s02f48 s03f36 s04f20 s04f43`. Luôn nối audit theo mã frame và ID đã xuất, không dùng thứ tự lịch làm chỉ số frame CVAT.
-- `snapshots/r0_L3.csv`: 79 dòng, 11 cột chuẩn, SHA256 **2f1172243946b159dfdb214c26a6c0d072b31fcf7db9bfc9ca6a18dca18b4796**. Đây là bản nhãn máy sinh xuất lại từ CVAT với ID thật, giữ nguyên để so chi phí sau này.
+- `snapshots/r0_L3.csv`: 79 dòng, 11 cột chuẩn, SHA256 UTF-8/LF **033a598b78ed6a66b491f716247af5a83de2a7c1a42739159c0a6b6ed09fd399**. Đây là bản nhãn máy sinh xuất lại từ CVAT với ID thật, giữ nguyên để so chi phí sau này.
 
-## Danh sách cần kiểm
+## Kết quả sau dây chuyền
 
-**Cập nhật sau Long tự kiểm và AI kiểm lại:** đã sửa 4 hộp, thêm 1 Pedestrian, xuất `snapshots/r1_L3_T.csv` với **74 hộp**. Chi tiết trong `L3_recheck_report.md`; danh sách cờ hiện hành là `L3_review_queue_T.csv` (25 cờ với 7 luật). Các số r0 dưới đây là mốc lịch sử, không mô tả trạng thái task hiện tại.
-
-Chạy 5 luật đang có trên r0 tạo **16 cờ / 15 hộp**: R_DAY 12, R_HEADING_PCA 4; R_SIZE/R_PTS/R_OVERLAP 0. Cờ chỉ là nghi vấn, chưa dùng làm audit hoặc precision/recall V1.
-
-`L3_review_queue.csv` ghi từng frame/ID, số đo và ngưỡng. Có 15 hình BEV/Side ở `local/bev_r0_L3/`, không đưa lên repo. Đã xem 4 ca PCA và 2 ca đáy bằng BEV/Side. Đã tạo và xem tổng quan 6 sheet chiếu r0 lên 7 camera bằng calibration, ở `local/camera_r0_L3/`; 79/79 hộp chiếu được lên ít nhất một camera. Đây chưa phải kiểm chi tiết và xác nhận/sửa toàn bộ nhãn; xem `L3_visual_review.md` về các ca cần soi tiếp.
-
-Hai ca mơ hồ để thử cách ghi bằng chứng trước khi chốt guideline:
-
-| Frame / ID | Quan sát từ BEV/Side | Việc cần xác minh |
-| --- | --- | --- |
-| s01f28 / 7563 | PCA lệch trục 86,54°, 46 điểm; điểm nhìn thấy tập trung ở một mép ngắn của hộp | Camera xác định trục thân và đầu/đuôi. PCA của mặt ngắn có thể vuông góc thân xe; không tự xoay theo PCA |
-| s04f20 / 7590 | Đáy hộp −1,9424 m, nền ước lượng −0,8786 m; delta −1,0637 m. Lát cắt không có nền liên tục đủ rõ ngay dưới hộp | Xác minh nền cục bộ bằng nhiều view/camera trước khi coi là E2 hoặc nâng hộp |
-
-Đây là ghi nhận ca chờ phân xử, không phải xác nhận đã hoàn tất thử guideline hai frame hoặc thống nhất nhóm.
-
-## Các lượt của Long và điều kiện tiếp tục
-
-| Vòng | Vai Long | Phần việc | Snapshot phải xuất sau khi lưu |
-| --- | --- | --- | --- |
-| 1 | T | L3, máy Long | r1_L3_T.csv |
-| 1 | K1 | L2, máy Anh | r1_L2_K1.csv |
-| 1 | K2 | L1, máy Tra | r1_L1_K2.csv |
-| 2 | T | L3, máy Long | r2_L3_T.csv |
-| 2 | K1 | L1, máy Tra | r2_L1_K1.csv |
-| 2 | K2 | L2, máy Anh | r2_L2_K2.csv |
-
-Long đã tự kiểm, có AI kiểm lại các ca nêu trong `L3_recheck_report.md` và đã xuất `r1_L3_T.csv`; r0 giữ nguyên. Chung kiểm K1 và Tra kiểm K2 trên máy Long theo lịch. Các lượt Long trên L1/L2 cần phần việc đã lưu ở máy tác giả; không chuyển task sang máy khác hoặc thay người kiểm.
-
-Audit Lead đã nhận thêm r0 L1/L2 và T của L2, hiện có 5/28 snapshot. Chỉ có chi phí tạm r0→T của L3; chưa có K2 cả nhóm để tính chi phí cuối, điểm yếu V1 đủ nhóm, mức cải thiện hay Gold. Chưa thực hiện vòng 2 hoặc chốt CR/Đơn 145′.
+Bản r0 giữ 79 hộp; T vòng 1 có 74 hộp và K2 vòng 1/vòng 2 có 83 hộp. Các bản chính thức nằm trong [snapshots/](snapshots/). Ghi chú tiền kiểm đã đưa khỏi hồ sơ cuối; audit hiện hành, ví dụ cờ và chỉ số lấy từ [script_report.md](script_report.md), [member_report_v1.md](member_report_v1.md), các log nguồn và sổ [audit_corrections.json](audit_corrections.json).

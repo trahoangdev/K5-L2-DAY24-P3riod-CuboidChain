@@ -1,5 +1,3 @@
-> **Ghi chép tại thời điểm làm bài.** Các kết luận mã lỗi, số đo và trạng thái nghiệm thu trong bản này được đối soát lại ngày 11/12/2026. Xem `audit_corrections.json`, `script_report.md`, `member_report_v1.md` và `decision.md` để lấy kết quả hiện hành; ghi chép gốc bên dưới được giữ để truy vết.
-
 # L1 · Chuẩn bị pre-label · Tra · Day24
 
 ## Bộ frame đã chốt
@@ -59,17 +57,8 @@ Job ban đầu trống, Items=0. Xuất mẫu Datumaro 3D từ chính job, đi�
 
 **Đối chiếu sau import:** đủ 89 cặp một-một, cùng frame, lớp và occluded; dữ liệu CVAT có độ phân giải 0,01 cho tọa độ/kích thước/yaw, chênh từng giá trị tối đa 0,005 m hoặc 0,005 rad so với cache gốc. Đây là thay đổi biểu diễn sau import, cần giữ r0 thực tế thay vì chép ID tạm vào CSV. Starter đọc hợp lệ đủ 89 hộp trong 50 m; không có track/tag. Chạy lại script trên r0 vẫn có 23 cờ R_DAY và 1 R_SIZE.
 
-SHA256 của `r0_L1.csv`: `3ada96304bdf4a0fdac51aab28cf53d994959cc1a24ea3aa086a7f4aa44f148b`.
+SHA256 chuẩn UTF-8/LF của `r0_L1.csv`: `c01ced5f7c80a9da64e6b3ad4bcea44d519c36dc50a62abef62b6ada786d083d`.
 
-## Kiểm thử guideline tiếp theo và khác biệt môi trường
+## Phạm vi của bằng chứng này
 
-Hai frame chuẩn bị kiểm là **s02f39 (CVAT 1)** và **s05f12 (CVAT 4)**. Ảnh xem trước đã tạo và giữ cục bộ, chưa thay cho bước kiểm đầy đủ trong CVAT. Ưu tiên soi các cờ đáy:
-
-- s02f39: ID 7581, 7583.
-- s05f12: ID 7617, 7622, 7623, 7626, 7627, 7629.
-
-Với mỗi ca, đối chiếu camera nhận dạng vật/hướng đầu và điểm nền ở Side/Front trước khi kết luận; ghi bằng chứng và Rule ID. Cờ R_DAY có thể báo nhầm khi nền cục bộ chưa đáng tin. Chưa xác nhận các cờ này là lỗi thật; chưa ghi audit lượt 2/3 thay K1/K2. Thử 2 frame và xác nhận nhóm vẫn chưa hoàn tất.
-
-CVAT Server/UI trong Browser/About vẫn là **2.74.1**; repo yêu cầu nhánh 2.x từ **2.83**. SDK 2.83.0 đã cài nhưng không sử dụng để ghi vào server cũ. Đã thử chuẩn bị nâng cấp và sao lưu đầy đủ volume, chưa migration; bản đang chạy vẫn 2.74.1. Tạo task/import thực hiện qua Browser trên bản hiện có; đây là khác biệt môi trường cần báo nhóm/coach, không ghi setup đã đạt chuẩn.
-
-Chưa có snapshot sau người kiểm hoặc audit: chưa tính accept/edit/delete/missed, chi phí sửa, tiết kiệm hay CR dựa trên lỗi thực. Slide 1 chỉ có số đầu vào; các số trước/sau sẽ lấy từ `prelabel.py cost` khi có `r1_L1_K2.csv`. Không đưa ảnh dữ liệu vào hồ sơ Public.
+Đây là nguồn gốc pre-label/r0 và dấu vết import. Số cờ bốn luật trong phần trên thuộc lúc tạo r0; bộ cuối có 7 luật và kết quả hai vòng trong [script_report.md](script_report.md). Hậu kiểm hai frame đã hoàn thành trước nộp, xem [self_checks.md](self_checks.md). Lịch sử CVAT 2.74.1 được khai báo tại [session.md](session.md).

@@ -6,12 +6,12 @@
 
 ## Changelog `v0 → v1` (đối chiếu `ket-qua/cr_form.csv`)
 
-| Mã CR | Rule ID cập nhật | Nội dung thay đổi chính so với v0 | Căn cứ log nguồn tại lúc đề xuất (104 dòng trước đối soát) |
+| Mã CR | Rule ID cập nhật | Nội dung thay đổi chính so với v0 | Căn cứ đề xuất và kết quả đối soát (phân biệt log thô/hiện hành) |
 | --- | --- | --- | --- |
 | `CR-01` | `[R-P3RIOD-03]` | Bắt buộc soi mặt trước `+X` trên ảnh camera + chiều làn đường cho **100% hộp** ở T và K1; không dùng `R_HEADING_PCA` để kết luận đúng hướng đầu `180°`. | `13/104` lỗi `E1` (12 ca ngược đầu `180°`, 7 ca lọt tới K2); `R_HEADING_PCA` chỉ đạt `1/13` recall (`7,7%`). |
-| `CR-02` | `[R-P3RIOD-04]` & `[R-P3RIOD-06]` | Khi chỉnh đáy `E2` hoặc thêm hộp mới (`Truck`/`Bus`/`Cyclist`), bắt buộc kiểm đồng thời **`bottom` vs `ground_z`** và **`top` vs `z98`** trên Side/Front để không cắt nóc `E3`. | `29/104` lỗi `E2` (`27,9%`, nhiều nhất V1); phát sinh cắt nóc `E3` trên xe lớn (`L1/#7648, #7573`) và khi hạ hộp (`L4/#52038`, `r2_L2_T/#9286, #9267`). |
+| `CR-02` | `[R-P3RIOD-04]` & `[R-P3RIOD-06]` | Khi chỉnh đáy `E2` hoặc thêm hộp mới (`Truck`/`Bus`/`Cyclist`), bắt buộc kiểm đồng thời **`bottom` vs `ground_z`** và **`top` vs `z98`** trên Side/Front để không cắt nóc `E3`. | Log thô ban đầu có 29/104 dòng gắn E2; sau phân xử còn 24 E2 và 6 E3 trong 98 dòng. Các ca #7648/#7573/#52038/#9286/#9267 là tinh chỉnh dưới ngưỡng, không dùng như E3 chính; #7605 đổi E2→E3 có số đo nguồn. |
 | `CR-03` | `[R-P3RIOD-07]` | Bắt buộc quét đủ **7 ảnh camera + BEV ngoài hộp** trong bán kính `≤ 50 m` (ưu tiên `≤ 30 m` cho `Cyclist`/`Pedestrian` và xe bị che) và chạy **Cổng QC `ket-qua/checks.py`** trước khi chuyền mỗi lượt V2. | `16/104` lỗi thiếu vật `E5` (`15,4%`), gồm `9` ca nặng `≤ 30 m`; riêng L3 lọt `11` vật thật tới tận K2. |
-| `CR-04` | `[R-P3RIOD-01]` | Gắn đủ `occluded=1` trước khi chạy cổng QC V2; mọi cờ `checks.py` còn giữ lại sau khi xác minh là cờ giả (che 1 mặt / bụi cây kéo `ground_z`) phải ghi rõ lý do trong biên bản cổng QC V2 và cột `co_bi_script_co` ở `audit_log_r2.csv`. | `15/104` lỗi `E8` (`14,4%`); `98/130` cờ V1 là cờ nhầm do che 1 mặt hoặc vật cản ven đường. |
+| `CR-04` | `[R-P3RIOD-01]` | Gắn đủ `occluded=1` trước khi chạy cổng QC V2; mọi cờ `checks.py` còn giữ lại sau khi xác minh là cờ giả (che 1 mặt / bụi cây kéo `ground_z`) phải ghi rõ lý do trong biên bản cổng QC V2 và cột `co_bi_script_co` ở `audit_log_r2.csv`. | `15/104` lỗi `E8` (`14,4%`); `98/130` cờ V1 không khớp audit; không suy toàn bộ là cờ nhầm. Một số ca một mặt/bụi cây đã có giải trình riêng trong biên bản QC. |
 
 ---
 

@@ -145,8 +145,7 @@ def generate(root, context):
         'Vòng 2 còn 1 E3 nguồn T: s03f10/#9247, h=2,386→1,958 m; lệch 21,86% so hộp sau sửa và script không cờ. Các ca nóc khác nằm dưới 15% theo số đo nguồn, ghi là tinh chỉnh. Vòng 1 có #7605 PL đổi sang E3 (48,61% theo số đo nền/nóc nguồn), không quy cho Long nguồn T.',
         'Đổi vai: Tra K1 L4→L3, K2 L3→L4; Anh K1 L1→L4, K2 L4→L1; Long K1 L2→L1, K2 L1→L2; Chung K1 L3→L2, K2 L2→L3. Các khác biệt số hộp được chuẩn hóa bằng lỗi/10 hộp.',
         f"QC5: **{qc['decision'].upper()} do nhóm tự nghiệm thu**. Mẫu 60 hộp/4 frame theo biên bản hiện có; phạm vi và cổng QC giữ đúng bộ khóa. Xem decision.md, group_decisions.md và self_checks.md. Số dòng lỗi giảm không thay cho so Gold."])
-    save(out/'member_report_v1.md',v1);save(out/'slide3_Long.md',v1)
-    save(out/'slide4_Anh.md','# Slide 4 · số hiện hành\n\n'+f"R1: recall {evals[1]['khop']}/{evals[1]['audit_so_duoc']}, precision {evals[1]['khop']}/{evals[1]['co']}. R2: {evals[2]['khop']}/{evals[2]['audit_so_duoc']} và {evals[2]['khop']}/{evals[2]['co']}. Bảng theo luật/mã và ví dụ trong script_report.md; số được tái tạo từ JSON.")
+    save(out/'member_report_v1.md',v1)
     decisions='\n\n'.join(['# Quyết định nhóm · tự làm theo hướng dẫn Labcoach',
         'Nguồn thẩm quyền: người nộp truyền đạt ngày 11/12/2026 “lab coach nói là hãy tự làm đi”. Đây là quyết định P3riod tự chốt theo hướng dẫn đó, không phải giả chữ ký hay văn bản Coach phê duyệt từng mục.',
         table(['Mục','Nhóm tự chốt','Bằng chứng/giới hạn'],[
@@ -160,9 +159,6 @@ def generate(root, context):
         'Phân loại: E2 chính chỉ khi abs(bottom−ground)>0,30 m. E3 chính khi một chiều sai >15% theo vật/số đo hoặc ngoài dải lớp. CR-02 yêu cầu soi nóc kỹ hơn để tinh chỉnh chất lượng, không biến mọi chênh vài cm thành E3 chính. #7605 có số đo đủ E3, không đủ E2; bảy ca còn lại không vượt ngưỡng, giữ dấu vết tinh chỉnh.',
         'Các điều không tự xác nhận được: TP/FP/FN/F1 so Gold khi gói cảm biến không có annotation tham chiếu; tổng phút làm việc thực tế chưa có; việc từng người đã nộp LMS và làm exit ticket. Các giá trị này ghi N/A/chưa có xác nhận, không tạo số.'])
     save(out/'group_decisions.md',decisions)
-    save(out/'coach_confirmations.md','# Đã chuyển sang nhóm tự quyết theo hướng dẫn Labcoach\n\n'+
-         'Người nộp cho biết Labcoach yêu cầu tự làm. Các mục từng chờ đã được nhóm chốt có nguồn và bằng chứng; không tiếp tục yêu cầu Coach duyệt lại cùng danh sách. Xem [group_decisions.md](group_decisions.md).\n\n'+
-         'Bảng số đo 8 ca vẫn giữ; log gốc/snapshot không đổi. Phần Gold không có dữ liệu đủ để tính thì ghi N/A; điểm chính thức và exit ticket vẫn theo cách chấm của lớp. Không có tin nhắn nào được gửi thay nhóm.')
     decision='\n\n'.join(['# QC5 · quyết định tự nghiệm thu',
         f"**{qc['decision'].upper()} — quyết định P3riod tự chốt theo hướng dẫn Labcoach do người nộp truyền đạt.** Không phải chữ ký nghiệm thu của Coach.",
         f"Bộ v1: r2_L1..L4_K2.csv; commit nguồn `{lock['snapshot_source_commit']}`; SHA256 UTF-8/LF `{lock['snapshot_bundle_sha256']}`. Khóa này dùng cho lần tự nghiệm thu hiện tại, không ghi hồi tố mốc QC ban đầu.",
@@ -198,7 +194,7 @@ def generate(root, context):
         'Hạn 12:00 trưa 11/12/2026 (UTC+7), theo người nộp xác nhận đã gia hạn. Commit/push phải trước hạn; từng người vẫn cần nộp URL fork trên LMS.',
         '18 tài liệu bắt buộc, 28 snapshot đúng lịch/vai, 7 luật, 60 mẫu QC duy nhất, quét 4/4 frame và PDF 5 slide. Log gốc và hình học/ID/lớp/occluded trong các snapshot không đổi.',
         f"Audit hiện hành {len(logs[1])}/{len(logs[2])} dòng lỗi; 12 tinh chỉnh tách riêng và 1 ca đổi mã có sổ gốc; 0 ca chờ. Điểm cải thiện tự tính {score['score_out_of_7']:.2f}/7.",
-        'Quyết định chi tiết: group_decisions.md. Bằng chứng tự kiểm: self_checks.md, audit_review_measurements.csv, supplemental_checks.json. coach_confirmations.md chỉ ghi việc đã chuyển sang tự quyết, không còn danh sách yêu cầu Coach duyệt lại.',
+        'Quyết định chi tiết: group_decisions.md. Bằng chứng tự kiểm: self_checks.md, audit_review_measurements.csv, supplemental_checks.json. Danh sách hồ sơ và các giới hạn theo rubric nằm trong README.md.',
         'Giới hạn thật: dữ liệu không có annotation tham chiếu nên chỉ số Gold cần ghép cặp ghi N/A; thiếu phút hoạt động thực nên năng suất N/A. Lịch sử dùng CVAT 2.74.1/kiểm CSV từ xa vẫn được khai báo, không viết lại thành đã tuân thủ môi trường/quy trình khác.',
         f"Kiểm thử: {context.get('verification',{}).get('tests_run','N/A')} bài gần nhất đạt; cả round-1/qc/submit đạt. Labkit chỉ kiểm cấu trúc, không tự chấm đúng nhãn.",
         'Việc cá nhân: bốn thành viên nộp link fork Public trên LMS trước 12:00 và làm exit ticket theo lớp. Repo không thay thao tác nộp cá nhân.'])

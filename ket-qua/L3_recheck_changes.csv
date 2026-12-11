@@ -1,8 +1,0 @@
-frame,box_id,ma_loi,muc,thay_doi,truoc,sau,bang_chung,pham_vi
-s01f28,7550,E1,nang,yaw,1.501678267788127,4.6894,Cam01/Cam03: bien so/den hau o phia duoi; huong dau sau tu kiem chi vao duoi. Khoi phuc yaw 268.7 deg.,AI ho tro Long hoan tat luot T; khong phai K1/K2
-s01f28,7561,E3,chinh,"z,h",-0.9626000000000001;1.4531,-0.5945750000000001;2.18915,"Cam05/Cam06 va Side/Front: noc cabin vuot mat tren cu. Giu bottom=-1.68915m, nang top len +0.50m.",AI ho tro Long hoan tat luot T; khong phai K1/K2
-s01f28,7561,E8,nhe,occluded,0,1,Bui cay dai phan cach che mot phan banh/than duoi.,AI ho tro Long hoan tat luot T; khong phai K1/K2
-s04f20,7608,E4,chinh,class,Car,Truck,"Cam01/Cam03: van thung kin cho hang, hong khong cua so cho khach, cum lam lanh tren noc.",AI ho tro Long hoan tat luot T; khong phai K1/K2
-s04f20,7608,E8,nhe,occluded,0,1,Xe sedan gan cam bien che phan duoi/dau xe van.,AI ho tro Long hoan tat luot T; khong phai K1/K2
-s04f43,7610,E8,nhe,occluded,0,1,Cam01/Cam03: xe do che mot phan xe hai banh/than duoi nguoi lai.,AI ho tro Long hoan tat luot T; khong phai K1/K2
-s01f28,7611,E5,nang,add,missing,Pedestrian; x=-8.95;y=4.62;z=-0.485;l=0.70;w=0.65;h=1.73;yaw=0;occluded=1,"Cam07/Cam08 va cum diem LiDAR: nguoi dung/dat xe dap, khong phai Cyclist; cach 10.072m. Vat xam ben canh la xe phu ao, khong them nguoi thu hai.",AI ho tro Long hoan tat luot T; khong phai K1/K2

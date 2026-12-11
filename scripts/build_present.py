@@ -195,7 +195,7 @@ def build_slide1(out_dir, prelabel_mod):
     ax_ch.bar(x, kept, w, label="Giữ nguyên (0)", color=OK_GREEN)
     ax_ch.bar(x, edited, w, bottom=kept, label="Sửa (0,5)", color=AMBER)
     ax_ch.bar(x, added, w, bottom=np.array(kept) + np.array(edited), label="Thêm mới (1,0)", color=VIN_BLUE)
-    ax_ch.bar(x, [-d for d in deleted], w, label="Xóa hộp ma (0,3)", color=VIN_RED, alpha=0.85)
+    ax_ch.bar(x, [-d for d in deleted], w, label="Xóa theo ghép cặp (0,3)", color=VIN_RED, alpha=0.85)
     ax_ch.axhline(0, color=TEXT, lw=0.8)
     ax_ch.set_xticks(x)
     ax_ch.set_xticklabels([f"{p}\n({costs[p]['saving']:.0f}%)" for p in parts], fontsize=9.5, fontweight="bold")
@@ -447,7 +447,7 @@ def build_slide4(out_dir, meta):
     ax_bg.text(0.045, 0.193, "Nhận xét luật tốt nhất & nguyên nhân cờ nhầm / bỏ sót:", color=VIN_DARK, fontsize=9.5, fontweight="bold")
     ax_bg.text(0.045, 0.167,
                f"• Tổng R1: Recall = {rec_s}. R_DAY (E2): recall {day_s}; precision là cận dưới theo audit đã đối soát.\n"
-               f"• PCA không phân biệt đầu/đuôi 180°. V2: {eval_r2['khop']}/{eval_r2['audit_so_duoc']} lỗi khớp; tinh chỉnh và ca chờ phân xử tách riêng khỏi mẫu đo.\n"
+               f"• PCA không phân biệt đầu/đuôi 180°. V2: {eval_r2['khop']}/{eval_r2['audit_so_duoc']} lỗi khớp; 12 tinh chỉnh tách riêng; không còn ca treo.\n"
                f"• {v2_gate}",
                color=TEXT, fontsize=8.4, va="top", linespacing=1.42)
     return fig

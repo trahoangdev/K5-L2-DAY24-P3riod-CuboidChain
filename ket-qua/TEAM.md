@@ -3,7 +3,7 @@
 - Mã nhóm: P3riod
 - Lớp: K5-L2
 
-Dùng bí danh hoặc mã vai (`Tra` = Hoàng Trọng Trà, `Anh` = Dương Quốc Anh, `Long` = Đỗ Tuần Long, `Chung` = Hoàng Quốc Chung). Điền lịch theo từng vòng. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
+Dùng bí danh hoặc mã vai (`Tra` = Hoàng Trọng Trà, `Anh` = Dương Quốc Anh, `Long` = Đỗ Tuấn Long, `Chung` = Hoàng Quốc Chung). Điền lịch theo từng vòng. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
 
 | Phần việc | T | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 |
 | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Dùng bí danh hoặc mã vai (`Tra` = Hoàng Trọng Trà, `Anh` = Dương Qu�
 | Trách nhiệm | Thành viên |
 | --- | --- |
 | Guideline và mã lỗi | Tra (Hoàng Trọng Trà) |
-| Gom audit và snapshot | Long (Đỗ Tuần Long) |
+| Gom audit và snapshot | Long (Đỗ Tuấn Long) |
 | Sprint script | Anh (Dương Quốc Anh — kiêm điều phối lịch & labkit) |
 | Nghiệm thu QC 5 | Chung (Hoàng Quốc Chung) |
 
